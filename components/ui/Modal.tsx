@@ -37,7 +37,10 @@ export function Modal({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const t = setTimeout(() => {
-      const el = panelRef.current?.querySelector<HTMLElement>("[data-autofocus], input, textarea, select, button:not([data-close])");
+      const panel = panelRef.current;
+      const el =
+        panel?.querySelector<HTMLElement>("[data-autofocus]") ??
+        panel?.querySelector<HTMLElement>("input, textarea, select, button:not([data-close])");
       (el ?? panelRef.current)?.focus();
     }, 30);
     const onKey = (e: KeyboardEvent) => {

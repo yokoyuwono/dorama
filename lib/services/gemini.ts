@@ -52,7 +52,8 @@ async function callGemini(system: string, user: string): Promise<unknown> {
 
 function short(s: string, n = 60) {
   const t = s.trim().replace(/\s+/g, " ");
-  return t.length > n ? t.slice(0, n).replace(/[,\s]+\S*$/, "") : t;
+  const cut = t.length > n ? t.slice(0, n).replace(/[,\s]+\S*$/, "") : t;
+  return cut.replace(/[\s,&+/-]+$/, "");
 }
 
 function mockHooks(b: ProductBrief): Hook[] {
