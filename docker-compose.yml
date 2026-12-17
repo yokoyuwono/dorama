@@ -1,0 +1,59 @@
+# Local run:   docker compose up --build        → http://localhost:3000
+# With Redis + BullMQ worker (production-like queue):
+#              QUEUE_DRIVER=bullmq RATE_LIMIT_DRIVER=redis WORKER_INPROCESS=false docker compose --profile bullmq up --build
+services:
+  app:
+    build:
+      context: .
+      target: runner
+    ports:
+      - "3000:3000"
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env.local
+        required: false
+    environment:
+      DATABASE_PATH: /app/data/kilatads.db
+      QUEUE_DRIVER: ${QUEUE_DRIVER:-db}
+      RATE_LIMIT_DRIVER: ${RATE_LIMIT_DRIVER:-db}
+      WORKER_INPROCESS: ${WORKER_INPROCESS:-true}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - kilat-data:/app/data
+      - kilat-uploads:/app/public/uploads
+      - kilat-outputs:/app/public/outputs
+    restart: unless-stopped
+
+  worker:
+    profiles: ["bullmq"]
+    build:
+      context: .
+      target: worker
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env.local
+        required: false
+    environment:
+      DATABASE_PATH: /app/data/kilatads.db
+      QUEUE_DRIVER: ${QUEUE_DRIVER:-bullmq}
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - kilat-data:/app/data
+      - kilat-uploads:/app/public/uploads
+      - kilat-outputs:/app/public/outputs
+    depends_on:
+      - redis
+    restart: unless-stopped
+
+  redis:
+    profiles: ["bullmq"]
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  kilat-data:
+  kilat-uploads:
+  kilat-outputs:

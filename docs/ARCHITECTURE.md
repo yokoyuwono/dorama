@@ -9,7 +9,7 @@ Next.js 16 (App Router, TypeScript, Tailwind v4) app converted from the Google S
 |---|---|---|
 | `MOCK_MODE` | `true` — Gemini, fal.ai, TTS, Midtrans, OTP simulated | `false` |
 | DB | SQLite via Drizzle (`lib/db`, `./data/kilatads.db`) | Supabase Postgres (`supabase/migrations/001_init.sql`) |
-| `STORAGE_DRIVER` | `local` → `public/uploads` (temp) & `public/outputs` | `r2` (`lib/r2.ts`) |
+| `STORAGE_DRIVER` | `local` → `public/uploads` (temp) & `public/outputs`, served by `app/media/[...path]` at `/media/...` (Range support) | `r2` (`lib/r2.ts`) |
 | `QUEUE_DRIVER` | `db` → in-process poller on `render_jobs` | `bullmq` (Redis) + `npm run worker` |
 | `RATE_LIMIT_DRIVER` | `db` (`rate_limits` table) | `redis` |
 

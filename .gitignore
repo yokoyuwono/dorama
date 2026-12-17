@@ -48,3 +48,6 @@ next-env.d.ts
 !/public/uploads/.gitkeep
 /public/outputs/*
 !/public/outputs/.gitkeep
+
+# extra CA certs for Docker builds (never commit)
+/docker/certs/*.crt
