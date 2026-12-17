@@ -39,7 +39,7 @@ Shared components (`components/ui`): `Button`/`ButtonLink` (variants `primary` l
 `maskContact` (`lib/format.ts`), `api()` + `ApiError` (`lib/api-client.ts`).
 
 Client hooks: `useSession()` → `{ user, loading, mockMode, refresh, setUser, logout }`,
-`useToast()` → `toast({ tone, title, description })`, `useUI()` → `{ openCreditCheck }`.
+`useToast()` → returns the `toast({ tone, title, description })` function, `useUI()` → `{ openCreditCheck }`.
 
 ## Pricing (config/pricing.json via lib/pricing.ts)
 

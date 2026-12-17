@@ -122,7 +122,10 @@ export async function generateVideoScript(b: ProductBrief & { hook: string; dura
       scene_1_image_prompt: `Indonesian UGC creator holding ${p} close to camera, ${style.label} style`,
       video_motion_prompt: "Creator smiles and slowly raises the product toward the camera",
       caption: `${sanitizeAdCopy(b.hook)} ✨ ${p} — ${short(b.benefits, 80)}. Checkout di keranjang kuning ya!`,
-      hashtags: ["#racunshopee", "#tiktokshop", "#reviewjujur", "#umkmindonesia", `#${p.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20) || "produklokal"}`],
+      hashtags: [
+        ({ racun_shopee: "#racunshopee", review_jujur: "#reviewjujur", problem_solution: "#solusipraktis" } as Record<string, string>)[b.style] ?? "#racunshopee",
+        "#tiktokshop",
+        "#umkmindonesia", `#${p.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 20) || "produklokal"}`],
     };
   }
   const vars = {
