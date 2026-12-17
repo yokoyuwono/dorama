@@ -9,6 +9,7 @@ import "server-only";
 import { and, eq, lte, sql } from "drizzle-orm";
 import { getDb, schema } from "@/lib/db";
 import { PRICING, commissionFor, commissionRate } from "@/lib/pricing";
+import { env } from "@/lib/env";
 import type { Transaction, User } from "@/lib/db/schema";
 
 export const REF_COOKIE = "ref_code";
@@ -40,7 +41,8 @@ export function isSelfReferral(
   const owner = getDb().select().from(schema.users).where(eq(schema.users.id, affiliate.userId)).get();
   if (!owner) return false;
   if (buyer.contact && (buyer.contact === owner.email || buyer.contact === owner.whatsapp)) return true;
-  if (buyer.ipHash && owner.signupIpHash && buyer.ipHash === owner.signupIpHash) return true;
+  // IP matching is skipped in mock mode: on localhost every account shares one IP.
+  if (!env.MOCK_MODE && buyer.ipHash && owner.signupIpHash && buyer.ipHash === owner.signupIpHash) return true;
   return false;
 }
 
@@ -116,4 +118,20 @@ export function affiliateBalances(affiliateId: string) {
     requested: by.requested ?? 0,
     paid: by.paid ?? 0,
   };
+}
+
+/** Admin payout: mark a requested withdrawal (and its commissions) as paid. */
+export function markWithdrawalPaid(withdrawalId: string) {
+  const db = getDb();
+  return db.transaction((tx) => {
+    const w = tx
+      .update(schema.withdrawals)
+      .set({ status: "paid", paidAt: new Date() })
+      .where(and(eq(schema.withdrawals.id, withdrawalId), eq(schema.withdrawals.status, "requested")))
+      .returning()
+      .get();
+    if (!w) return null;
+    tx.update(schema.commissions).set({ status: "paid" }).where(eq(schema.commissions.withdrawalId, w.id)).run();
+    return w;
+  });
 }

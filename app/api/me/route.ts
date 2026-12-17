@@ -8,7 +8,7 @@ import { env } from "@/lib/env";
 
 /**
  * GET /api/me → { user | null, mockMode, subscription?, ledger? }
- * Add ?include=ledger for the 20 most recent credit_ledger rows (Cek Kredit modal).
+ * Add ?include=ledger for the most recent credit_ledger rows (Cek Kredit modal); ?ledgerLimit=1..200 (default 50).
  */
 export async function GET(req: Request) {
   const sessionUser = await getSessionUser();
@@ -16,7 +16,9 @@ export async function GET(req: Request) {
   rollSubscriptionPeriods(sessionUser.id);
   const user = getUserById(sessionUser.id)!;
   const db = getDb();
-  const include = new URL(req.url).searchParams.get("include")?.split(",") ?? [];
+  const params = new URL(req.url).searchParams;
+  const include = params.get("include")?.split(",") ?? [];
+  const ledgerLimit = Math.min(200, Math.max(1, Number(params.get("ledgerLimit")) || 50));
   const subscription =
     db
       .select()
@@ -30,7 +32,7 @@ export async function GET(req: Request) {
         .from(schema.creditLedger)
         .where(eq(schema.creditLedger.userId, user.id))
         .orderBy(desc(schema.creditLedger.createdAt))
-        .limit(20)
+        .limit(ledgerLimit)
         .all()
     : undefined;
   return json({ user: publicUser(user), mockMode: env.MOCK_MODE, subscription, ledger });

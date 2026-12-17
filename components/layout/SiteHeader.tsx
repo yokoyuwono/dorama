@@ -125,6 +125,9 @@ export function SiteHeader() {
               <button type="button" onClick={openCreditCheck} className="hidden sm:inline font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
                 Cek Kredit
               </button>
+              <Link href={`/masuk?next=${encodeURIComponent(pathname)}`} className="hidden sm:inline font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+                Masuk
+              </Link>
               {!loading ? (
                 <ButtonLink href={pathname === "/" ? "/#prompt-studio" : "/"} variant="dark" size="md" className="hidden sm:inline-flex">
                   Coba Gratis
