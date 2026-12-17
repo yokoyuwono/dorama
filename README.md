@@ -28,6 +28,8 @@ docker compose up --build
 ```
 
 Buka http://localhost:3000. Data (database, upload, hasil video) tersimpan di volume Docker `kilat-*`.
+Image berbasis Ubuntu 24.04 + Node 22 dan sudah berisi FFmpeg (libass), espeak-ng (voiceover simulasi bahasa Indonesia)
+dan font DejaVu. Kalau jaringanmu memakai proxy TLS perusahaan, taruh sertifikat CA (`*.crt`) di `docker/certs/` sebelum build.
 Untuk antrean ala produksi (Redis + BullMQ + worker terpisah):
 
 ```bash
