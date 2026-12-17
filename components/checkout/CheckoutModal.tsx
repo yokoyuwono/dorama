@@ -8,7 +8,7 @@ import { Spinner } from "@/components/ui/Spinner";
 import { useSession, type SessionUser } from "@/components/providers/SessionProvider";
 import { api, ApiError } from "@/lib/api-client";
 import { parseContact } from "@/lib/contact";
-import { PRICING, quote } from "@/lib/pricing";
+import { quote } from "@/lib/pricing";
 import { cn, formatRupiah } from "@/lib/format";
 import { RETAIL_CODES, packageView, type PackageView } from "./packages";
 
@@ -61,7 +61,7 @@ type Props = {
 /** Checkout QRIS Kilat — package → contact → promo → QRIS → polling → success. */
 export function CheckoutModal(props: Props) {
   return (
-    <Modal open={props.open} onClose={props.onClose} size="xl" title="Checkout QRIS Kilat" description="Bayar sekali pakai QRIS — kredit langsung masuk, tanpa kartu kredit.">
+    <Modal open={props.open} onClose={props.onClose} size="xl" title="Checkout">
       {props.open ? <CheckoutBody {...props} /> : null}
     </Modal>
   );
@@ -83,6 +83,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
   const [appliedPromo, setAppliedPromo] = useState<string | null>(null);
   const [promoStatus, setPromoStatus] = useState<PromoStatus>(null);
   const [promoLoading, setPromoLoading] = useState(false);
+  const [promoOpen, setPromoOpen] = useState(false);
   const [server, setServer] = useState<{ key: string; pricing: Pricing; promo: PromoStatus } | null>(null);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
@@ -271,18 +272,12 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
     <div className="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg pt-gutter-xs">
       {/* Left: order summary & package choice */}
       <div className={cn("md:col-span-6 flex-col gap-gutter-md", locked ? "hidden md:flex" : "flex")}>
-        <div className="flex flex-wrap items-center gap-gutter-xs">
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
-            <Icon name="bolt" className="text-body-sm" />
-            {user ? "Kredit langsung masuk ke akunmu" : "Tanpa Login • Langsung Render"}
+        {user ? (
+          <span className="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-card border border-light-outline font-label text-label-sm text-light-muted tabular-nums">
+            <Icon name="toll" className="text-body-sm" />
+            Saldo: {user.credits} kredit
           </span>
-          {user ? (
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface-card border border-light-outline font-label text-label-sm text-light-muted tabular-nums">
-              <Icon name="toll" className="text-body-sm" />
-              Saldo: {user.credits} kredit
-            </span>
-          ) : null}
-        </div>
+        ) : null}
 
         {preview ? (
           <div className="bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex items-center gap-gutter-md">
@@ -326,7 +321,6 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
                       <span className="flex flex-wrap items-center gap-gutter-xs">
                         <span className="font-headline text-title-md text-light-on-surface">{p.name}</span>
                         <span className={cn("px-2 py-0.5 rounded-full font-label text-label-sm", p.tier.startsWith("Pro") ? "bg-light-secondary text-light-on-secondary" : "bg-lime-soft text-light-on-primary-container")}>{p.tier}</span>
-                        {p.highlight ? <span className="px-2 py-0.5 rounded-full border border-light-outline font-label text-label-sm text-light-muted">Paling Laris</span> : null}
                       </span>
                       <span className="font-body text-body-sm text-light-muted">{p.subLabel}</span>
                     </span>
@@ -340,13 +334,13 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
             })}
           </div>
 
-          <Field label="No. WhatsApp atau Email" htmlFor={ids.contact} required error={contactError} hint="Link download video & bukti bayar dikirim ke sini." className="mt-gutter-xs">
+          <Field label="WhatsApp atau Email (untuk kirim video)" htmlFor={ids.contact} required error={contactError} className="mt-gutter-xs">
             <Input
               id={ids.contact}
               type="text"
               inputMode="email"
               autoComplete="email"
-              placeholder="contoh: 0812-3456-7890 atau nama@toko.id"
+              placeholder="0812-3456-7890 atau nama@toko.id"
               value={contact}
               aria-invalid={contactError ? true : undefined}
               aria-required
@@ -359,57 +353,66 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
             />
           </Field>
 
-          <Field
-            label="Kode Promo / Referral"
-            htmlFor={ids.promo}
-            hint={pkg.promoEligible ? `Diskon ${PRICING.promo.discountPct}% untuk paket reguler & tahunan.` : "Paket ini sudah harga spesial, tidak bisa digabung kode promo."}
-          >
-            {appliedPromo ? (
-              <div className="flex items-center justify-between gap-gutter-sm rounded-md border border-lime-hover/60 bg-lime-soft px-3.5 py-2.5">
-                <span className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-primary-container">
-                  <Icon name="local_offer" className="text-[18px]" />
-                  {appliedPromo}
-                </span>
-                <button type="button" onClick={removePromo} className="font-label text-label-sm text-light-muted hover:text-light-on-surface underline-offset-2 hover:underline">
-                  Hapus
-                </button>
-              </div>
-            ) : (
-              <div className="flex gap-gutter-sm">
-                <Input
-                  id={ids.promo}
-                  value={promoInput}
-                  placeholder="contoh: KILAT10 atau kode affiliate"
-                  autoCapitalize="characters"
-                  maxLength={40}
-                  onChange={(e) => {
-                    setPromoInput(e.target.value.toUpperCase());
-                    setPromoStatus(null);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") {
-                      e.preventDefault();
-                      void applyPromo();
-                    }
-                  }}
-                  className="uppercase placeholder:normal-case"
-                />
-                <Button variant="dark" onClick={applyPromo} loading={promoLoading} disabled={!promoInput.trim() || !pkg.promoEligible}>
-                  Pakai
-                </Button>
-              </div>
-            )}
-          </Field>
-          {(() => {
-            const msg = promoStatus ?? activePromo;
-            if (!msg) return null;
-            return (
-              <p role="status" className={cn("-mt-1 inline-flex items-center gap-1 font-body text-body-sm", msg.valid ? "text-emerald-deep" : "text-light-error")}>
-                <Icon name={msg.valid ? "check_circle" : "error"} className="text-[15px]" />
-                {msg.message}
-              </p>
-            );
-          })()}
+          {promoOpen || appliedPromo || promoStatus || activePromo ? (
+            <>
+            <Field
+              label="Kode Promo / Referral"
+              htmlFor={ids.promo}
+              hint={pkg.promoEligible ? undefined : "Paket ini sudah harga spesial, tanpa kode promo."}
+            >
+              {appliedPromo ? (
+                <div className="flex items-center justify-between gap-gutter-sm rounded-md border border-lime-hover/60 bg-lime-soft px-3.5 py-2.5">
+                  <span className="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-primary-container">
+                    <Icon name="local_offer" className="text-[18px]" />
+                    {appliedPromo}
+                  </span>
+                  <button type="button" onClick={removePromo} className="font-label text-label-sm text-light-muted hover:text-light-on-surface underline-offset-2 hover:underline">
+                    Hapus
+                  </button>
+                </div>
+              ) : (
+                <div className="flex gap-gutter-sm">
+                  <Input
+                    id={ids.promo}
+                    value={promoInput}
+                    placeholder="KILAT10 atau kode affiliate"
+                    autoCapitalize="characters"
+                    maxLength={40}
+                    onChange={(e) => {
+                      setPromoInput(e.target.value.toUpperCase());
+                      setPromoStatus(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        void applyPromo();
+                      }
+                    }}
+                    className="uppercase placeholder:normal-case"
+                  />
+                  <Button variant="dark" onClick={applyPromo} loading={promoLoading} disabled={!promoInput.trim() || !pkg.promoEligible}>
+                    Pakai
+                  </Button>
+                </div>
+              )}
+            </Field>
+            {(() => {
+              const msg = promoStatus ?? activePromo;
+              if (!msg) return null;
+              return (
+                <p role="status" className={cn("-mt-1 inline-flex items-center gap-1 font-body text-body-sm", msg.valid ? "text-emerald-deep" : "text-light-error")}>
+                  <Icon name={msg.valid ? "check_circle" : "error"} className="text-[15px]" />
+                  {msg.message}
+                </p>
+              );
+            })()}
+            </>
+          ) : (
+            <button type="button" onClick={() => setPromoOpen(true)} className="self-start inline-flex items-center gap-1 font-label text-label-md text-light-muted hover:text-light-on-surface underline-offset-2 hover:underline">
+              <Icon name="local_offer" className="text-body-md" />
+              Punya kode promo / referral?
+            </button>
+          )}
         </fieldset>
 
         <dl className="pt-gutter-md border-t border-light-outline flex flex-col gap-1.5">
@@ -429,7 +432,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
           </div>
           <p className="font-body text-body-sm text-light-muted text-right">
             Dapat <b className="font-label text-light-on-surface">{pkg.creditsLabel}</b>
-            {pkg.billingType === "annual" ? " selama 12 bulan" : " • kredit tidak hangus"}
+            {pkg.billingType === "annual" ? " selama 12 bulan" : null}
           </p>
         </dl>
       </div>
@@ -439,7 +442,6 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
         <div className="flex items-center justify-between gap-gutter-sm">
           <div className="flex items-center gap-gutter-xs">
             <span className="px-2.5 py-1 rounded bg-light-secondary text-light-on-secondary font-headline text-label-sm tracking-wider">QRIS</span>
-            <span className="font-label text-label-sm text-light-muted">Scan &amp; Bayar Instan</span>
           </div>
           {step === "qris" ? (
             <span
@@ -469,14 +471,6 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
               </div>
               <span className="font-body text-body-sm text-light-muted text-center">GoPay • OVO • DANA • ShopeePay • BCA • Mandiri</span>
             </div>
-            <ol className="flex flex-col gap-gutter-xs font-body text-body-sm text-light-muted">
-              {["Pilih paket & isi WhatsApp / email", "Klik Bayar — QRIS berlaku 15 menit", "Scan dari e-wallet / m-banking apa pun", "Kredit masuk otomatis, langsung render"].map((s, i) => (
-                <li key={s} className="flex items-start gap-gutter-sm">
-                  <span className="w-5 h-5 rounded-full bg-light-surface border border-light-outline inline-flex items-center justify-center font-label text-label-sm text-light-on-surface shrink-0">{i + 1}</span>
-                  {s}
-                </li>
-              ))}
-            </ol>
             {payError ? (
               <p role="alert" className="inline-flex items-start gap-1 font-body text-body-sm text-light-error">
                 <Icon name="error" className="text-[15px] mt-0.5" />
@@ -486,7 +480,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
             <Button size="lg" icon="qr_code_2" onClick={pay} loading={paying} className="w-full mt-auto">
               Bayar {formatRupiah(pricing.net)} dengan QRIS
             </Button>
-            <p className="font-body text-body-sm text-light-muted text-center">Pembayaran diproses Midtrans • aman &amp; terenkripsi</p>
+            <p className="font-body text-body-sm text-light-muted text-center">Render gagal? Kredit kembali otomatis.</p>
           </>
         ) : null}
 
@@ -506,7 +500,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
             </div>
             <p className="inline-flex items-center justify-center gap-gutter-xs font-body text-body-sm text-light-muted" aria-live="polite">
               <Spinner className="text-light-muted" />
-              Menunggu pembayaran… status dicek otomatis
+              Menunggu pembayaran…
             </p>
             {isMock ? (
               <Button variant="dark" icon="science" onClick={simulatePay} loading={mockPaying} className="w-full">
@@ -514,7 +508,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
               </Button>
             ) : null}
             <Button variant={isMock ? "outline" : "primary"} size="lg" icon="check_circle" onClick={manualCheck} loading={checking} className="w-full">
-              Saya Sudah Bayar • Cek Status
+              Saya Sudah Bayar
             </Button>
             {payError ? <p role="alert" className="font-body text-body-sm text-light-error text-center">{payError}</p> : null}
             <div className="flex items-center justify-between gap-gutter-sm">
@@ -555,7 +549,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
             </span>
             <div className="flex flex-col gap-1">
               <h3 className="font-headline text-title-lg text-light-on-surface">QRIS sudah kedaluwarsa</h3>
-              <p className="font-body text-body-md text-light-muted">Belum ada pembayaran yang masuk dalam 15 menit. Buat QR baru untuk melanjutkan — saldo kamu tidak terpotong.</p>
+              <p className="font-body text-body-md text-light-muted">Belum ada pembayaran dalam 15 menit. Saldo tidak terpotong.</p>
             </div>
             <Button size="lg" icon="refresh" onClick={newQr} loading={paying} className="w-full">
               Buat QR Baru

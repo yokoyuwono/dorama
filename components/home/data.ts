@@ -10,12 +10,11 @@ export const SAMPLE_PHOTOS: Record<"serum" | "kopi", SamplePhoto> = {
   kopi: { url: "/demo/kopi-susu.png", fileName: "kopi-susu-gula-aren.png", label: "Kopi Susu Gula Aren" },
 };
 
-export type Preset = { id: string; /** shown as a quick-fill chip when set */ chip?: string; brief: Brief; sample?: keyof typeof SAMPLE_PHOTOS };
+export type Preset = { id: string; brief: Brief; sample?: keyof typeof SAMPLE_PHOTOS };
 
 export const PRESETS: Preset[] = [
   {
     id: "skincare",
-    chip: "Racun Shopee Skincare",
     sample: "serum",
     brief: {
       productName: "Serum Wajah Glowing 30ml",
@@ -26,7 +25,6 @@ export const PRESETS: Preset[] = [
   },
   {
     id: "kopi",
-    chip: "Review Jujur Kopi",
     sample: "kopi",
     brief: {
       productName: "Kopi Susu Gula Aren Pouch 500ml",
@@ -37,7 +35,6 @@ export const PRESETS: Preset[] = [
   },
   {
     id: "fashion",
-    chip: "Promo Fashion",
     brief: {
       productName: "Outerwear Linen Oversize Premium",
       benefits: "Bahan linen adem dipakai seharian, potongan oversize, promo payday diskon 40%",

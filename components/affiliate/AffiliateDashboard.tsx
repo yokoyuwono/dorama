@@ -78,18 +78,12 @@ function JoinedDashboard({ data, refetch }: { data: Joined; refetch: () => void 
     <section className="max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
       <header className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-sm">
         <div className="flex flex-col gap-1">
-          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Dashboard Partner Affiliate</h1>
-          <p className="font-body text-body-md text-light-muted">
-            Pantau klik link referral, komisi yang sedang ditahan, dan cairkan saldo ke rekening atau e-wallet Anda.
-          </p>
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Dashboard Affiliate</h1>
         </div>
         <div className="flex flex-wrap gap-gutter-xs self-start sm:self-auto">
           <Badge tone="dark" icon="workspace_premium">
             Tier {data.tierLabel}
           </Badge>
-          <span className="px-3 py-1 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
-            Komisi {COMMISSION_RANGE} • Pembeli Diskon {rules.buyerDiscountPct}% • Lock {rules.lockDays} Hari
-          </span>
         </div>
       </header>
 
@@ -101,14 +95,13 @@ function JoinedDashboard({ data, refetch }: { data: Joined; refetch: () => void 
             <span className="font-headline text-headline-lg text-light-on-surface tabular-nums">{clicks.total.toLocaleString("id-ID")}</span>
             <span className="px-2 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">+{clicks.last7d} minggu ini</span>
           </div>
-          <span className="font-body text-body-sm text-light-muted">Unik per perangkat / 24 jam. Klik kamu sendiri tidak dihitung.</span>
+          <span className="font-body text-body-sm text-light-muted">Klik unik</span>
         </article>
 
         <article className="h-full bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-sm">
           <KpiHead label={`Komisi Tertahan (${rules.holdingDays} Hari)`} icon="schedule" />
           <div className="flex items-baseline flex-wrap gap-gutter-sm">
             <span className="font-headline text-headline-lg text-light-on-surface tabular-nums">{formatRupiah(balances.holding)}</span>
-            <span className="font-body text-body-sm text-light-muted">Menunggu kliring</span>
           </div>
           <span className="font-body text-body-sm text-light-muted">
             Sudah dicairkan: <strong className="text-light-on-surface tabular-nums">{formatRupiah(balances.paid)}</strong>
@@ -140,7 +133,7 @@ function JoinedDashboard({ data, refetch }: { data: Joined; refetch: () => void 
         <div className="flex flex-col gap-1 shrink-0">
           <h2 className="font-headline text-title-md text-light-on-surface">Link Referral Anda</h2>
           <span className="font-body text-body-sm text-light-muted">
-            Kode <strong className="font-label text-light-on-surface tracking-wider">{affiliate.code}</strong> · bisa juga diketik di kolom Kode Promo saat checkout
+            Kode <strong className="font-label text-light-on-surface tracking-wider">{affiliate.code}</strong>
           </span>
         </div>
         <div className="flex-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm lg:max-w-2xl">
@@ -167,7 +160,7 @@ function JoinedDashboard({ data, refetch }: { data: Joined; refetch: () => void 
       </article>
 
       <CommissionHistory rows={commissions} />
-      <WithdrawalHistory rows={withdrawals} payoutDay={rules.payoutDay} nextPayoutDate={data.nextPayoutDate} />
+      <WithdrawalHistory rows={withdrawals} nextPayoutDate={data.nextPayoutDate} />
 
       <div className="flex flex-col gap-gutter-md">
         <h2 className="font-headline text-title-lg text-light-on-surface">Aturan Program</h2>
@@ -218,10 +211,7 @@ function CommissionHistory({ rows }: { rows: CommissionRow[] }) {
   return (
     <article className="bg-light-surface border border-light-outline rounded-lg overflow-hidden flex flex-col">
       <header className="px-gutter-lg py-gutter-md border-b border-light-outline flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm bg-light-surface-card">
-        <div className="flex flex-col">
-          <h2 className="font-headline text-title-md text-light-on-surface">Riwayat Komisi</h2>
-          <p className="font-body text-body-sm text-light-muted">Pembelian paket melalui link / kode referral Anda. Komisi dihitung otomatis dari nilai bersih.</p>
-        </div>
+        <h2 className="font-headline text-title-md text-light-on-surface">Riwayat Komisi</h2>
         {rows.length ? <Badge tone="neutral">{rows.length} transaksi</Badge> : null}
       </header>
 
@@ -232,7 +222,7 @@ function CommissionHistory({ rows }: { rows: CommissionRow[] }) {
           </span>
           <h3 className="font-headline text-title-md text-light-on-surface">Belum ada transaksi komisi</h3>
           <p className="font-body text-body-md text-light-muted max-w-md text-pretty">
-            Bagikan link referral Anda ke grup seller TikTok, Shopee, atau komunitas UMKM untuk mulai mendapatkan komisi {COMMISSION_RANGE} setiap pembelian.
+            Bagikan link referral untuk mulai dapat komisi {COMMISSION_RANGE}.
           </p>
         </div>
       ) : (
@@ -257,10 +247,7 @@ function CommissionHistory({ rows }: { rows: CommissionRow[] }) {
                       <td className="px-gutter-lg py-3 font-body text-body-md text-light-on-surface tabular-nums whitespace-nowrap">{formatDate(c.createdAt)}</td>
                       <td className="px-gutter-lg py-3 font-body text-body-sm text-light-muted">{c.buyer}</td>
                       <td className="px-gutter-lg py-3">
-                        <div className="flex flex-col">
-                          <span className="font-body text-body-md text-light-on-surface">{c.packageName}</span>
-                          <span className="font-body text-body-sm text-light-muted">{c.packageDetail}</span>
-                        </div>
+                        <span className="font-body text-body-md text-light-on-surface">{c.packageName}</span>
                       </td>
                       <td className="px-gutter-lg py-3 text-right font-body text-body-md text-light-on-surface tabular-nums whitespace-nowrap">{formatRupiah(c.netAmount)}</td>
                       <td className="px-gutter-lg py-3 text-right font-body text-body-md text-light-muted tabular-nums">{c.ratePct}%</td>
@@ -316,12 +303,11 @@ const WD_STATUS: Record<WithdrawalRow["status"], { tone: BadgeTone; label: strin
   rejected: { tone: "error", label: "Ditolak" },
 };
 
-function WithdrawalHistory({ rows, payoutDay, nextPayoutDate }: { rows: WithdrawalRow[]; payoutDay: string; nextPayoutDate: string }) {
+function WithdrawalHistory({ rows, nextPayoutDate }: { rows: WithdrawalRow[]; nextPayoutDate: string }) {
   return (
     <article className="bg-light-surface border border-light-outline rounded-lg overflow-hidden">
       <header className="px-gutter-lg py-gutter-md border-b border-light-outline bg-light-surface-card flex flex-col">
         <h2 className="font-headline text-title-md text-light-on-surface">Riwayat Penarikan</h2>
-        <p className="font-body text-body-sm text-light-muted">Dicairkan admin setiap hari {payoutDay}.</p>
       </header>
       {rows.length === 0 ? (
         <p className="px-gutter-lg py-gutter-lg font-body text-body-md text-light-muted">Belum ada penarikan. Saldo Siap Cair bisa ditarik mulai {formatRupiah(PRICING.affiliate.minWithdrawIdr)}.</p>

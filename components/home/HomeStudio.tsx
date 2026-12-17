@@ -181,11 +181,6 @@ export function HomeStudio() {
   return (
     <>
       <section id="prompt-studio" className="scroll-mt-20 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-xl pb-gutter-lg flex flex-col items-center text-center gap-gutter-md">
-        <div className="inline-flex items-center gap-gutter-xs px-3.5 py-1 rounded-full bg-light-surface-card border border-light-outline">
-          <Icon name="verified" className="text-light-on-surface text-body-md" />
-          <span className="font-label text-label-sm text-light-muted">Khusus Seller UMKM &amp; Kreator Indonesia • Bayar Eceran QRIS</span>
-        </div>
-
         <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Bikin Video Iklan UGC, Tanpa Sewa Studio</h1>
 
         <p className="font-body text-body-lg text-light-on-surface">
@@ -221,7 +216,7 @@ export function HomeStudio() {
         </div>
 
         {/* Structured prompt box */}
-        <form ref={formRef} onSubmit={submit} noValidate className="w-full max-w-[820px] mt-gutter-xs text-left" aria-describedby={`${uid}-mode-hint`}>
+        <form ref={formRef} onSubmit={submit} noValidate className="w-full max-w-[820px] mt-gutter-xs text-left">
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -234,12 +229,6 @@ export function HomeStudio() {
               dragOver ? "border-lime-hover ring-4 ring-lime-soft" : "border-light-outline",
             )}
           >
-            <p id={`${uid}-mode-hint`} className="font-body text-body-sm text-light-muted">
-              {mode === "video"
-                ? "Hasil gratis: 5 hook TikTok + 1 foto konsep AI influencer. Lanjut render jadi video bersuara + subtitle."
-                : "Hasil gratis: foto AI influencer lokal memegang produkmu + 5 hook. Lanjut render jadi Foto Iklan 9:16 tanpa watermark."}
-            </p>
-
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <StudioField id={ids.name} label="Nama Produk" error={errors.productName}>
                 <input
@@ -310,7 +299,6 @@ export function HomeStudio() {
                   );
                 })}
               </div>
-              <p className="font-body text-body-sm text-light-muted">{PROMPTS.styles.find((s) => s.code === brief.style)?.description}</p>
             </div>
 
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline">
@@ -372,32 +360,17 @@ export function HomeStudio() {
               </Button>
             </div>
             <p id={`${ids.file}-hint`} className={cn("-mt-gutter-sm font-body text-body-sm", errors.photo ? "text-light-error" : "text-light-muted")} role={errors.photo ? "alert" : undefined}>
-              {errors.photo ?? `.jpg / .png maks. ${PRICING.freePreview.maxUploadMb} MB • bisa drag & drop • Gratis ${PRICING.freePreview.maxPerWindow}x per ${PRICING.freePreview.windowHours} jam, tanpa login.`}
+              {errors.photo ?? `Gratis ${PRICING.freePreview.maxPerWindow}x ${PRICING.freePreview.windowHours === 24 ? "sehari" : `per ${PRICING.freePreview.windowHours} jam`}, tanpa login.`}
             </p>
 
             {submitting ? <GeneratingOverlay stage={stage} /> : null}
           </div>
         </form>
 
-        <div className="flex flex-wrap items-center justify-center gap-gutter-sm" aria-label="Isi cepat contoh produk">
-          {PRESETS.filter((p) => p.chip).map((p) => (
-            <button
-              key={p.id}
-              type="button"
-              onClick={() => applyPreset(p.id)}
-              className="px-3 py-1 rounded-full bg-light-surface-card border border-light-outline font-label text-label-sm text-light-muted hover:text-light-on-surface hover:border-light-outline-strong transition-colors duration-state-change"
-            >
-              {p.chip}
-            </button>
-          ))}
-        </div>
       </section>
 
       <section id="gaya-populer" className="scroll-mt-20 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-md pb-section flex flex-col gap-gutter-md">
-        <header className="flex items-center justify-between gap-gutter-md">
-          <h2 className="font-headline text-title-lg text-light-on-surface">Gaya Iklan Populer</h2>
-          <span className="font-label text-label-md text-light-muted">Klik kartu untuk isi otomatis</span>
-        </header>
+        <h2 className="font-headline text-title-lg text-light-on-surface">Gaya Iklan Populer</h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
           {STYLE_CARDS.map((c) => (
             <StyleCardButton key={c.id} card={c} onPick={() => applyPreset(c.presetId, c.style, true)} />

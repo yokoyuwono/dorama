@@ -120,7 +120,7 @@ export function ProjectLoading({ job, stages, pct, mockMode }: { job: JobDetail;
 
         <div className="flex items-start gap-gutter-sm px-1 font-body text-body-sm text-light-muted">
           <Icon name="info" className="text-body-lg shrink-0" />
-          <p>Boleh tutup halaman ini — proses tetap berjalan dan hasilnya tersimpan di menu Proyek Saya.</p>
+          <p>Boleh tutup halaman ini, hasilnya tersimpan di Proyek Saya.</p>
         </div>
       </div>
     </div>

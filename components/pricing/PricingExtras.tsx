@@ -12,32 +12,35 @@ function quality(a: Action & { hooks?: number }) {
 /** "Berapa kredit per iklan?" table, promo/referral note and FAQ — all numbers from config/pricing.json. */
 export function PricingExtras() {
   const promo = PRICING.promo.discountPct;
-  const notEligible = [...PRICING.retailPackages, ...PRICING.annualPlans].filter((p) => !p.promoEligible).map((p) => p.name);
   const coba = PRICING.retailPackages[0];
   const faqs = [
     {
       q: "Apakah kredit eceran bisa hangus?",
-      a: `Tidak. Kredit dari paket eceran QRIS aktif selamanya. Untuk langganan tahunan, kredit diisi ulang setiap ${PRICING.subscription.periodDays} hari.`,
+      a: `Tidak. Kredit eceran aktif selamanya. Kredit langganan diisi ulang tiap ${PRICING.subscription.periodDays} hari.`,
     },
     {
       q: "Bagaimana kalau render video gagal?",
-      a: "Sistem mencoba ulang otomatis 1x. Jika tetap gagal, kredit yang terpotong dikembalikan otomatis ke saldo kamu (auto-refund) — tidak perlu lapor admin.",
+      a: "Sistem mencoba ulang 1x. Kalau tetap gagal, kredit kembali otomatis ke saldo.",
     },
     {
       q: "Bayarnya pakai apa?",
-      a: "QRIS — bisa di-scan dari GoPay, OVO, DANA, ShopeePay, LinkAja, dan semua aplikasi m-banking. Tanpa kartu kredit, kredit masuk otomatis begitu pembayaran terkonfirmasi.",
+      a: "QRIS dari e-wallet (GoPay, OVO, DANA, ShopeePay) atau m-banking apa pun. Kredit masuk otomatis setelah bayar.",
     },
     {
       q: "Harus daftar akun dulu?",
-      a: "Tidak. Cukup isi nomor WhatsApp atau email saat checkout — akun dibuat otomatis dan kamu langsung masuk setelah bayar. Masuk lagi kapan saja pakai kode OTP.",
+      a: "Tidak. Cukup isi WhatsApp atau email saat checkout, akun dibuat otomatis.",
     },
     {
       q: `Apa bedanya Video Hemat dan Video Pro?`,
-      a: `Video Hemat dirender 768p (cocok untuk tes iklan banyak varian), Video Pro 1080p dengan gerakan kamera sinematik untuk iklan utama. Keduanya sudah termasuk voiceover Indonesia, subtitle TikTok & musik latar.`,
+      a: "Hemat 768p, cocok untuk tes banyak varian. Pro 1080p dengan gerakan kamera sinematik untuk iklan utama.",
     },
     {
       q: "Bisa coba dulu sebelum bayar?",
-      a: `Bisa. Free Preview ${PRICING.freePreview.maxPerWindow}x per ${PRICING.freePreview.windowHours} jam: 5 hook + 1 foto konsep AI influencer. Kalau cocok, paket termurah mulai ${formatRupiah(coba.priceIdr)}.`,
+      a: `Bisa, preview gratis ${PRICING.freePreview.maxPerWindow}x per ${PRICING.freePreview.windowHours} jam. Paket termurah mulai ${formatRupiah(coba.priceIdr)}.`,
+    },
+    {
+      q: "Boleh dipakai untuk iklan berbayar?",
+      a: "Boleh. Video MP4 9:16 bebas dipakai untuk iklan komersial.",
     },
   ];
 
@@ -45,17 +48,13 @@ export function PricingExtras() {
     <section className="max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pb-section flex flex-col gap-gutter-xl">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-          <header className="flex flex-col gap-gutter-xs">
-            <h2 className="font-headline text-headline-md text-light-on-surface">Berapa kredit per iklan?</h2>
-            <p className="font-body text-body-md text-light-muted">Satu saldo kredit untuk semua jenis output — pilih kualitas saat render.</p>
-          </header>
+          <h2 className="font-headline text-headline-md text-light-on-surface">Berapa kredit per iklan?</h2>
           <div className="overflow-x-auto rounded-lg border border-light-outline">
             <table className="w-full text-left">
               <thead className="bg-light-surface-card border-b border-light-outline">
                 <tr className="font-label text-label-md text-light-muted">
                   <th scope="col" className="px-gutter-md py-3 font-medium">Hasil</th>
                   <th scope="col" className="px-gutter-md py-3 font-medium">Kualitas</th>
-                  <th scope="col" className="px-gutter-md py-3 font-medium hidden sm:table-cell">Model AI</th>
                   <th scope="col" className="px-gutter-md py-3 font-medium text-right">Kredit</th>
                 </tr>
               </thead>
@@ -69,7 +68,6 @@ export function PricingExtras() {
                       </span>
                     </th>
                     <td className="px-gutter-md py-3 text-light-muted">{quality(a)}</td>
-                    <td className="px-gutter-md py-3 text-light-muted hidden sm:table-cell">{a.model ?? "—"}</td>
                     <td className="px-gutter-md py-3 text-right tabular-nums">
                       {a.credits === 0 ? (
                         <span className="px-2 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Gratis</span>
@@ -84,28 +82,11 @@ export function PricingExtras() {
           </div>
         </div>
 
-        <aside className="lg:col-span-5 flex flex-col gap-gutter-md">
-          <div className="rounded-lg bg-lime-soft border border-lime-hover/40 p-gutter-lg flex flex-col gap-gutter-sm">
-            <span className="inline-flex items-center gap-gutter-xs font-headline text-title-md text-light-on-primary-container">
-              <Icon name="sell" className="text-title-lg" />
-              Punya kode promo / referral?
-            </span>
-            <p className="font-body text-body-md text-light-on-primary-container text-pretty">
-              Masukkan di checkout untuk <b className="font-label">diskon {promo}%</b> paket eceran & tahunan. Datang dari link affiliate (<code className="font-label">?ref=KODE</code>)? Diskonnya terpasang otomatis.
-              {notEligible.length ? ` Tidak berlaku untuk ${notEligible.join(", ")}.` : ""}
-            </p>
-          </div>
-          <div className="rounded-lg bg-light-surface-card border border-light-outline p-gutter-lg flex flex-col gap-gutter-sm">
-            <span className="inline-flex items-center gap-gutter-xs font-headline text-title-md text-light-on-surface">
-              <Icon name="shield" className="text-title-lg" />
-              Aman & transparan
-            </span>
-            <ul className="flex flex-col gap-1.5 font-body text-body-md text-light-muted">
-              <li>• Pembayaran QRIS diproses Midtrans</li>
-              <li>• Kredit dipotong saat render dimulai, dikembalikan otomatis jika gagal</li>
-              <li>• Hasil video MP4 9:16 bebas dipakai untuk iklan komersial</li>
-            </ul>
-          </div>
+        <aside className="lg:col-span-5 rounded-lg bg-lime-soft border border-lime-hover/40 p-gutter-lg flex items-start gap-gutter-sm lg:mt-12">
+          <Icon name="sell" className="text-title-lg text-light-on-primary-container shrink-0" />
+          <p className="font-body text-body-md text-light-on-primary-container text-pretty">
+            Punya kode promo atau link referral? <b className="font-label">Diskon {promo}%</b> di checkout.
+          </p>
         </aside>
       </div>
 

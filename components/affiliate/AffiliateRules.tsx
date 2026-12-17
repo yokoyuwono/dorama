@@ -7,19 +7,19 @@ const tiers = Object.values(A.tiers);
 export const COMMISSION_RANGE = `${Math.round(Math.min(...tiers.map((t) => t.rate)) * 100)}–${Math.round(Math.max(...tiers.map((t) => t.rate)) * 100)}%`;
 
 export const AFFILIATE_RULES = [
-  { icon: "sell", title: `Pembeli hemat ${A.buyerDiscountPct}%`, text: "Diskon otomatis untuk paket eceran & tahunan yang eligible saat pakai link / kode kamu." },
+  { icon: "sell", title: `Pembeli hemat ${A.buyerDiscountPct}%`, text: "Otomatis lewat link atau kode kamu." },
   {
     icon: "percent",
     title: `Komisi ${COMMISSION_RANGE}`,
-    text: `${tiers.map((t) => `${t.label} ${Math.round(t.rate * 100)}%`).join(" · ")} dari nilai bersih transaksi — dihitung otomatis.`,
+    text: `${tiers.map((t) => `${t.label} ${Math.round(t.rate * 100)}%`).join(" · ")} dari nilai bersih.`,
   },
-  { icon: "cookie", title: `Cookie ${A.cookieDays} hari`, text: "Klik terakhir yang dihitung. Pembeli boleh checkout kapan saja dalam periode ini." },
-  { icon: "lock_clock", title: `Atribusi ${A.lockDays} hari`, text: "Setelah transaksi pertama, pembeli terkunci ke kode kamu — repeat order tetap jadi komisi." },
-  { icon: "hourglass_top", title: `Holding ${A.holdingDays} hari`, text: "Komisi ditahan sebentar untuk antisipasi refund, lalu otomatis Siap Cair." },
+  { icon: "cookie", title: `Cookie ${A.cookieDays} hari`, text: "Klik terakhir yang dihitung." },
+  { icon: "lock_clock", title: `Atribusi ${A.lockDays} hari`, text: "Repeat order pembeli tetap jadi komisimu." },
+  { icon: "hourglass_top", title: `Holding ${A.holdingDays} hari`, text: "Lalu otomatis jadi Siap Cair." },
   {
     icon: "payments",
     title: `Cair tiap ${A.payoutDay}`,
-    text: `Minimal penarikan ${formatRupiah(A.minWithdrawIdr)} ke rekening bank atau e-wallet.`,
+    text: `Minimal ${formatRupiah(A.minWithdrawIdr)} ke bank atau e-wallet.`,
   },
 ];
 
@@ -40,7 +40,7 @@ export function AffiliateRulesGrid({ compact, className }: { compact?: boolean; 
       <li className={cn("flex items-start gap-gutter-sm rounded-lg border border-dashed border-light-outline bg-light-surface-card sm:col-span-2 lg:col-span-3", compact ? "p-gutter-md" : "p-gutter-lg")}>
         <Icon name="gpp_maybe" className="text-[20px] text-light-muted mt-0.5" />
         <span className="font-body text-body-sm text-light-muted">
-          Self-referral (pembelian dengan WhatsApp, email, atau IP yang sama dengan pemilik kode) otomatis diblokir dan tidak menghasilkan komisi.
+          Pembelian dengan kontak atau IP yang sama dengan pemilik kode tidak dapat komisi.
         </span>
       </li>
     </ul>

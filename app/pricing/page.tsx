@@ -7,7 +7,7 @@ const minRetail = Math.min(...PRICING.retailPackages.map((p) => p.priceIdr));
 const maxDiscount = Math.max(...PRICING.annualPlans.map((p) => p.discountPct ?? 0));
 
 export const metadata: Metadata = {
-  title: "Harga & QRIS",
+  title: "Harga",
   description: `Paket eceran QRIS mulai ${formatRupiah(minRetail)} atau langganan tahunan hemat hingga ${maxDiscount}%. Tanpa kartu kredit.`,
 };
 

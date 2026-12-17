@@ -84,7 +84,7 @@ export function JoinAffiliateCard({
         >
           <h2 className="font-headline text-title-lg text-light-on-surface">Data Affiliate</h2>
 
-          <Field label="Kode Referral" htmlFor="aff-code" required error={errors.code} hint="Huruf besar & angka, 3–16 karakter. Dicek otomatis agar unik.">
+          <Field label="Kode Referral" htmlFor="aff-code" required error={errors.code} hint="3–16 huruf atau angka.">
             <Input
               id="aff-code"
               value={code}

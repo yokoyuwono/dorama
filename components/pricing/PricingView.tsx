@@ -10,7 +10,7 @@ import { useToast } from "@/components/providers/ToastProvider";
 import { CheckoutModal, type CheckoutPaidResult, type CheckoutPreview } from "@/components/checkout/CheckoutModal";
 import { ANNUAL_CODES, RETAIL_CODES } from "@/components/checkout/packages";
 import { api } from "@/lib/api-client";
-import { PRICING, getAction, getPackage, type ActionCode } from "@/lib/pricing";
+import { PRICING, getPackage } from "@/lib/pricing";
 import { cn, formatRupiah } from "@/lib/format";
 import { PricingExtras } from "./PricingExtras";
 
@@ -86,17 +86,13 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
         ) : null}
 
         <header className="flex flex-col items-center text-center gap-gutter-sm max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
-            <Icon name="qr_code_2" className="text-body-md" />
-            Tanpa Kartu Kredit • Bayar Instan Pakai QRIS
-          </span>
-          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Pilih Paket Sesuai Kebutuhan Iklanmu</h1>
+          <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Pilih Paket</h1>
           <p className="font-body text-body-md text-light-muted text-pretty">
-            Mulai eceran tanpa langganan bulanan, atau hemat hingga {MAX_ANNUAL_DISCOUNT}% untuk agensi dan brand.
+            Bayar pakai QRIS. Kredit eceran tidak hangus.
             {user ? (
               <>
                 {" "}
-                Saldo kamu sekarang <b className="font-label text-light-on-surface tabular-nums">{user.credits} kredit</b>.
+                Saldo kamu <b className="font-label text-light-on-surface tabular-nums">{user.credits} kredit</b>.
               </>
             ) : null}
           </p>
@@ -106,14 +102,14 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
             onChange={changeTab}
             className="mt-1 max-w-full flex-wrap justify-center"
             options={[
-              { value: "retail", label: "Paket Eceran (QRIS)", icon: "qr_code_2" },
-              { value: "annual", label: "Langganan Tahunan", icon: "event_repeat", badge: `Diskon s/d ${MAX_ANNUAL_DISCOUNT}%` },
+              { value: "retail", label: "Eceran", icon: "qr_code_2" },
+              { value: "annual", label: "Tahunan", icon: "event_repeat", badge: `Hemat s/d ${MAX_ANNUAL_DISCOUNT}%` },
             ]}
           />
         </header>
 
         {tab === "retail" ? (
-          <div role="tabpanel" aria-label="Paket Eceran (QRIS)" className="flex flex-col gap-gutter-md animate-fade-in">
+          <div role="tabpanel" aria-label="Paket Eceran" className="flex flex-col gap-gutter-md animate-fade-in">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
               {PRICING.retailPackages.map((p) => (
                 <RetailCard key={p.code} pkg={p} onBuy={() => setCheckoutPkg(p.code)} />
@@ -127,10 +123,10 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
               >
                 <span className="inline-flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface">
                   <Icon name="local_offer" className="text-title-md text-lime-hover" />
-                  Rutin bikin iklan tiap bulan? <b className="font-label">Paket {TRIPWIRE.name} {formatRupiah(TRIPWIRE.monthlyPriceIdr)}/bln</b>
+                  <b className="font-label">Paket {TRIPWIRE.name} {formatRupiah(TRIPWIRE.monthlyPriceIdr)}/bln</b>
                 </span>
                 <span className="inline-flex items-center gap-1 font-label text-label-md text-light-muted group-hover:text-light-on-surface">
-                  Lihat langganan <Icon name="arrow_forward" className="text-body-lg" />
+                  Lihat <Icon name="arrow_forward" className="text-body-lg" />
                 </span>
               </button>
             ) : null}
@@ -146,7 +142,7 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
                 ))}
             </div>
             <p className="font-body text-body-sm text-light-muted text-center">
-              Dibayar sekali per tahun via QRIS • kredit diisi ulang otomatis tiap {PRICING.subscription.periodDays} hari • semua paket tanpa watermark.
+              Dibayar sekali setahun, kredit diisi ulang tiap {PRICING.subscription.periodDays} hari.
             </p>
           </div>
         )}
@@ -172,9 +168,6 @@ function CheckItem({ children, filled }: { children: ReactNode; filled?: boolean
 }
 
 function RetailCard({ pkg, onBuy }: { pkg: Retail; onBuy: () => void }) {
-  const rec = getAction(pkg.recommendedAction as ActionCode);
-  const imageAd = getAction("image_ad");
-  const perCredit = Math.round(pkg.priceIdr / pkg.credits);
   return (
     <article
       className={cn(
@@ -193,30 +186,21 @@ function RetailCard({ pkg, onBuy }: { pkg: Retail; onBuy: () => void }) {
           <h2 className="font-headline text-headline-md text-light-on-surface">{pkg.name}</h2>
           <span className={cn("px-2.5 py-0.5 rounded-full font-label text-label-sm", pkg.tier.startsWith("Pro") ? "bg-light-secondary text-light-on-secondary" : "bg-lime-soft text-light-on-primary-container")}>{pkg.tier}</span>
         </div>
-        <p className={cn("font-label text-label-lg tabular-nums", pkg.highlight ? "text-light-on-surface" : "text-light-muted")}>{pkg.credits} Kredit • Sekali Bayar</p>
       </header>
       <div className="pb-gutter-md border-b border-light-outline flex flex-col gap-0.5">
         <span className="font-headline text-headline-lg text-light-on-surface tabular-nums">{formatRupiah(pkg.priceIdr)}</span>
-        <span className="font-body text-body-sm text-light-muted tabular-nums">≈ {formatRupiah(perCredit)} / kredit</span>
       </div>
       <div className="flex flex-col gap-gutter-sm flex-1">
-        <p className="font-label text-label-md text-light-on-surface">{pkg.description}</p>
         <ul className="flex flex-col gap-gutter-sm">
           {pkg.features.map((f) => (
             <CheckItem key={f} filled={pkg.highlight}>
               {f}
             </CheckItem>
           ))}
-          <CheckItem filled={pkg.highlight}>Kredit aktif selamanya, tidak hangus</CheckItem>
         </ul>
-        {rec && imageAd ? (
-          <p className="mt-auto font-body text-body-sm text-light-muted">
-            Setara {Math.floor(pkg.credits / rec.credits)}× {rec.shortLabel ?? rec.label} atau {Math.floor(pkg.credits / imageAd.credits)}× Foto Iklan
-          </p>
-        ) : null}
       </div>
       <Button variant={pkg.highlight ? "primary" : "outline"} size="lg" icon="qr_code_2" onClick={onBuy} className="w-full">
-        Beli via QRIS
+        Beli
       </Button>
     </article>
   );
@@ -241,7 +225,6 @@ function AnnualCard({ plan, onBuy }: { plan: Annual; onBuy: () => void }) {
           <h2 className="font-headline text-headline-md text-light-on-surface">{plan.name}</h2>
           {plan.discountPct ? <span className="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Diskon {plan.discountPct}%</span> : null}
         </div>
-        <p className={cn("font-label text-label-md tabular-nums", plan.highlight ? "text-light-on-surface" : "text-light-muted")}>{plan.monthlyCredits} Kredit / bulan</p>
       </header>
       <div className="flex flex-col gap-0.5 pb-gutter-sm border-b border-light-outline">
         {plan.anchorMonthlyIdr ? (
@@ -278,15 +261,16 @@ function TripwireBanner({ plan, onBuy }: { plan: Annual; onBuy: () => void }) {
           <Icon name="local_offer" className="text-title-md" />
         </span>
         <p className="font-body text-body-md text-light-on-surface tabular-nums text-balance">
-          Baru mau coba dulu? Ambil{" "}
           <span className="font-label text-label-lg">
             Paket {plan.name} {formatRupiah(plan.monthlyPriceIdr)}/bln
           </span>{" "}
-          (Bayar {formatRupiah(plan.yearlyPriceIdr)}/tahun) dapat {plan.monthlyCredits} Kredit/bulan + Unlimited Hook.
+          <span className="text-light-muted">
+            · {plan.monthlyCredits} kredit/bln · ditagih {formatRupiah(plan.yearlyPriceIdr)}/tahun
+          </span>
         </p>
       </div>
       <Button variant="dark" onClick={onBuy} className="shrink-0">
-        Ambil Promo {formatRupiah(plan.monthlyPriceIdr, { compact: true })}
+        Ambil Paket
       </Button>
     </article>
   );

@@ -12,7 +12,7 @@ import { cn, maskContact } from "@/lib/format";
 const NAV = [
   { href: "/", label: "Buat Iklan AI", match: (p: string) => p === "/" || p.startsWith("/preview") },
   { href: "/#gaya-populer", label: "Template UGC", match: () => false },
-  { href: "/pricing", label: "Harga & QRIS", match: (p: string) => p.startsWith("/pricing") },
+  { href: "/pricing", label: "Harga", match: (p: string) => p.startsWith("/pricing") },
   { href: "/affiliate", label: "Affiliate", match: (p: string) => p.startsWith("/affiliate") },
 ];
 

@@ -79,21 +79,11 @@ export function ProjectResult({
       {/* Right: actions */}
       <div className="lg:col-span-7 flex flex-col gap-gutter-md">
         <Card className="p-gutter-lg flex flex-col gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs">
-            <h2 className="font-headline text-title-lg text-light-on-surface">
-              {image ? "Foto Iklan Siap Upload ke Shopee & TikTok" : "Video MP4 Siap Upload ke TikTok & Shopee"}
-            </h2>
-            <p className="font-body text-body-sm text-light-muted tabular-nums">
-              {image
-                ? "Full HD 1080×1920 • JPG • Hook sudah tertempel"
-                : `Durasi ${o.durationSec ? `${Math.round(o.durationSec)} detik` : "—"} • Full HD 1080×1920 • Voiceover & subtitle Bahasa Indonesia`}
-            </p>
-          </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
             {assetUrl ? (
               <a href={assetUrl} download={`${fileBase}.${image ? "jpg" : "mp4"}`} className={buttonClass("primary", "lg", "flex-1")}>
                 <Icon name="download" className="text-[1.2em]" />
-                {image ? "Download Foto JPG" : "Download MP4 (Tanpa Watermark)"}
+                {image ? "Download Foto JPG" : "Download MP4"}
               </a>
             ) : null}
             <ButtonLink href={againHref} variant="outline" size="lg" icon="auto_awesome">
@@ -144,8 +134,7 @@ export function ProjectResult({
               <Icon name="movie_edit" className="text-title-md" />
             </span>
             <div className="flex flex-col">
-              <span className="font-label text-label-lg text-light-on-surface">Butuh 10 video iklan dikerjakan langsung oleh tim kami?</span>
-              <span className="font-body text-body-sm text-light-muted">Cocok untuk brand &amp; agensi yang butuh produksi rutin tiap minggu.</span>
+              <span className="font-label text-label-lg text-light-on-surface">Butuh banyak video rutin? Lihat paket agensi.</span>
             </div>
           </div>
           <ButtonLink href="/pricing" variant="dark" size="sm" iconRight="arrow_forward" className="shrink-0 self-start sm:self-auto">

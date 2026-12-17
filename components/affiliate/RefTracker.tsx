@@ -51,7 +51,7 @@ function RefTrackerInner() {
           toast({
             tone: "success",
             title: `Kode referral ${data.code} aktif`,
-            description: `Diskon ${data.discountPct ?? 10}% otomatis terpasang saat checkout QRIS.`,
+            description: `Diskon ${data.discountPct ?? 10}% terpasang otomatis.`,
           });
         }
       })

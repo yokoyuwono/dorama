@@ -122,7 +122,7 @@ export function ProjectView({ id }: { id: string }) {
         ? "Foto Iklan Siap Download"
         : "Video Iklan UGC Siap Download"
       : "Render Gagal — Kredit Aman";
-  const subtitle = [job.input.productName, hookNo, image ? "JPG 1080×1920" : `${job.input.resolution ?? ""} MP4 Tanpa Watermark`.trim()].join(" • ");
+  const subtitle = [job.input.productName, hookNo].join(" · ");
 
   return (
     <section className="max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
@@ -146,7 +146,7 @@ export function ProjectView({ id }: { id: string }) {
         </div>
       </div>
 
-      <PipelineStrip stages={stages} status={job.status} step={job.progressStep} />
+      {job.status !== "completed" ? <PipelineStrip stages={stages} status={job.status} step={job.progressStep} /> : null}
 
       {inFlight ? <ProjectLoading job={job} stages={stages} pct={pct} mockMode={mockMode} /> : null}
       {job.status === "completed" ? (

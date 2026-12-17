@@ -45,9 +45,9 @@ export function QuotaLimitModal({
           <Icon name="bolt" className="text-title-lg" />
         </span>
         <div className="flex flex-col gap-gutter-xs">
-          <h3 className="font-headline text-title-lg text-light-on-surface">Kuota Preview Gratis Habis</h3>
+          <h3 className="font-headline text-title-lg text-light-on-surface">Preview Gratis Sudah Terpakai</h3>
           <p className="font-body text-body-md text-light-muted text-pretty">
-            Jatah Free Preview ({maxPerWindow}x per {windowHours} jam) sudah terpakai dari jaringan ini. Lanjutkan dengan paket kredit eceran via QRIS — mulai dari paket termurah, tanpa langganan.
+            Jatah {maxPerWindow}x per {windowHours} jam sudah dipakai. Lanjut dengan paket kredit, tanpa langganan.
           </p>
         </div>
         {resetAt ? (
@@ -63,19 +63,16 @@ export function QuotaLimitModal({
         ) : null}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm pt-1">
           <ButtonLink href="/pricing" className="flex-1" iconRight="arrow_forward">
-            Lihat Paket QRIS
+            Lihat Paket
           </ButtonLink>
           <Button variant="outline" onClick={onClose}>
             Tutup
           </Button>
         </div>
         {mockMode ? (
-          <div className="flex items-center justify-between gap-gutter-sm rounded-md border border-dashed border-light-outline-strong px-gutter-md py-2.5">
-            <span className="font-body text-body-sm text-light-muted">Mode mock: reset kuota untuk demo.</span>
-            <Button variant="ghost" size="sm" icon="restart_alt" onClick={onMockReset} loading={resetting}>
-              Reset limit (mode mock)
-            </Button>
-          </div>
+          <Button variant="ghost" size="sm" icon="restart_alt" onClick={onMockReset} loading={resetting} className="self-center">
+            Reset limit (mode mock)
+          </Button>
         ) : null}
       </div>
     </Modal>

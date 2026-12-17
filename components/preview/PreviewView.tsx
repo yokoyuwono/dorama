@@ -146,24 +146,17 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
           <div className="flex flex-col min-w-0">
             <h1 className="font-headline text-headline-md text-light-on-surface">Hasil Preview Gratis</h1>
             <p className="font-body text-body-sm text-light-muted truncate">
-              {d.input.productName} • Gaya {d.input.styleLabel} • {d.input.audience}
+              {d.input.productName} · {d.input.styleLabel}
             </p>
           </div>
         </div>
-        <span className="self-start sm:self-auto inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
-          <Icon name="check_circle" className="text-body-md" />
-          Preview Gratis Siap
-        </span>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Left: 9:16 concept */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-md lg:sticky lg:top-20">
           <div className="bg-light-surface-card border border-light-outline rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
-            <div className="flex items-center justify-between gap-gutter-sm">
-              <span className="font-label text-label-md text-light-on-surface">Foto Konsep AI (9:16)</span>
-              <span className="font-label text-label-sm text-light-muted">Talent: Nadia (AI)</span>
-            </div>
+            <span className="font-label text-label-md text-light-on-surface">Foto Konsep AI</span>
 
             <div className="relative aspect-[9/16] w-full max-w-[260px] mx-auto rounded-md overflow-hidden border border-light-outline bg-light-surface-container">
               {d.imageUrl ? (
@@ -203,28 +196,19 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
                   ),
                 )}
               </div>
-              <p className={cn("font-body text-body-sm text-center transition-colors", lockHint ? "text-light-on-surface" : "text-light-muted")} role={lockHint ? "status" : undefined}>
-                <Icon name="info" className="text-[14px] mr-1" />
-                Look Sari &amp; Rina tersedia setelah render — preview gratis membuat 1 look.
-              </p>
+              {lockHint ? (
+                <p className="font-body text-body-sm text-center text-light-on-surface" role="status">
+                  Look lain tersedia setelah render.
+                </p>
+              ) : null}
             </div>
 
-            {d.productImageUrl ? (
-              <div className="flex items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={d.productImageUrl} alt="Foto produk asli" className="w-10 h-10 rounded object-cover border border-light-outline bg-light-surface" />
-                <span className="font-body text-body-sm text-light-muted">Foto produk aslimu — label &amp; kemasan dijaga tetap utuh saat render.</span>
-              </div>
-            ) : null}
           </div>
         </div>
 
         {/* Right: hooks + conversion */}
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-          <div className="flex flex-col">
-            <h2 className="font-headline text-title-lg text-light-on-surface">{d.hooks.length} Skrip Hook TikTok Siap Pakai</h2>
-            <p className="font-body text-body-sm text-light-muted">Klik kartu untuk memilih hook yang akan dirender ke video. Semua sudah dicek dari kata terlarang iklan.</p>
-          </div>
+          <h2 className="font-headline text-title-lg text-light-on-surface">Pilih Hook TikTok</h2>
 
           <div role="radiogroup" aria-label="Pilih hook" className="flex flex-col gap-gutter-sm">
             {hooksShown.map((h, i) => {
@@ -255,18 +239,10 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
                   )}
                 >
                   <div className="flex items-center justify-between gap-gutter-sm">
-                    <div className="flex flex-wrap items-center gap-gutter-xs">
-                      <span className="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hook #{i + 1} • 0–3 Detik</span>
-                      {selected ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
-                          <Icon name="check" className="text-[14px]" />
-                          Dipilih
-                        </span>
-                      ) : (
-                        <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-muted font-label text-label-sm">Pilih Hook Ini</span>
-                      )}
-                      {h.angle ? <span className="font-label text-label-sm text-light-muted">{h.angle}</span> : null}
-                    </div>
+                    <span className={cn("inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-label text-label-sm", selected ? "bg-light-primary text-light-on-primary" : "bg-lime-soft text-light-on-primary-container")}>
+                      {selected ? <Icon name="check" className="text-[14px]" /> : null}
+                      Hook {i + 1}
+                    </span>
                     <span onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
                       <CopyButton text={h.text} size="sm" />
                     </span>
@@ -293,14 +269,8 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
 
           {/* Conversion card */}
           <div id="render" className="mt-gutter-xs bg-light-surface border-2 border-light-secondary rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md shadow-sm scroll-mt-20">
-            <div className="flex items-start justify-between gap-gutter-sm">
-              <div className="flex flex-col gap-gutter-xs">
-                <div className="flex items-center gap-gutter-xs">
-                  <Icon name="qr_code_2" className="text-light-on-surface text-title-lg" />
-                  <h3 className="font-headline text-title-md text-light-on-surface">Render Video Sekarang</h3>
-                </div>
-                <p className="font-body text-body-sm text-light-muted">Tanpa watermark • voiceover Indonesia + subtitle TikTok • kredit kembali otomatis jika render gagal.</p>
-              </div>
+            <div className="flex items-center justify-between gap-gutter-sm">
+              <h3 className="font-headline text-title-md text-light-on-surface">Pilih Hasil Render</h3>
               {user ? (
                 <Badge tone="lime" icon="toll" className="shrink-0 tabular-nums">
                   Saldo {user.credits}
@@ -330,9 +300,6 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
                       </span>
                       {a.code === POPULAR ? <span className="px-2 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Laris</span> : null}
                     </span>
-                    <span className="font-body text-body-sm text-light-muted">
-                      {[a.resolution, a.durationSec ? `${a.durationSec} dtk` : "9:16", a.model].filter(Boolean).join(" • ")}
-                    </span>
                     <span className={cn("font-label text-label-lg tabular-nums", active ? "text-light-on-surface" : "text-light-on-surface-container")}>{a.credits} kredit</span>
                   </button>
                 );
@@ -341,12 +308,11 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
 
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-gutter-md pt-gutter-sm border-t border-light-outline">
               <p className="font-body text-body-sm text-light-muted tabular-nums">
-                Hook #{hookIndex + 1} dipilih • <span className="font-label text-label-md text-light-on-surface">{action.credits} kredit</span>
                 {hasEnough ? (
-                  <> • sisa saldo {user!.credits - action.credits} kredit</>
+                  <>Sisa saldo {user!.credits - action.credits} kredit</>
                 ) : cheapest ? (
                   <>
-                    {" "}• Mulai <span className="font-label text-label-md text-light-on-surface">{formatRupiah(cheapest.grossAmount)}</span> via QRIS ({cheapest.name})
+                    Mulai <span className="font-label text-label-md text-light-on-surface">{formatRupiah(cheapest.grossAmount)}</span>
                   </>
                 ) : null}
               </p>
@@ -354,15 +320,6 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
                 {isVideo ? "Render Video Sekarang" : "Render Foto Iklan"}
               </Button>
             </div>
-            {!hasEnough ? (
-              <p className="-mt-gutter-xs font-body text-body-sm text-light-muted">
-                {user ? `Saldo ${user.credits} kredit belum cukup — ` : "Belum punya kredit? "}
-                bayar QRIS sekali, render langsung jalan.{" "}
-                <Link href={`/pricing?preview=${d.id}`} className="font-label text-light-on-surface underline underline-offset-2 hover:text-light-muted">
-                  Bandingkan semua paket
-                </Link>
-              </p>
-            ) : null}
           </div>
         </div>
       </div>

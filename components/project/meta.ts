@@ -36,9 +36,9 @@ export function progressPct(status: JobStatus, step: number, stageCount: number)
 }
 
 export function modeLabel(actionCode: string | null) {
-  if (actionCode === "video_pro_10") return "Pro (Kling, 1080p)";
-  if (actionCode?.startsWith("video_hemat")) return "Hemat (MiniMax, 768p)";
-  if (actionCode === "image_ad") return "Foto Iklan (Nano Banana)";
+  if (actionCode === "video_pro_10") return "Pro 1080p";
+  if (actionCode?.startsWith("video_hemat")) return "Hemat 768p";
+  if (actionCode === "image_ad") return "Foto Iklan";
   return "—";
 }
 

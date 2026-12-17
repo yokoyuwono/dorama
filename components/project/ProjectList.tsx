@@ -46,7 +46,7 @@ export function ProjectList() {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md pb-gutter-md border-b border-light-outline">
         <div className="flex flex-col gap-gutter-xs">
           <h1 className="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">Proyek Saya</h1>
-          <p className="font-body text-body-md text-light-muted">Semua video & foto iklan yang pernah kamu render. File disimpan 7 hari — download sebelum kedaluwarsa.</p>
+          <p className="font-body text-body-md text-light-muted">File disimpan 7 hari, download sebelum kedaluwarsa.</p>
         </div>
         {state.kind === "ok" && state.jobs.length ? (
           <ButtonLink href="/" variant="dark" icon="add">
@@ -88,7 +88,7 @@ export function ProjectList() {
         <EmptyCard
           icon="video_library"
           title="Belum ada proyek"
-          body="Upload 1 foto produk, pilih hook favorit dari preview gratis, lalu render jadi video iklan UGC 9:16."
+          body="Upload foto produk, pilih hook, lalu render."
           cta={
             <ButtonLink href="/" variant="primary" icon="auto_awesome">
               Buat Preview Gratis

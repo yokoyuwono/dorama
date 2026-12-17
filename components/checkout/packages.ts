@@ -38,7 +38,7 @@ export function packageView(code: string): PackageView | null {
       grossAmount: r.priceIdr,
       priceLabel: formatRupiah(r.priceIdr),
       priceSuffix: "",
-      subLabel: `${r.credits} kredit • ${r.description}`,
+      subLabel: r.description,
       highlight: r.highlight,
       promoEligible: r.promoEligible,
     };
@@ -55,7 +55,7 @@ export function packageView(code: string): PackageView | null {
     grossAmount: a.yearlyPriceIdr,
     priceLabel: formatRupiah(a.yearlyPriceIdr),
     priceSuffix: "/tahun",
-    subLabel: `${formatRupiah(a.monthlyPriceIdr)}/bln • ${a.monthlyCredits} kredit/bln (reset bulanan)`,
+    subLabel: `${formatRupiah(a.monthlyPriceIdr)}/bln · ${a.monthlyCredits} kredit/bln`,
     highlight: a.highlight,
     promoEligible: a.promoEligible,
   };

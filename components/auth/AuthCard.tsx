@@ -11,7 +11,6 @@ import { useSession } from "@/components/providers/SessionProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { maskContact } from "@/lib/format";
 import { DemoAccountsHint } from "./DemoAccountsHint";
-import { GoogleIcon } from "./GoogleIcon";
 import { OtpStep } from "./OtpStep";
 import { useOtpFlow } from "./useOtpFlow";
 
@@ -27,12 +26,12 @@ export function safeNext(next: string | null | undefined) {
 const COPY: Record<Mode, { title: string; subtitle: string; cta: string }> = {
   masuk: {
     title: "Masuk ke KilatAds AI",
-    subtitle: "Kelola kredit QRIS, riwayat render MP4, dan link affiliate Anda.",
+    subtitle: "Tanpa kata sandi, cukup kode OTP.",
     cta: "Kirim Kode OTP",
   },
   daftar: {
     title: "Daftar Akun KilatAds AI",
-    subtitle: "Gratis selamanya untuk preview. Top-up QRIS kapan saja.",
+    subtitle: "Gratis, tanpa kata sandi.",
     cta: "Buat Akun & Kirim Kode",
   },
 };
@@ -127,9 +126,7 @@ export function AuthCard({ next, initialMode = "masuk" }: { next: string | null;
       <div className="flex flex-col gap-gutter-md text-center">
         <div className="flex flex-col gap-1">
           <h1 className="font-headline text-headline-md text-light-on-surface">{flow.sent ? "Masukkan Kode OTP" : copy.title}</h1>
-          <p className="font-body text-body-sm text-light-muted text-balance">
-            {flow.sent ? "Satu langkah lagi — tanpa kata sandi, cukup kode 4 digit." : copy.subtitle}
-          </p>
+          {!flow.sent ? <p className="font-body text-body-sm text-light-muted text-balance">{copy.subtitle}</p> : null}
         </div>
         {!flow.sent ? (
           <SegmentedToggle
@@ -142,7 +139,7 @@ export function AuthCard({ next, initialMode = "masuk" }: { next: string | null;
             }}
             options={[
               { value: "masuk", label: "Masuk" },
-              { value: "daftar", label: "Daftar Gratis" },
+              { value: "daftar", label: "Daftar" },
             ]}
           />
         ) : null}
@@ -152,27 +149,6 @@ export function AuthCard({ next, initialMode = "masuk" }: { next: string | null;
         <OtpStep flow={flow} onSubmit={onVerify} submitLabel={mode === "daftar" ? "Verifikasi & Buat Akun" : "Verifikasi & Masuk"} />
       ) : (
         <>
-          <div className="flex flex-col gap-1.5">
-            <button
-              type="button"
-              disabled
-              aria-describedby="google-soon"
-              className="w-full inline-flex items-center justify-center gap-gutter-sm bg-light-surface border border-light-outline-strong text-light-on-surface px-gutter-lg py-2.5 rounded-full font-label text-label-md opacity-60 cursor-not-allowed"
-            >
-              <GoogleIcon />
-              Lanjutkan dengan Google
-              <span id="google-soon" className="ml-1 px-2 py-0.5 rounded-full bg-light-surface-container font-label text-label-sm text-light-muted">
-                Segera hadir
-              </span>
-            </button>
-          </div>
-
-          <div className="flex items-center gap-gutter-sm">
-            <div className="flex-1 h-px bg-light-outline" />
-            <span className="font-label text-label-sm text-light-muted">pakai email / WhatsApp</span>
-            <div className="flex-1 h-px bg-light-outline" />
-          </div>
-
           <form
             className="flex flex-col gap-gutter-md"
             noValidate
@@ -199,7 +175,7 @@ export function AuthCard({ next, initialMode = "masuk" }: { next: string | null;
                 />
               </Field>
             ) : null}
-            <Field label="Email atau No. WhatsApp" htmlFor="auth-identity" error={flow.error} required hint="Kami kirim kode OTP 4 digit — tanpa kata sandi.">
+            <Field label="Email atau No. WhatsApp" htmlFor="auth-identity" error={flow.error} required>
               <Input
                 id="auth-identity"
                 value={flow.contact}
@@ -244,7 +220,7 @@ function Shell({ children }: { children: React.ReactNode }) {
       <div className="w-full max-w-[440px] flex flex-col gap-gutter-md">
         <div className="bg-light-surface border border-light-outline rounded-xl p-gutter-lg sm:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">{children}</div>
         <p className="font-body text-body-sm text-light-muted text-center px-gutter-md text-pretty">
-          Sudah pernah bayar QRIS tanpa login? Kredit & riwayat render tercatat di email / WhatsApp yang kamu isi saat checkout — masuk dengan kontak yang sama.
+          Sudah pernah bayar? Masuk pakai WhatsApp atau email yang sama.
         </p>
         <Link
           href="/"

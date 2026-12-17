@@ -119,7 +119,7 @@ function CreditCheckFlow({ onClose }: { onClose: () => void }) {
 
       <div className="rounded-lg border border-dashed border-light-outline p-gutter-md flex items-center gap-gutter-sm text-light-muted">
         <Icon name="lock" className="text-[20px]" />
-        <p className="font-body text-body-sm">Saldo & riwayat kredit hanya tampil setelah kode OTP terverifikasi, supaya data tokomu aman.</p>
+        <p className="font-body text-body-sm">Saldo & riwayat tampil setelah verifikasi OTP.</p>
       </div>
 
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
