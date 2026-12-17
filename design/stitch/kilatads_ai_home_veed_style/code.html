@@ -1,0 +1,347 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KilatAds AI — Bikin Video Iklan UGC Tanpa Sewa Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9EFF00',
+        'lime-soft': '#ECFCCB',
+        'lime-hover': '#84CC16',
+        'light-primary': '#9EFF00',
+        'light-on-primary': '#0F172A',
+        'light-primary-container': '#ECFCCB',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-card': '#F8FAFC',
+        'light-on-surface-card': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#334155',
+        'light-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'emerald-deep': '#047857',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar (VEED.io Inspired Clean Light Header) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Bold Minimalist Logo -->
+        <a href="#" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-full">
+          <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">KilatAds AI</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#prompt-studio" class="font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buat Iklan AI</span>
+          </a>
+          <a href="#gaya-populer" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Template UGC</span>
+          </a>
+          <a href="../pricing-topup/PricingTopUp.html" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Harga &amp; QRIS</span>
+          </a>
+          <a href="../affiliate-dashboard/AffiliateDashboard.html" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Affiliate</span>
+          </a>
+        </nav>
+
+        <!-- Right: Text Link + Solid Black Pill Button -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#cek-kredit" class="font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cek Kredit</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-2 rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span data-design-text-token="label-lg">Coba Gratis</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- Centered Hero Section -->
+      <section id="prompt-studio" class="max-w-[1200px] w-full mx-auto px-gutter-xl pt-gutter-xl pb-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+
+        <!-- Trust Badge -->
+        <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1 rounded-full bg-light-surface-card border border-light-outline">
+          <span class="material-symbols-outlined text-light-on-surface text-body-md" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Khusus Seller UMKM &amp; Kreator Indonesia • Bayar Eceran QRIS</span>
+        </div>
+
+        <!-- Big Centered 1-Line Headline -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface">Bikin Video Iklan UGC, Tanpa Sewa Studio</h1>
+
+        <!-- Centered 1-Line Subheadline with Bright Lime-Green Highlight Strip -->
+        <p class="font-body text-body-lg text-light-on-surface">
+          <span data-design-text-token="body-lg" class="bg-lime-accent text-light-on-primary px-2.5 py-1 rounded-sm font-medium">Upload foto produk. AI buatkan skrip, model lokal &amp; subtitle dalam 3 menit.</span>
+        </p>
+
+        <!-- 2 Pill Mode Toggles Centered Above Prompt Box -->
+        <div role="tablist" aria-label="Mode Pembuatan Iklan" class="mt-gutter-xs inline-flex flex-wrap items-center justify-center gap-gutter-sm">
+          <button role="tab" id="mode-video" aria-selected="true" tabindex="0" class="mode-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">videocam</span>
+            <span data-design-text-token="label-md">Buat Video Iklan AI</span>
+          </button>
+          <button role="tab" id="mode-influencer" aria-selected="false" tabindex="-1" class="mode-pill inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-md hover:bg-light-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">face_retouching_natural</span>
+            <span data-design-text-token="label-md">Pakai AI Influencer</span>
+          </button>
+        </div>
+
+        <!-- Centered Wide Interactive Prompt Box -->
+        <form id="veed-prompt-form" class="w-full max-w-[820px] mt-gutter-xs" onsubmit="return false;">
+          <div class="bg-light-surface border border-light-outline rounded-xl p-gutter-md shadow-sm flex flex-col gap-gutter-md focus-within:border-light-secondary transition-colors duration-state-change">
+            <textarea id="veed-prompt-input" rows="2" aria-label="Ceritakan produk dan keunggulanmu" placeholder="Ceritakan produk &amp; keunggulanmu (contoh: Serum glowing 30ml, cerah dalam 7 hari, aman BPOM)..." class="w-full border-0 bg-transparent p-1 font-body text-body-lg text-light-on-surface placeholder:text-light-muted focus:ring-0 focus:outline-none resize-none"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-1">
+              <!-- Bottom-Left: Circular "+" Upload Button + Preset Chip -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <label for="veed-photo-upload" class="inline-flex items-center gap-gutter-sm cursor-pointer group">
+                  <input id="veed-photo-upload" type="file" accept="image/jpeg,image/png" class="sr-only">
+                  <span class="w-8 h-8 rounded-full bg-light-surface-container border border-light-outline text-light-on-surface inline-flex items-center justify-center group-hover:bg-light-surface-card transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                  </span>
+                  <span id="veed-upload-label" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Upload Foto Produk</span>
+                </label>
+
+                <button type="button" id="btn-sample-photo" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-card border border-light-outline text-light-muted hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">image</span>
+                  <span data-design-text-token="label-sm">Coba Foto Contoh</span>
+                </button>
+              </div>
+
+              <!-- Bottom-Right: Circular Lime-Green Submit Arrow Button -->
+              <button type="submit" id="btn-submit-prompt" aria-label="Buat Preview Video Iklan AI" class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center hover:bg-lime-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <!-- Below Prompt Box: 3 Tiny Quick-Fill Chips -->
+        <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+          <button type="button" data-prompt="Serum Wajah Glowing 30ml, mencerahkan dalam 7 hari, aman BPOM, gaya Racun Shopee" class="quick-chip px-3 py-1 rounded-full bg-light-surface-card border border-light-outline font-label text-label-sm text-light-muted hover:text-light-on-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Racun Shopee Skincare</span>
+          </button>
+          <button type="button" data-prompt="Kopi Susu Gula Aren Pouch 500ml, rasa creamy kafe, tahan 5 hari di kulkas, gaya Review Jujur" class="quick-chip px-3 py-1 rounded-full bg-light-surface-card border border-light-outline font-label text-label-sm text-light-muted hover:text-light-on-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Review Jujur Kopi</span>
+          </button>
+          <button type="button" data-prompt="Outerwear Linen Oversize Premium, adem dipakai seharian, promo payday diskon 40%" class="quick-chip px-3 py-1 rounded-full bg-light-surface-card border border-light-outline font-label text-label-sm text-light-muted hover:text-light-on-surface hover:border-light-outline-strong transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Promo Fashion</span>
+          </button>
+        </div>
+
+      </section>
+
+      <!-- Bottom of Viewport: Peeking Above the Fold — Gaya Iklan Populer -->
+      <section id="gaya-populer" class="max-w-[1200px] w-full mx-auto px-gutter-xl pt-gutter-md pb-section flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Gaya Iklan Populer</h2>
+          <a href="../kilatads-studio/KilatAdsStudio.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Lihat semua</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
+          </a>
+        </header>
+
+        <!-- 5 Horizontal 9:16 Vertical Style Cards Side-by-Side -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
+
+          <!-- Card 1: RACUN SHOPEE -->
+          <article class="group relative aspect-[9/16] rounded-md overflow-hidden border border-light-outline bg-light-surface-container cursor-pointer hover:border-light-secondary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCINQ7IjkJfqFKiQnwb9ra-JzzDN_eHpQ0qqHXjSemLliUEBiv2UKW16J7QKietk7EPeldfP-l9U1x_R_BIkRcqPktccbH2p4J6bG7_AXW3MLNxzyq4r_gwHsMt5CMsOG1ZFo5qmuS7YzJZ_cT8XcqK641swqmTxuF47rvXXW4hpBZrJN9sLM-t4plNrGk3QYvyORXlkwaGcdoRvCg9mIBIr85r9E895bu2RfUU__c6ohEmUohSs3GqsQs" alt="Gaya Iklan Racun Shopee" class="w-full h-full object-cover">
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface/95 border border-light-outline text-light-on-surface font-label text-label-sm shadow-sm">Racun Shopee</span>
+            <div class="absolute inset-x-0 bottom-0 pt-10 p-gutter-md bg-gradient-to-t from-light-secondary via-light-secondary/90 to-transparent flex flex-col justify-end">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-secondary tracking-tight">RACUN SHOPEE</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Skincare &amp; Beauty</span>
+            </div>
+          </article>
+
+          <!-- Card 2: REVIEW JUJUR -->
+          <article class="group relative aspect-[9/16] rounded-md overflow-hidden border border-light-outline bg-light-surface-container cursor-pointer hover:border-light-secondary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAVQXkNRxW5O60BuEMO42F_RcXCbeXBlXAUDDHH-4bAI6ZBkCLsfkcMwJBQzcoTOiXMnduIXbosI7z6SrMSpETo3oo3QzQI8EO2ACMMjM4FSj1-3jQT32eA8dG3kGtHc7BYrbiOue724_bQNe0Cj1dMm5z_xG-oG2wypD6EELYzS7cytt6OlYZO0NJNXw4IprL9kXgn8rusWgeYj-6gxWe3b78dld9bWwlciVwjBjceZaFurVB" alt="Gaya Iklan Review Jujur" class="w-full h-full object-cover">
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface/95 border border-light-outline text-light-on-surface font-label text-label-sm shadow-sm">Review Jujur</span>
+            <div class="absolute inset-x-0 bottom-0 pt-10 p-gutter-md bg-gradient-to-t from-light-secondary via-light-secondary/90 to-transparent flex flex-col justify-end">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-secondary tracking-tight">REVIEW JUJUR</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">F&amp;B &amp; Kuliner</span>
+            </div>
+          </article>
+
+          <!-- Card 3: UNBOXING -->
+          <article class="group relative aspect-[9/16] rounded-md overflow-hidden border border-light-outline bg-light-surface-container cursor-pointer hover:border-light-secondary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA6OPusBNNsO8mUoiaCM0Hk4gP4vwtOMEwhiMZHLUEJR_TLjz4bmbRGzInkod8ZBzJj70zDuNgYXNdIQkT-s9GF_NzO2uRdm6iNe1dpT2vUQ3PLaRtuCtOkhAqb0c85eLGpmvT5EG_Go2WDgNGUAaYkmdKrQmv3haMLO9yi5MVtTry2lSrBiB9rfY6MK_0dtcBR-zuarmBLG3AGDcSsAjVu_hkjcKlXZl6P71IlsCTjoPaHlYMG2Z2PVw" alt="Gaya Iklan Unboxing" class="w-full h-full object-cover">
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface/95 border border-light-outline text-light-on-surface font-label text-label-sm shadow-sm">Unboxing</span>
+            <div class="absolute inset-x-0 bottom-0 pt-10 p-gutter-md bg-gradient-to-t from-light-secondary via-light-secondary/90 to-transparent flex flex-col justify-end">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-secondary tracking-tight">UNBOXING</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Gadget &amp; Aksesoris</span>
+            </div>
+          </article>
+
+          <!-- Card 4: BEFORE-AFTER -->
+          <article class="group relative aspect-[9/16] rounded-md overflow-hidden border border-light-outline bg-light-surface-container cursor-pointer hover:border-light-secondary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-tlCAY0W-HWuZXNC7dcE_BZWgXSBtxVwfE22Lc2OJQiN8TFJSwjZsveJdvNpf2we54cSZFKH-WECtLdJF9urVeMTmzJtOsRxXYBRV2ritI0-i_wyfDoN7hyTTzpnXdgkY2ZCoEF-fzE1Y9ZPBYSPSQF7ew6fq9Va1oHqQ46zJFM3CWBVHuG_AalaWtGRYEYMV1dAZtRklZbq9ddG1v00JAmSEL75OYVgHOzphjmvFuBaL8UNmjY9Y8yla" alt="Gaya Iklan Before-After" class="w-full h-full object-cover">
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface/95 border border-light-outline text-light-on-surface font-label text-label-sm shadow-sm">Before-After</span>
+            <div class="absolute inset-x-0 bottom-0 pt-10 p-gutter-md bg-gradient-to-t from-light-secondary via-light-secondary/90 to-transparent flex flex-col justify-end">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-secondary tracking-tight">BEFORE-AFTER</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Hasil 7 Hari</span>
+            </div>
+          </article>
+
+          <!-- Card 5: PROMO 12.12 -->
+          <article class="group relative aspect-[9/16] rounded-md overflow-hidden border border-light-outline bg-light-surface-container cursor-pointer hover:border-light-secondary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCbJhNb3LVXGm6wTgAkwTrC1sm3SV5nlKYssi1G0-PzhST8yW-9Ca3-uH1Si_NIyT5ckL1I2vQI6gmrmYjIz7PBH1rdE0gb-epRKPkGz8gV7EvjHv2i1_qSutvgoEfp-b2zEC05wznhAJeBSA3GFpd9Dov7MQFK8HwidNnlqpxLFH9YnIrkWW1FlLUIMo-NwdTtUUMgd10AJNjOIePTxyoS96YgOieT5X1ZE-hBgp2-oHYf7jqln9kfhH8" alt="Gaya Iklan Promo 12.12" class="w-full h-full object-cover">
+            <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface/95 border border-light-outline text-light-on-surface font-label text-label-sm shadow-sm">Promo 12.12</span>
+            <div class="absolute inset-x-0 bottom-0 pt-10 p-gutter-md bg-gradient-to-t from-light-secondary via-light-secondary/90 to-transparent flex flex-col justify-end">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-secondary tracking-tight">PROMO 12.12</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-surface-container">Fashion &amp; OOTD</span>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // Mode pill toggle
+      const modePills = document.querySelectorAll('.mode-pill');
+      modePills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          modePills.forEach((p) => {
+            const active = p === pill;
+            p.setAttribute('aria-selected', String(active));
+            p.setAttribute('tabindex', active ? '0' : '-1');
+            if (active) {
+              p.classList.add('bg-light-primary', 'text-light-on-primary');
+              p.classList.remove('bg-lime-soft', 'text-light-on-primary-container');
+            } else {
+              p.classList.remove('bg-light-primary', 'text-light-on-primary');
+              p.classList.add('bg-lime-soft', 'text-light-on-primary-container');
+            }
+          });
+        });
+      });
+
+      // Quick-fill chips
+      const promptInput = document.getElementById('veed-prompt-input');
+      document.querySelectorAll('.quick-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          if (promptInput) {
+            promptInput.value = chip.getAttribute('data-prompt') || '';
+            promptInput.focus();
+          }
+        });
+      });
+
+      // Sample photo button
+      const sampleBtn = document.getElementById('btn-sample-photo');
+      const uploadLabel = document.getElementById('veed-upload-label');
+      if (sampleBtn && uploadLabel) {
+        sampleBtn.addEventListener('click', () => {
+          uploadLabel.textContent = 'Terpilih: serum-glowing-30ml.jpg';
+        });
+      }
+
+      const fileInput = document.getElementById('veed-photo-upload');
+      if (fileInput && uploadLabel) {
+        fileInput.addEventListener('change', () => {
+          if (fileInput.files && fileInput.files[0]) {
+            uploadLabel.textContent = 'Terpilih: ' + fileInput.files[0].name;
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
