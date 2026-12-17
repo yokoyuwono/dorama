@@ -82,10 +82,11 @@ export function SiteHeader() {
                   type="button"
                   onClick={() => setMenuOpen((v) => !v)}
                   aria-haspopup="menu"
+                  aria-label="Menu akun"
                   aria-expanded={menuOpen}
                   className="w-9 h-9 rounded-full bg-light-secondary text-light-on-secondary inline-flex items-center justify-center font-label text-label-lg"
                 >
-                  {(user.name || user.email || user.whatsapp || "U").slice(0, 1).toUpperCase()}
+                  {user.name || user.email ? (user.name || user.email)!.slice(0, 1).toUpperCase() : <Icon name="person" fill className="text-[20px]" />}
                 </button>
                 {menuOpen ? (
                   <div role="menu" className="absolute right-0 mt-2 w-60 rounded-md border border-light-outline bg-light-surface shadow-lg p-1.5 animate-pop-in">

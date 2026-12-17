@@ -95,7 +95,7 @@ export function escapeFilterPath(p: string) {
 
 /** Create a private temp dir; call the returned cleanup when done (never throws). */
 export async function makeTempDir(prefix = "kilat-") {
-  const dir = await fs.mkdtemp(path.join(os.tmpdir(), prefix));
+  const dir = await fs.mkdtemp(path.join(/*turbopackIgnore: true*/ os.tmpdir(), prefix));
   return {
     dir,
     file: (name: string) => path.join(dir, name),
