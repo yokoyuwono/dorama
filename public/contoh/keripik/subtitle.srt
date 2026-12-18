@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,275
+Keranjang kuning paling worth
+
+2
+00:00:02,275 --> 00:00:04,087
+it bulan ini: Keripik
+
+3
+00:00:04,087 --> 00:00:05,793
+Kaca Pedas Daun Jeruk
+
+4
+00:00:05,793 --> 00:00:06,433
+250gr!

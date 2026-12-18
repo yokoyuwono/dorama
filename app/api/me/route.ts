@@ -5,14 +5,15 @@ import { getDb, schema } from "@/lib/db";
 import { rollSubscriptionPeriods } from "@/lib/payments";
 import { getUserById } from "@/lib/users";
 import { env } from "@/lib/env";
+import { firstOrderEligible } from "@/lib/first-order";
 
 /**
- * GET /api/me → { user | null, mockMode, subscription?, ledger? }
+ * GET /api/me → { user | null, mockMode, firstOrderEligible, subscription?, ledger? }
  * Add ?include=ledger for the most recent credit_ledger rows (Cek Kredit modal); ?ledgerLimit=1..200 (default 50).
  */
 export async function GET(req: Request) {
   const sessionUser = await getSessionUser();
-  if (!sessionUser) return json({ user: null, mockMode: env.MOCK_MODE });
+  if (!sessionUser) return json({ user: null, mockMode: env.MOCK_MODE, firstOrderEligible: true });
   rollSubscriptionPeriods(sessionUser.id);
   const user = getUserById(sessionUser.id)!;
   const db = getDb();
@@ -35,5 +36,5 @@ export async function GET(req: Request) {
         .limit(ledgerLimit)
         .all()
     : undefined;
-  return json({ user: publicUser(user), mockMode: env.MOCK_MODE, subscription, ledger });
+  return json({ user: publicUser(user), mockMode: env.MOCK_MODE, firstOrderEligible: firstOrderEligible({ userId: user.id }), subscription, ledger });
 }

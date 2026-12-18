@@ -14,7 +14,7 @@ export const AFFILIATE_RULES = [
   {
     icon: "percent",
     title: `Komisi ${COMMISSION_RANGE}`,
-    text: `Eceran: ${tiers.map((t) => `${t.label} ${Math.round(t.rate * 100)}%`).join(" · ")}. Tahunan: ${ANNUAL_RANGE}.`,
+    text: `Eceran: ${tiers.map((t) => `${t.label} ${Math.round(t.rate * 100)}%`).join(" · ")}. Tahunan: ${ANNUAL_RANGE}. Promo order pertama tanpa komisi.`,
   },
   { icon: "cookie", title: `Cookie ${A.cookieDays} hari`, text: "Klik terakhir yang dihitung." },
   { icon: "lock_clock", title: `Atribusi ${A.lockDays} hari`, text: "Repeat order pembeli tetap jadi komisimu." },

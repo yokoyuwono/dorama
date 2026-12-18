@@ -1,5 +1,5 @@
 import { Icon } from "@/components/ui/Icon";
-import { PRICING, type Action } from "@/lib/pricing";
+import { FIRST_ORDER, PRICING, type Action } from "@/lib/pricing";
 import { formatRupiah } from "@/lib/format";
 
 const ACTIONS = Object.entries(PRICING.actions).map(([code, a]) => ({ code, ...a }) as Action & { hooks?: number });
@@ -12,7 +12,6 @@ function quality(a: Action & { hooks?: number }) {
 /** "Berapa kredit per iklan?" table, promo/referral note and FAQ — all numbers from config/pricing.json. */
 export function PricingExtras() {
   const promo = PRICING.promo.discountPct;
-  const coba = PRICING.retailPackages[0];
   const faqs = [
     {
       q: "Apakah kredit eceran bisa hangus?",
@@ -36,7 +35,7 @@ export function PricingExtras() {
     },
     {
       q: "Bisa coba dulu sebelum bayar?",
-      a: `Bisa, preview gratis ${PRICING.freePreview.maxPerWindow}x per ${PRICING.freePreview.windowHours} jam. Paket termurah mulai ${formatRupiah(coba.priceIdr)}.`,
+      a: `Bisa, preview gratis ${PRICING.freePreview.maxPerWindow}x per ${PRICING.freePreview.windowHours} jam. Order pertama: ${FIRST_ORDER.description} cuma ${formatRupiah(FIRST_ORDER.priceIdr)}.`,
     },
     {
       q: "Boleh dipakai untuk iklan berbayar?",

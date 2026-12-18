@@ -8,9 +8,9 @@ import { SegmentedToggle } from "@/components/ui/SegmentedToggle";
 import { useSession } from "@/components/providers/SessionProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { CheckoutModal, type CheckoutPaidResult, type CheckoutPreview } from "@/components/checkout/CheckoutModal";
-import { ANNUAL_CODES, RETAIL_CODES } from "@/components/checkout/packages";
+import { ANNUAL_CODES } from "@/components/checkout/packages";
 import { api } from "@/lib/api-client";
-import { PRICING, getPackage } from "@/lib/pricing";
+import { FIRST_ORDER, PRICING, getPackage } from "@/lib/pricing";
 import { cn, formatRupiah } from "@/lib/format";
 import { PricingExtras } from "./PricingExtras";
 
@@ -23,7 +23,7 @@ const TRIPWIRE = PRICING.annualPlans.find((p) => p.isTripwire) ?? null;
 export function PricingView({ initialTab, initialPackage, previewId }: { initialTab: PricingTab; initialPackage: string | null; previewId: string | null }) {
   const router = useRouter();
   const toast = useToast();
-  const { user } = useSession();
+  const { user, firstOrderEligible } = useSession();
   const validInitial = initialPackage && getPackage(initialPackage) ? initialPackage : null;
   const [tab, setTab] = useState<PricingTab>(validInitial ? (getPackage(validInitial)!.billingType as PricingTab) : initialTab);
   const [checkoutPkg, setCheckoutPkg] = useState<string | null>(validInitial);
@@ -62,7 +62,8 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
     router.push(back ? `/preview/${back}#render` : "/");
   }
 
-  const packageCodes = useMemo(() => (checkoutPkg && ANNUAL_CODES.includes(checkoutPkg) ? ANNUAL_CODES : RETAIL_CODES), [checkoutPkg]);
+  // Retail: the modal's default list (it leads with the first-order offer while that is open).
+  const packageCodes = useMemo(() => (checkoutPkg && ANNUAL_CODES.includes(checkoutPkg) ? ANNUAL_CODES : undefined), [checkoutPkg]);
 
   return (
     <>
@@ -110,6 +111,23 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
 
         {tab === "retail" ? (
           <div role="tabpanel" aria-label="Paket Eceran" className="flex flex-col gap-gutter-md animate-fade-in">
+            {firstOrderEligible ? (
+              <button
+                type="button"
+                onClick={() => setCheckoutPkg(FIRST_ORDER.code)}
+                className="group rounded-lg bg-light-secondary text-light-on-secondary px-gutter-lg py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm text-left hover:bg-light-on-surface-container transition-colors duration-state-change"
+              >
+                <span className="inline-flex flex-wrap items-center gap-x-gutter-sm gap-y-1 font-body text-body-md">
+                  <Icon name="bolt" fill className="text-title-md text-light-primary" />
+                  <b className="font-label">Order pertama:</b> {FIRST_ORDER.description}
+                  <s className="text-light-outline-strong">{formatRupiah(FIRST_ORDER.compareAtIdr)}</s>
+                  <b className="font-label text-light-primary">{formatRupiah(FIRST_ORDER.priceIdr)}</b>
+                </span>
+                <span className="inline-flex items-center gap-1 font-label text-label-md">
+                  Ambil <Icon name="arrow_forward" className="text-body-lg" />
+                </span>
+              </button>
+            ) : null}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
               {PRICING.retailPackages.map((p) => (
                 <RetailCard key={p.code} pkg={p} onBuy={() => setCheckoutPkg(p.code)} />

@@ -8,10 +8,12 @@ import { inputClass } from "@/components/ui/Field";
 import { useSession } from "@/components/providers/SessionProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { api, ApiError } from "@/lib/api-client";
-import { PRICING } from "@/lib/pricing";
+import { FIRST_ORDER, PRICING } from "@/lib/pricing";
 import { PROMPTS, type StyleCode } from "@/lib/prompts";
-import { cn } from "@/lib/format";
-import { GENERATION_STAGES, PRESETS, SAMPLE_PHOTOS, STYLE_CARDS, type Brief, type SamplePhoto } from "./data";
+import { cn, formatRupiah } from "@/lib/format";
+import { DEMOS, sameBrief, type Brief, type Demo } from "@/components/demo/data";
+import { GENERATION_STAGES } from "./data";
+import { DemoGallery } from "./DemoGallery";
 import { QuotaLimitModal } from "./QuotaLimitModal";
 
 type Mode = "video" | "image";
@@ -31,11 +33,11 @@ function validate(b: Brief, photo: Photo | null) {
   return e;
 }
 
-/** Hero + structured prompt box + "Gaya Iklan Populer" (from kilatads_ai_home_veed_style). */
+/** Hero + structured prompt box + "Contoh Hasil" gallery (from kilatads_ai_home_veed_style). */
 export function HomeStudio() {
   const router = useRouter();
   const toast = useToast();
-  const { mockMode } = useSession();
+  const { mockMode, firstOrderEligible } = useSession();
   const [mode, setMode] = useState<Mode>("video");
   const [brief, setBrief] = useState<Brief>(EMPTY);
   const [photo, setPhoto] = useState<Photo | null>(null);
@@ -44,11 +46,12 @@ export function HomeStudio() {
   const [stage, setStage] = useState(0);
   const [loadingSample, setLoadingSample] = useState(false);
   const [dragOver, setDragOver] = useState(false);
+  const [demoSlug, setDemoSlug] = useState<string | null>(null);
+  const [demoIdx, setDemoIdx] = useState(0);
   const [quota, setQuota] = useState<{ resetAt: string | null } | null>(null);
   const [resetting, setResetting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  const nameRef = useRef<HTMLInputElement>(null);
   const uid = useId();
   const ids = { name: `${uid}-name`, benefits: `${uid}-benefits`, audience: `${uid}-audience`, file: `${uid}-file` };
 
@@ -91,7 +94,7 @@ export function HomeStudio() {
   }, []);
 
   const loadSample = useCallback(
-    async (s: SamplePhoto) => {
+    async (s: Demo["photo"]) => {
       setLoadingSample(true);
       try {
         const res = await fetch(s.url);
@@ -107,20 +110,35 @@ export function HomeStudio() {
     [acceptFile, toast],
   );
 
-  function applyPreset(presetId: string, style?: StyleCode, scroll = false) {
-    const p = PRESETS.find((x) => x.id === presetId);
-    if (!p) return;
-    setBrief({ ...p.brief, style: style ?? p.brief.style });
+  // The form stays a demo while it still holds a demo brief + its sample photo; any edit makes it real.
+  const demo = DEMOS.find((d) => d.slug === demoSlug) ?? null;
+  const activeDemo = demo && photo?.sample && sameBrief(brief, demo.brief) ? demo : null;
+
+  function applyDemo(d: Demo, scroll = false) {
+    setBrief(d.brief);
     setErrors({});
-    if (p.sample && (!photo || photo.sample)) void loadSample(SAMPLE_PHOTOS[p.sample]);
-    if (scroll) {
-      document.getElementById("prompt-studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 400);
-    }
+    setDemoSlug(d.slug);
+    void loadSample(d.photo);
+    if (scroll) document.getElementById("prompt-studio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function fillNextDemo() {
+    applyDemo(DEMOS[demoIdx % DEMOS.length]);
+    setDemoIdx((i) => i + 1);
+  }
+
+  /** Demo: play the same loading stages, then open the pre-rendered walkthrough. Nothing is uploaded. */
+  function runDemo(d: Demo) {
+    const step = 700;
+    setStage(0);
+    setSubmitting(true);
+    GENERATION_STAGES.forEach((_, i) => setTimeout(() => setStage(i), i * step));
+    setTimeout(() => router.push(`/contoh/${d.slug}`), GENERATION_STAGES.length * step + 300);
   }
 
   async function submit(e?: FormEvent) {
     e?.preventDefault();
+    if (activeDemo) return runDemo(activeDemo);
     const errs = validate(brief, photo);
     setErrors(errs);
     if (Object.keys(errs).length) {
@@ -181,6 +199,14 @@ export function HomeStudio() {
   return (
     <>
       <section id="prompt-studio" className="scroll-mt-20 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-xl pb-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+        {firstOrderEligible ? (
+          <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5 px-gutter-md py-1.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md">
+            <Icon name="bolt" fill className="text-light-primary text-body-lg" />
+            Order pertama: video iklan
+            <s className="text-light-outline-strong font-normal">{formatRupiah(FIRST_ORDER.compareAtIdr)}</s>
+            <b className="text-light-primary">{formatRupiah(FIRST_ORDER.priceIdr)}</b>
+          </span>
+        ) : null}
         <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">Bikin Video Iklan UGC, Tanpa Sewa Studio</h1>
 
         <p className="font-body text-body-lg text-light-on-surface">
@@ -229,10 +255,21 @@ export function HomeStudio() {
               dragOver ? "border-lime-hover ring-4 ring-lime-soft" : "border-light-outline",
             )}
           >
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm -mt-1">
+              <span className="font-body text-body-sm text-light-muted">Belum siap? Lihat dulu contohnya.</span>
+              <button
+                type="button"
+                onClick={fillNextDemo}
+                disabled={loadingSample}
+                className="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-lime-soft border border-lime-hover/50 text-light-on-primary-container hover:bg-light-primary font-label text-label-sm transition-colors duration-state-change disabled:opacity-60"
+              >
+                {loadingSample ? <Spinner /> : <Icon name="auto_fix_high" className="text-body-md" />}
+                {activeDemo ? "Ganti Contoh" : "Isi Contoh Otomatis"}
+              </button>
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <StudioField id={ids.name} label="Nama Produk" error={errors.productName}>
                 <input
-                  ref={nameRef}
                   id={ids.name}
                   value={brief.productName}
                   onChange={(e) => update({ productName: e.target.value })}
@@ -341,26 +378,21 @@ export function HomeStudio() {
                     <span className="font-label text-label-md text-light-on-surface">Upload Foto Produk</span>
                   </label>
                 )}
-                <button
-                  type="button"
-                  onClick={() => loadSample(brief.productName.toLowerCase().includes("kopi") ? SAMPLE_PHOTOS.kopi : SAMPLE_PHOTOS.serum)}
-                  disabled={loadingSample}
-                  className="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-card border border-light-outline text-light-muted hover:text-light-on-surface font-label text-label-sm transition-colors duration-state-change disabled:opacity-60"
-                >
-                  {loadingSample ? <Spinner /> : <Icon name="image" className="text-body-md" />}
-                  Coba Foto Contoh
-                </button>
+
               </div>
 
               <Button type="submit" size="lg" loading={submitting} className="w-full sm:w-auto pr-2 gap-gutter-sm">
-                Buat Preview Gratis Sekarang
+                {activeDemo ? "Lihat Demo Hasilnya" : "Buat Preview Gratis Sekarang"}
                 <span className="w-8 h-8 -my-1 rounded-full bg-light-secondary text-light-primary inline-flex items-center justify-center" aria-hidden="true">
                   <Icon name="arrow_forward" className="text-title-md" />
                 </span>
               </Button>
             </div>
             <p id={`${ids.file}-hint`} className={cn("-mt-gutter-sm font-body text-body-sm", errors.photo ? "text-light-error" : "text-light-muted")} role={errors.photo ? "alert" : undefined}>
-              {errors.photo ?? `Gratis ${PRICING.freePreview.maxPerWindow}x ${PRICING.freePreview.windowHours === 24 ? "sehari" : `per ${PRICING.freePreview.windowHours} jam`}, tanpa login.`}
+              {errors.photo ??
+                (activeDemo
+                  ? "Mode contoh: lihat proses & hasilnya tanpa memakai kuota. Ganti teks atau foto untuk produkmu sendiri."
+                  : `Preview gratis ${PRICING.freePreview.maxPerWindow}x ${PRICING.freePreview.windowHours === 24 ? "sehari" : `per ${PRICING.freePreview.windowHours} jam`}, tanpa login${firstOrderEligible ? ` · Video pertama ${formatRupiah(FIRST_ORDER.priceIdr)}` : "."}`)}
             </p>
 
             {submitting ? <GeneratingOverlay stage={stage} /> : null}
@@ -369,14 +401,7 @@ export function HomeStudio() {
 
       </section>
 
-      <section id="gaya-populer" className="scroll-mt-20 max-w-[1200px] w-full mx-auto px-gutter-md sm:px-gutter-xl pt-gutter-md pb-section flex flex-col gap-gutter-md">
-        <h2 className="font-headline text-title-lg text-light-on-surface">Gaya Iklan Populer</h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
-          {STYLE_CARDS.map((c) => (
-            <StyleCardButton key={c.id} card={c} onPick={() => applyPreset(c.presetId, c.style, true)} />
-          ))}
-        </div>
-      </section>
+      <DemoGallery onPick={(d) => applyDemo(d, true)} />
 
       <QuotaLimitModal open={!!quota} resetAt={quota?.resetAt ?? null} onClose={() => setQuota(null)} mockMode={mockMode} onMockReset={mockReset} resetting={resetting} />
     </>
@@ -430,43 +455,5 @@ function GeneratingOverlay({ stage }: { stage: number }) {
         ))}
       </ol>
     </div>
-  );
-}
-
-function StyleCardButton({ card, onPick }: { card: (typeof STYLE_CARDS)[number]; onPick: () => void }) {
-  const [failed, setFailed] = useState(false);
-  const imgRef = useRef<HTMLImageElement>(null);
-  // An error that fired before hydration never reaches onError — check once mounted.
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth === 0) setFailed(true);
-  }, []);
-  return (
-    <button
-      type="button"
-      onClick={onPick}
-      aria-label={`Pakai gaya ${card.tag} — ${card.subtitle}`}
-      className={cn(
-        "group relative aspect-[9/16] rounded-md overflow-hidden border border-light-outline bg-light-surface-container text-left hover:border-light-secondary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2",
-        failed && `bg-gradient-to-br ${card.gradient}`,
-      )}
-    >
-      {!failed ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img ref={imgRef} src={card.image} alt="" loading="lazy" onError={() => setFailed(true)} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300" />
-      ) : (
-        <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <Icon name="smart_display" className="text-[48px] text-light-secondary/20" />
-        </span>
-      )}
-      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-surface/95 border border-light-outline text-light-on-surface font-label text-label-sm shadow-sm">{card.tag}</span>
-      <span className="absolute inset-x-0 bottom-0 pt-10 p-gutter-md bg-gradient-to-t from-light-secondary via-light-secondary/90 to-transparent flex flex-col justify-end">
-        <span className="font-headline text-title-md text-light-on-secondary tracking-tight">{card.title}</span>
-        <span className="font-body text-body-sm text-light-surface-container">{card.subtitle}</span>
-        <span className="mt-1.5 inline-flex items-center gap-1 font-label text-label-sm text-light-primary opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-state-change">
-          Pakai gaya ini <Icon name="arrow_forward" className="text-[14px]" />
-        </span>
-      </span>
-    </button>
   );
 }

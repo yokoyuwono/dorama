@@ -8,7 +8,22 @@ import { estimateTotalSec, isImageJob, modeLabel } from "./meta";
 import type { JobDetail } from "./types";
 
 /** Loading state: progress, ETA, queue / auto-retry notices, product thumbnail + chosen hook. */
-export function ProjectLoading({ job, stages, pct, mockMode }: { job: JobDetail; stages: readonly string[]; pct: number; mockMode: boolean }) {
+export function ProjectLoading({
+  job,
+  stages,
+  pct,
+  mockMode,
+  totalSec,
+  footnote = "Boleh tutup halaman ini, hasilnya tersimpan di Proyek Saya.",
+}: {
+  job: JobDetail;
+  stages: readonly string[];
+  pct: number;
+  mockMode: boolean;
+  /** overrides the ETA estimate (demo walkthrough) */
+  totalSec?: number;
+  footnote?: ReactNode;
+}) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), 1000);
@@ -17,7 +32,7 @@ export function ProjectLoading({ job, stages, pct, mockMode }: { job: JobDetail;
 
   const started = new Date(job.startedAt ?? job.createdAt).getTime();
   const elapsed = Math.max(0, Math.round((now - started) / 1000));
-  const total = estimateTotalSec(job.actionCode, mockMode);
+  const total = totalSec ?? estimateTotalSec(job.actionCode, mockMode);
   const remaining = total - elapsed;
   const eta = job.status === "queued" && !job.startedAt ? "Menunggu giliran…" : remaining > 5 ? `± ${remaining} detik lagi` : "Hampir selesai…";
   const stageLabel = stages[Math.min(job.progressStep, stages.length - 1)];
@@ -120,7 +135,7 @@ export function ProjectLoading({ job, stages, pct, mockMode }: { job: JobDetail;
 
         <div className="flex items-start gap-gutter-sm px-1 font-body text-body-sm text-light-muted">
           <Icon name="info" className="text-body-lg shrink-0" />
-          <p>Boleh tutup halaman ini, hasilnya tersimpan di Proyek Saya.</p>
+          <p>{footnote}</p>
         </div>
       </div>
     </div>

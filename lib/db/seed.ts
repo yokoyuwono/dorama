@@ -62,7 +62,7 @@ export function seedIfEmpty(db: BetterSQLite3Database<typeof schema>) {
     // Settled referred transactions + commissions in different states
     const samples: Array<{ pkg: string; gross: number; credits: number; ageDays: number; status: string }> = [
       { pkg: "pro", gross: 99000, credits: 75, ageDays: 12, status: "paid" },
-      { pkg: "starter", gross: 1188000, credits: 150, ageDays: 8, status: "available" },
+      { pkg: "starter", gross: 1188000, credits: 120, ageDays: 8, status: "available" },
       { pkg: "hemat", gross: 59000, credits: 28, ageDays: 6, status: "available" },
       { pkg: "coba", gross: 39000, credits: 16, ageDays: 2, status: "holding" },
       { pkg: "pro", gross: 99000, credits: 75, ageDays: 1, status: "holding" },

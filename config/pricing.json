@@ -103,6 +103,19 @@
       "promoEligible": true
     }
   ],
+  "firstOrder": {
+    "code": "perdana",
+    "name": "Video Pertama",
+    "tier": "Hemat 768p",
+    "priceIdr": 9900,
+    "compareAtIdr": 39000,
+    "credits": 10,
+    "action": "video_hemat_5",
+    "description": "1 Video Hemat 5 detik",
+    "promoEligible": false,
+    "affiliateRate": 0,
+    "note": "Sekali per akun & per WhatsApp/email. Tidak bisa digabung kode promo."
+  },
   "annualPlans": [
     {
       "code": "pemula",

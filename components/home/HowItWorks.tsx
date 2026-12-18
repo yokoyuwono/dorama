@@ -1,4 +1,6 @@
 import { Icon } from "@/components/ui/Icon";
+import { FIRST_ORDER } from "@/lib/pricing";
+import { formatRupiah } from "@/lib/format";
 
 const STEPS = [
   {
@@ -14,7 +16,7 @@ const STEPS = [
   {
     icon: "movie",
     title: "Bayar QRIS & render",
-    body: "Video jadi lengkap dengan suara, subtitle & musik.",
+    body: `Video pertama cuma ${formatRupiah(FIRST_ORDER.priceIdr)}, lengkap suara, subtitle & musik.`,
   },
 ];
 

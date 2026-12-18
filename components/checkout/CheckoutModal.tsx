@@ -10,6 +10,7 @@ import { api, ApiError } from "@/lib/api-client";
 import { parseContact } from "@/lib/contact";
 import { quote } from "@/lib/pricing";
 import { cn, formatRupiah } from "@/lib/format";
+import { FIRST_ORDER } from "@/lib/pricing";
 import { RETAIL_CODES, packageView, type PackageView } from "./packages";
 
 export type CheckoutPreview = {
@@ -70,8 +71,14 @@ export function CheckoutModal(props: Props) {
 type Step = "form" | "qris" | "success" | "expired";
 
 function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPaid }: Props) {
-  const { user, mockMode, refresh, setUser } = useSession();
-  const codes = useMemo(() => (packageCodes?.length ? packageCodes : RETAIL_CODES).filter((c) => packageView(c)), [packageCodes]);
+  const { user, mockMode, refresh, setUser, firstOrderEligible } = useSession();
+  // The first-order offer leads the default list while open; the server has the last word per contact.
+  const [offerClosed, setOfferClosed] = useState<string | null>(null);
+  const showOffer = !packageCodes?.length && firstOrderEligible && !offerClosed;
+  const codes = useMemo(
+    () => (packageCodes?.length ? packageCodes : showOffer ? [FIRST_ORDER.code, ...RETAIL_CODES] : RETAIL_CODES).filter((c) => packageView(c)),
+    [packageCodes, showOffer],
+  );
   const packages = useMemo(() => codes.map((c) => packageView(c)!) as PackageView[], [codes]);
 
   const [step, setStep] = useState<Step>("form");
@@ -105,6 +112,12 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
   }, []);
 
   const pkg = packages.find((p) => p.code === pkgCode) ?? packages[0];
+
+  /** Server said the offer is used up for this buyer: drop it and fall back to the cheapest package. */
+  const closeOffer = useCallback((message: string) => {
+    setOfferClosed(message);
+    setPkgCode((c) => (c === FIRST_ORDER.code ? RETAIL_CODES[0] : c));
+  }, []);
   const parsedContact = parseContact(contact);
   const contactError = contactHint ?? (contactTouched && !parsedContact ? (contact.trim() ? "Format belum valid. Contoh: 0812xxxxxxx atau nama@toko.id" : "WhatsApp atau email wajib diisi untuk link download & bukti bayar.") : null);
 
@@ -133,10 +146,12 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
   useEffect(() => {
     if (step !== "form" || !contactValue) return;
     const t = setTimeout(() => {
-      dryRun(pkgCode, contactValue, appliedPromo).catch(() => null);
+      dryRun(pkgCode, contactValue, appliedPromo).catch((e) => {
+        if (e instanceof ApiError && e.code === "first_order_used") closeOffer(e.message);
+      });
     }, 350);
     return () => clearTimeout(t);
-  }, [pkgCode, contactValue, appliedPromo, step, dryRun]);
+  }, [pkgCode, contactValue, appliedPromo, step, dryRun, closeOffer]);
 
   async function applyPromo() {
     const code = promoInput.trim().toUpperCase();
@@ -180,6 +195,7 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
       setStep("qris");
     } catch (e) {
       if (e instanceof ApiError && e.code === "invalid_contact") setContactHint(e.message);
+      else if (e instanceof ApiError && e.code === "first_order_used") closeOffer(e.message);
       else setPayError(e instanceof ApiError ? e.message : "Gagal membuat QRIS. Periksa koneksi lalu coba lagi.");
     } finally {
       setPaying(false);
@@ -321,11 +337,13 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
                       <span className="flex flex-wrap items-center gap-gutter-xs">
                         <span className="font-headline text-title-md text-light-on-surface">{p.name}</span>
                         <span className={cn("px-2 py-0.5 rounded-full font-label text-label-sm", p.tier.startsWith("Pro") ? "bg-light-secondary text-light-on-secondary" : "bg-lime-soft text-light-on-primary-container")}>{p.tier}</span>
+                        {p.badge ? <span className="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">{p.badge}</span> : null}
                       </span>
                       <span className="font-body text-body-sm text-light-muted">{p.subLabel}</span>
                     </span>
                   </span>
                   <span className="flex flex-col items-end shrink-0">
+                    {p.compareAtLabel ? <span className="font-body text-body-sm text-light-muted line-through tabular-nums">{p.compareAtLabel}</span> : null}
                     <span className="font-headline text-title-md text-light-on-surface tabular-nums">{p.priceLabel}</span>
                     {p.priceSuffix ? <span className="font-body text-body-sm text-light-muted">{p.priceSuffix}</span> : null}
                   </span>
@@ -333,6 +351,11 @@ function CheckoutBody({ onClose, initialPackageCode, packageCodes, preview, onPa
               );
             })}
           </div>
+          {offerClosed ? (
+            <p role="status" className="font-body text-body-sm text-light-muted">
+              {offerClosed}
+            </p>
+          ) : null}
 
           <Field label="WhatsApp atau Email (untuk kirim video)" htmlFor={ids.contact} required error={contactError} className="mt-gutter-xs">
             <Input

@@ -24,6 +24,8 @@ export type AnnualPlan = (typeof pricing.annualPlans)[number];
 export type BillingType = "retail" | "annual";
 
 export const PRICING = pricing;
+/** First-order offer ("Video Pertama"): one cheap Hemat video, once per account & contact. */
+export const FIRST_ORDER = pricing.firstOrder;
 export const VIDEO_ACTIONS: ActionCode[] = ["video_hemat_5", "video_hemat_10", "video_pro_10"];
 
 export function getAction(code: string): Action | null {
@@ -48,6 +50,16 @@ export type PackageInfo = {
 };
 
 export function getPackage(code: string): PackageInfo | null {
+  if (code === FIRST_ORDER.code)
+    return {
+      code,
+      name: FIRST_ORDER.name,
+      billingType: "retail",
+      grossAmount: FIRST_ORDER.priceIdr,
+      credits: FIRST_ORDER.credits,
+      promoEligible: FIRST_ORDER.promoEligible,
+      label: `${FIRST_ORDER.name} (${FIRST_ORDER.tier}) — ${FIRST_ORDER.credits} Kredit`,
+    };
   const r = pricing.retailPackages.find((p) => p.code === code);
   if (r)
     return {
@@ -87,10 +99,11 @@ export function quote(packageCode: string, discountApplies: boolean) {
 }
 
 /**
- * Affiliate commission rate. Annual plans carry their own flat rate (`affiliateRate`),
- * whatever the affiliate's tier; retail packages use the tier rate.
+ * Affiliate commission rate. Annual plans and the first-order offer carry their own flat
+ * rate (`affiliateRate`), whatever the affiliate's tier; retail packages use the tier rate.
  */
 export function commissionRate(tier: string, packageCode?: string | null) {
+  if (packageCode === FIRST_ORDER.code) return FIRST_ORDER.affiliateRate;
   const plan = packageCode ? pricing.annualPlans.find((p) => p.code === packageCode) : undefined;
   if (plan && typeof plan.affiliateRate === "number") return plan.affiliateRate;
   const t = (pricing.affiliate.tiers as Record<string, { rate: number }>)[tier];

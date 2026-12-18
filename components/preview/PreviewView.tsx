@@ -39,12 +39,17 @@ function renderActions(): Action[] {
 }
 const ACTIONS = renderActions();
 
+/** Static content for the demo walkthrough: the preview is given, the conversion card is replaced. */
+export type PreviewDemo = { data: PreviewData; renderCard: ReactNode };
+
 /** Hasil Preview (hasil_preview_kilatads_ai_veed_style) + conversion to a paid render. */
-export function PreviewView({ id, initialMode }: { id: string; initialMode: "video" | "image" }) {
+export function PreviewView({ id, initialMode, demo }: { id: string; initialMode: "video" | "image"; demo?: PreviewDemo }) {
   const router = useRouter();
   const toast = useToast();
-  const { user, loading: sessionLoading, mockMode, refresh } = useSession();
-  const [state, setState] = useState<{ status: "loading" } | { status: "notfound" } | { status: "error"; message: string } | { status: "ready"; data: PreviewData }>({ status: "loading" });
+  const { user, loading: sessionLoading, mockMode, refresh, firstOrderEligible } = useSession();
+  const [state, setState] = useState<{ status: "loading" } | { status: "notfound" } | { status: "error"; message: string } | { status: "ready"; data: PreviewData }>(() =>
+    demo ? { status: "ready", data: demo.data } : { status: "loading" },
+  );
   const [reloadKey, setReloadKey] = useState(0);
   const [hookIndex, setHookIndex] = useState(0);
   const [showAllHooks, setShowAllHooks] = useState(false);
@@ -57,6 +62,7 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
   const [checkoutPkg, setCheckoutPkg] = useState<string | null>(null);
 
   useEffect(() => {
+    if (demo) return;
     let alive = true;
     api<PreviewData>(`/api/preview/${id}`)
       .then((data) => alive && setState({ status: "ready", data }))
@@ -68,14 +74,14 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
     return () => {
       alive = false;
     };
-  }, [id, reloadKey]);
+  }, [id, reloadKey, demo]);
 
   const action = actions.find((a) => a.code === actionCode) ?? actions[0];
   const hasEnough = !!user && user.credits >= action.credits;
-  const cheapest = cheapestPackageFor(action.code);
+  const cheapest = cheapestPackageFor(action.code, firstOrderEligible);
   const data = state.status === "ready" ? state.data : null;
 
-  const openCheckout = (required?: number) => setCheckoutPkg(recommendPackageFor(action.code, required));
+  const openCheckout = (required?: number) => setCheckoutPkg(recommendPackageFor(action.code, required, firstOrderEligible));
 
   async function createJob() {
     setCreating(true);
@@ -144,7 +150,10 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
             Ubah Prompt
           </Link>
           <div className="flex flex-col min-w-0">
-            <h1 className="font-headline text-headline-md text-light-on-surface">Hasil Preview Gratis</h1>
+            <h1 className="font-headline text-headline-md text-light-on-surface flex items-center gap-gutter-sm">
+              {demo ? "Contoh Hasil Preview" : "Hasil Preview Gratis"}
+              {demo ? <Badge tone="lime">Demo</Badge> : null}
+            </h1>
             <p className="font-body text-body-sm text-light-muted truncate">
               {d.input.productName} · {d.input.styleLabel}
             </p>
@@ -268,6 +277,7 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
           </div>
 
           {/* Conversion card */}
+          {demo ? demo.renderCard : (
           <div id="render" className="mt-gutter-xs bg-light-surface border-2 border-light-secondary rounded-lg p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md shadow-sm scroll-mt-20">
             <div className="flex items-center justify-between gap-gutter-sm">
               <h3 className="font-headline text-title-md text-light-on-surface">Pilih Hasil Render</h3>
@@ -310,6 +320,11 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
               <p className="font-body text-body-sm text-light-muted tabular-nums">
                 {hasEnough ? (
                   <>Sisa saldo {user!.credits - action.credits} kredit</>
+                ) : cheapest?.compareAtLabel ? (
+                  <>
+                    {cheapest.name} <s>{cheapest.compareAtLabel}</s>{" "}
+                    <span className="font-label text-label-md text-light-on-surface">{cheapest.priceLabel}</span>
+                  </>
                 ) : cheapest ? (
                   <>
                     Mulai <span className="font-label text-label-md text-light-on-surface">{formatRupiah(cheapest.grossAmount)}</span>
@@ -321,11 +336,12 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
               </Button>
             </div>
           </div>
+          )}
         </div>
       </div>
 
       {/* Confirm (enough credits) */}
-      <Modal open={confirmOpen} onClose={() => !creating && setConfirmOpen(false)} size="sm" title="Mulai render?">
+      <Modal open={!demo && confirmOpen} onClose={() => !creating && setConfirmOpen(false)} size="sm" title="Mulai render?">
         {user ? (
           <div className="flex flex-col gap-gutter-md">
             <p className="font-body text-body-lg text-light-on-surface">
@@ -356,7 +372,7 @@ export function PreviewView({ id, initialMode }: { id: string; initialMode: "vid
       </Modal>
 
       <CheckoutModal
-        open={!!checkoutPkg}
+        open={!demo && !!checkoutPkg}
         onClose={() => setCheckoutPkg(null)}
         initialPackageCode={checkoutPkg ?? undefined}
         preview={{ id: d.id, productName: d.input.productName, imageUrl: d.imageUrl, detail: `Hook #${hookIndex + 1} • ${action.label}${action.resolution ? ` • ${action.resolution}` : ""}` }}

@@ -70,8 +70,17 @@ All errors: `{ error: string, message: string, ...extra }` with an HTTP status.
   `affiliateRate` (15%, Pemula 10%) instead of the affiliate tier. Credits reset every 30 days in
   `rollSubscriptionPeriods`: unused subscription credits expire (`subscription_expire`, usage counts
   against the subscription first), then the next month's credits are granted; 12 grants per year.
+- First-order offer (`pricing.firstOrder`, code `perdana`): 1 Video Hemat 5 dtk for Rp 9.900, no promo
+  discount, 0% commission (referral attribution is still recorded). `lib/first-order.ts` allows it only
+  while neither the account nor the WhatsApp/email has a settled order; checkout answers 409
+  `first_order_used` otherwise and the modal falls back to Paket Coba. `/api/me` exposes
+  `firstOrderEligible` for the UI (home pill, preview price hint, checkout list, pricing banner).
 
 ### Funnel
+- Demo ("Contoh Hasil"): `components/demo/data.ts` + files in `public/contoh/<slug>/` (concept, video,
+  poster, srt). "Isi Contoh Otomatis" fills the form; while the brief and sample photo are untouched the
+  CTA opens `/contoh/[slug]` (preview → simulated render → result) without upload, quota or payment.
+  Replace the files with real renders once the AI APIs are live.
 - `POST /api/preview` multipart `{ photo (jpg/png ≤5MB), productName, benefits, audience, style }` →
   `{ previewId }`; 429 `{ error:"preview_limit", resetAt }` after 1 preview / ip_hash / 24h.
 - `GET /api/preview/:id` → `{ id, status, input, hooks:[{text,angle}], imageUrl (watermarked), productImageUrl, createdAt }`

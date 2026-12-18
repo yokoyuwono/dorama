@@ -15,6 +15,8 @@ type Ctx = {
   user: SessionUser | null;
   loading: boolean;
   mockMode: boolean;
+  /** "Video Pertama" offer still open for this visitor (no paid order yet). */
+  firstOrderEligible: boolean;
   /** Re-fetch /api/me (call after payment, render, login, refund). */
   refresh: () => Promise<SessionUser | null>;
   setUser: (u: SessionUser | null) => void;
@@ -27,12 +29,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<SessionUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [mockMode, setMockMode] = useState(true);
+  const [firstOrderEligible, setFirstOrderEligible] = useState(true);
 
   const refresh = useCallback(async () => {
     try {
-      const r = await api<{ user: SessionUser | null; mockMode: boolean }>("/api/me");
+      const r = await api<{ user: SessionUser | null; mockMode: boolean; firstOrderEligible?: boolean }>("/api/me");
       setUser(r.user);
       setMockMode(r.mockMode);
+      setFirstOrderEligible(r.firstOrderEligible !== false);
       return r.user;
     } catch {
       return null;
@@ -51,7 +55,10 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     refresh();
   }, [refresh]);
 
-  const value = useMemo(() => ({ user, loading, mockMode, refresh, setUser, logout }), [user, loading, mockMode, refresh, logout]);
+  const value = useMemo(
+    () => ({ user, loading, mockMode, firstOrderEligible, refresh, setUser, logout }),
+    [user, loading, mockMode, firstOrderEligible, refresh, logout],
+  );
   return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>;
 }
 

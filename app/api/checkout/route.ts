@@ -5,7 +5,8 @@ import { parseContact } from "@/lib/contact";
 import { getDb, schema } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth/session";
 import { findOrCreateUserByContact } from "@/lib/users";
-import { getPackage, isPromoCodeFromConfig, quote } from "@/lib/pricing";
+import { FIRST_ORDER, getPackage, isPromoCodeFromConfig, quote } from "@/lib/pricing";
+import { firstOrderEligible } from "@/lib/first-order";
 import { REF_COOKIE, findAffiliateByCode, isSelfReferral, normalizeCode, resolveAttribution } from "@/lib/affiliate";
 import { createQrisCharge, newOrderId } from "@/lib/midtrans";
 import { env } from "@/lib/env";
@@ -38,6 +39,10 @@ export async function POST(req: Request) {
   const hash = ipHash(req);
   const jar = await cookies();
   const session = await getSessionUser();
+
+  if (pkg.code === FIRST_ORDER.code && !firstOrderEligible({ userId: session?.id, contact })) {
+    return apiError(409, "first_order_used", `Promo ${FIRST_ORDER.name} hanya untuk order pertama. Pilih paket lain ya.`);
+  }
 
   // Buyer: logged-in user, or find/create by contact (dry runs never create users).
   let buyer = session;
