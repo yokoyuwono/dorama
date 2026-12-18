@@ -1,4 +1,5 @@
 # Local run:   docker compose up --build        → http://localhost:3000
+# Model test:  docker compose run --rm --service-ports modeltest <check|plan|run|review|report>
 # With Redis + BullMQ worker (production-like queue):
 #              QUEUE_DRIVER=bullmq RATE_LIMIT_DRIVER=redis WORKER_INPROCESS=false docker compose --profile bullmq up --build
 services:
@@ -46,6 +47,26 @@ services:
     depends_on:
       - redis
     restart: unless-stopped
+
+  # Video model test (scripts/model-test). Needs FAL_KEY in .env.local.
+  # Results land in ./model-test-output on the host.
+  modeltest:
+    profiles: ["tools"]
+    build:
+      context: .
+      target: worker
+    env_file:
+      - path: .env.example
+        required: true
+      - path: .env.local
+        required: false
+    entrypoint: ["node_modules/.bin/tsx", "scripts/model-test/index.ts"]
+    command: ["help"]
+    ports:
+      - "4321:4321"
+    volumes:
+      - ./model-test-output:/app/model-test-output
+      - ./scripts/model-test:/app/scripts/model-test
 
   redis:
     profiles: ["bullmq"]

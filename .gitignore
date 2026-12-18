@@ -51,3 +51,6 @@ next-env.d.ts
 
 # extra CA certs for Docker builds (never commit)
 /docker/certs/*.crt
+
+# model test output (scripts/model-test)
+/model-test-output/

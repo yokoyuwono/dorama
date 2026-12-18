@@ -11,3 +11,4 @@ public/outputs/*
 npm-debug.log*
 design
 docs
+model-test-output

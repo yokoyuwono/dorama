@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Penilaian Video · KilatAds</title>
+<style>
+  :root { --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --card: #f8fafc; --lime: #9eff00; --lime-d: #84cc16; --bad: #dc2626; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: #fff; }
+  header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  header h1 { font-size: 16px; margin: 0; flex: 1 1 100%; }
+  header input { flex: 1; min-width: 140px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; }
+  button { font: inherit; cursor: pointer; }
+  .save { background: var(--lime); border: 0; border-radius: 999px; padding: 9px 18px; font-weight: 600; }
+  .save:hover { background: var(--lime-d); }
+  .status { font-size: 13px; color: var(--muted); flex: 1 1 100%; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  .intro { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 14px; color: var(--muted); }
+  h2 { font-size: 18px; margin: 28px 0 4px; }
+  .script { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+  .clip { border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0; }
+  .clip.done { border-color: var(--lime-d); }
+  .clip h3 { font-size: 14px; margin: 0 0 8px; display: flex; justify-content: space-between; }
+  .clip h3 span { color: var(--muted); font-weight: 400; }
+  video { width: 100%; max-height: 70vh; background: #000; border-radius: 10px; display: block; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row label { font-size: 14px; flex: 1; }
+  .opts { display: flex; gap: 4px; }
+  .opts button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  .opts button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .yn button { width: auto; padding: 0 12px; }
+  .yn button.no[aria-pressed="true"] { background: var(--bad); border-color: var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Penilaian Video (buta)</h1>
+  <input id="reviewer" placeholder="Nama penilai" autocomplete="name" />
+  <button class="save" id="save">Simpan</button>
+  <div class="status" id="status"></div>
+</header>
+<main>
+  <p class="intro">
+    Nama model sengaja disembunyikan. Tonton tiap klip <b>di HP</b>, lalu beri skor <b>1 (buruk) – 5 (sangat bagus)</b> untuk setiap poin.
+    Skor tersimpan otomatis di HP ini; tekan <b>Simpan</b> untuk mengirimnya ke PC.
+  </p>
+  <div id="list"></div>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const STORE = "kilat-review-" + DATA.clips.map((c) => c.code).join("").slice(0, 40);
+const saved = JSON.parse(localStorage.getItem(STORE) || "{}");
+const state = { reviewer: saved.reviewer || "", scores: saved.scores || {} };
+const $ = (s) => document.querySelector(s);
+const persist = () => { localStorage.setItem(STORE, JSON.stringify(state)); updateStatus(); };
+
+function critsFor(clip) { return clip.group === "audio" ? DATA.audio : DATA.visual; }
+function isDone(clip) {
+  const s = state.scores[clip.code] || {};
+  return critsFor(clip).every(([k]) => typeof s[k] === "number") && typeof s.layak === "boolean";
+}
+function updateStatus() {
+  const done = DATA.clips.filter(isDone).length;
+  $("#status").textContent = `${done}/${DATA.clips.length} klip selesai dinilai` + (state.sentAt ? ` · terakhir dikirim ${new Date(state.sentAt).toLocaleTimeString("id-ID")}` : "");
+  DATA.clips.forEach((c) => document.getElementById("c-" + c.code)?.classList.toggle("done", isDone(c)));
+}
+
+function scoreRow(clip, key, label, values) {
+  const row = document.createElement("div");
+  row.className = "row";
+  const id = `${clip.code}-${key}`;
+  row.innerHTML = `<label id="${id}">${label}</label>`;
+  const opts = document.createElement("div");
+  opts.className = "opts" + (key === "layak" ? " yn" : "");
+  opts.setAttribute("role", "group");
+  opts.setAttribute("aria-labelledby", id);
+  for (const [val, text, cls] of values) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = text;
+    if (cls) b.className = cls;
+    const cur = (state.scores[clip.code] || {})[key];
+    b.setAttribute("aria-pressed", String(cur === val));
+    b.onclick = () => {
+      (state.scores[clip.code] ||= {})[key] = val;
+      opts.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      persist();
+    };
+    opts.appendChild(b);
+  }
+  row.appendChild(opts);
+  return row;
+}
+
+function render() {
+  const list = $("#list");
+  const groups = [
+    ...DATA.products.map((p) => ({ title: `Visual · ${p.name}`, clips: DATA.clips.filter((c) => c.group === "visual" && c.product === p.id) })),
+    ...DATA.products.map((p) => ({ title: `Suara · ${p.name}`, script: p.dialog, clips: DATA.clips.filter((c) => c.group === "audio" && c.product === p.id) })),
+  ].filter((g) => g.clips.length);
+  for (const g of groups) {
+    const h = document.createElement("h2");
+    h.textContent = g.title;
+    list.appendChild(h);
+    if (g.script) {
+      const s = document.createElement("p");
+      s.className = "script";
+      s.textContent = `Naskah: “${g.script}” — nyalakan suara.`;
+      list.appendChild(s);
+    }
+    for (const clip of g.clips) {
+      const card = document.createElement("section");
+      card.className = "clip";
+      card.id = "c-" + clip.code;
+      card.innerHTML = `<h3>Klip ${clip.code.toUpperCase()} <span>${clip.group === "audio" ? "dengan suara" : "tanpa suara"}</span></h3>`;
+      const v = document.createElement("video");
+      v.src = `review/${clip.code}.mp4`;
+      v.controls = true;
+      v.playsInline = true;
+      v.loop = true;
+      v.preload = "metadata";
+      v.muted = clip.group !== "audio";
+      card.appendChild(v);
+      const nums = [1, 2, 3, 4, 5].map((n) => [n, String(n)]);
+      for (const [k, label] of critsFor(clip)) card.appendChild(scoreRow(clip, k, label, nums));
+      card.appendChild(scoreRow(clip, "layak", "Layak dipasang jadi iklan TikTok?", [[true, "Ya"], [false, "Tidak", "no"]]));
+      list.appendChild(card);
+    }
+  }
+}
+
+$("#reviewer").value = state.reviewer;
+$("#reviewer").oninput = (e) => { state.reviewer = e.target.value.trim(); persist(); };
+$("#save").onclick = async () => {
+  if (!state.reviewer) { $("#reviewer").focus(); $("#status").textContent = "Isi nama penilai dulu."; return; }
+  try {
+    const r = await fetch("scores", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reviewer: state.reviewer, savedAt: new Date().toISOString(), scores: state.scores }) });
+    if (!r.ok) throw new Error(r.status);
+    state.sentAt = Date.now();
+    persist();
+  } catch (e) {
+    $("#status").textContent = "Gagal mengirim ke PC (" + e.message + "). Skor tetap tersimpan di HP ini; coba lagi.";
+  }
+};
+render();
+updateStatus();
+</script>
+</body>
+</html>
