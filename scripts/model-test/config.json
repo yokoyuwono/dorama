@@ -1,0 +1,120 @@
+{
+  "_note": "Uji model video lewat fal. Jalankan `check` dulu: ia mencocokkan endpoint & nama parameter di bawah dengan skema resmi fal (gratis). Harga usdPerSec = perkiraan untuk batas anggaran; tagihan asli lihat dashboard fal. Placeholder: {image} = gambar awal, {prompt} = prompt varian, {video} = video sumber (untuk upscaler).",
+  "budgetUsd": 30,
+  "seconds": 10,
+  "startImage": {
+    "endpoint": "fal-ai/nano-banana-2/edit",
+    "usdPerImage": 0.04,
+    "input": { "prompt": "{prompt}", "image_urls": ["{image}"], "aspect_ratio": "9:16", "num_images": 1, "output_format": "jpeg" }
+  },
+  "products": [
+    {
+      "id": "serum",
+      "photo": "public/demo/serum-glow.png",
+      "name": "Serum Wajah Glowing 30ml",
+      "influencer": "woman wearing a casual hijab",
+      "scene": "Bright bedroom vanity, soft morning light.",
+      "motion": "The creator smiles, raises the serum bottle toward the camera and taps the cap gently",
+      "dialog": "Serum ini bikin kulitku glowing cuma dalam seminggu, teksturnya ringan dan nggak lengket. Cek keranjang kuning sekarang!"
+    },
+    {
+      "id": "kopi",
+      "photo": "public/demo/kopi-susu.png",
+      "name": "Kopi Susu Gula Aren Pouch 500ml",
+      "influencer": "man in a casual t-shirt",
+      "scene": "Cozy home kitchen counter, warm afternoon light.",
+      "motion": "The creator lifts the coffee pouch toward the camera, then takes a satisfied sip from a glass",
+      "dialog": "Kopi susu gula aren ini creamy banget, manisnya pas dan bisa buat stok seminggu. Klik keranjang kuning ya!"
+    },
+    {
+      "id": "keripik",
+      "photo": "public/demo/keripik-pedas.png",
+      "name": "Keripik Kaca Pedas Daun Jeruk 250gr",
+      "influencer": "woman with shoulder-length hair",
+      "scene": "Living room sofa, casual evening light.",
+      "motion": "The creator shakes the snack bag playfully, opens it and shows it to the camera with an excited face",
+      "dialog": "Keripik kaca pedas daun jeruk ini renyah banget dan pedasnya nagih. Sekali coba pasti ketagihan, checkout sekarang!"
+    }
+  ],
+  "prompts": {
+    "image": "Photorealistic vertical 9:16 UGC photo of a friendly young Indonesian {influencer} holding the exact product from the reference image near the face, natural daylight, home setting, shot on smartphone. Keep the product packaging, label and all text perfectly intact and legible, do not redraw the logo. {scene}",
+    "visual": "{motion}. Subtle handheld camera, slow push-in, gentle natural movement. Keep the product packaging rigid and the label text stable, no morphing, no melting, no extra hands.",
+    "dialog": "{motion}. The creator looks into the camera and speaks in Bahasa Indonesia with a natural Indonesian accent, lip sync: \"{dialog}\". Clear voice, no background music. Keep the product packaging rigid and the label text stable."
+  },
+  "variants": [
+    {
+      "code": "A",
+      "label": "MiniMax 768p (Hemat sekarang) + upscale ffmpeg",
+      "group": "visual",
+      "endpoint": "fal-ai/minimax/hailuo-03/standard/image-to-video",
+      "usdPerSec": 0.032,
+      "takes": 1,
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "duration": "10" }
+    },
+    {
+      "code": "B",
+      "label": "HappyWan 480p + upscale ffmpeg",
+      "group": "visual",
+      "endpoint": "alibaba/happy-wan/image-to-video",
+      "usdPerSec": 0.05,
+      "takes": 1,
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "resolution": "480p", "duration": 10, "aspect_ratio": "9:16" }
+    },
+    {
+      "code": "C",
+      "label": "HappyWan 720p + upscale ffmpeg",
+      "group": "visual",
+      "endpoint": "alibaba/happy-wan/image-to-video",
+      "usdPerSec": 0.1,
+      "takes": 2,
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "resolution": "720p", "duration": 10, "aspect_ratio": "9:16" }
+    },
+    {
+      "code": "D",
+      "label": "HappyWan 1080p asli",
+      "group": "visual",
+      "endpoint": "alibaba/happy-wan/image-to-video",
+      "usdPerSec": 0.2,
+      "takes": 1,
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "resolution": "1080p", "duration": 10, "aspect_ratio": "9:16" }
+    },
+    {
+      "code": "E",
+      "label": "HappyWan 720p + upscale Topaz (fal)",
+      "group": "visual",
+      "from": "C",
+      "endpoint": "fal-ai/topaz/upscale/video",
+      "usdPerSec": 0.02,
+      "takes": 1,
+      "input": { "video_url": "{video}", "model": "Proteus", "upscale_factor": 1.5 }
+    },
+    {
+      "code": "F",
+      "label": "Wan 3.0 720p + upscale ffmpeg",
+      "group": "visual",
+      "endpoint": "alibaba/wan-3.0/image-to-video",
+      "usdPerSec": 0.1,
+      "takes": 1,
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "resolution": "720p", "duration": 10, "aspect_ratio": "9:16" }
+    },
+    {
+      "code": "G",
+      "label": "Seedance 2.5 720p + upscale ffmpeg (patokan)",
+      "group": "visual",
+      "endpoint": "bytedance/seedance-2.5/image-to-video",
+      "usdPerSec": 0.473,
+      "takes": 1,
+      "products": ["serum"],
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "resolution": "720p", "duration": "10", "aspect_ratio": "9:16" }
+    },
+    {
+      "code": "H",
+      "label": "HappyWan 720p + dialog bahasa Indonesia (suara bawaan)",
+      "group": "audio",
+      "endpoint": "alibaba/happy-wan/image-to-video",
+      "usdPerSec": 0.1,
+      "takes": 1,
+      "input": { "prompt": "{prompt}", "image_url": "{image}", "resolution": "720p", "duration": 10, "aspect_ratio": "9:16", "generate_audio": true }
+    }
+  ]
+}

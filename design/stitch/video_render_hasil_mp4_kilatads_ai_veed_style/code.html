@@ -1,0 +1,349 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Render &amp; Hasil MP4 — KilatAds AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9EFF00',
+        'lime-soft': '#ECFCCB',
+        'lime-hover': '#84CC16',
+        'light-primary': '#9EFF00',
+        'light-on-primary': '#0F172A',
+        'light-primary-container': '#ECFCCB',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-card': '#F8FAFC',
+        'light-on-surface-card': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#334155',
+        'light-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'emerald-deep': '#047857',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar (Exact Shell Parity with KilatAdsVeedHome & KilatAdsVeedPreview) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../kilatads-veed-home/KilatAdsVeedHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-full">
+          <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">KilatAds AI</span>
+        </a>
+
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../kilatads-veed-home/KilatAdsVeedHome.html#prompt-studio" class="font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buat Iklan AI</span>
+          </a>
+          <a href="../kilatads-veed-home/KilatAdsVeedHome.html#gaya-populer" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Template UGC</span>
+          </a>
+          <a href="../pricing-topup/PricingTopUp.html" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Harga &amp; QRIS</span>
+          </a>
+          <a href="../affiliate-dashboard/AffiliateDashboard.html" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Affiliate</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#cek-kredit" class="font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cek Kredit</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-2 rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span data-design-text-token="label-lg">Coba Gratis</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <section class="max-w-[1200px] w-full mx-auto px-gutter-xl pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+
+        <!-- Contextual Header & Status Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../kilatads-veed-preview/KilatAdsVeedPreview.html" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-card border border-light-outline font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Kembali ke Preview</span>
+            </a>
+            <div class="flex flex-col">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Video Iklan UGC Siap Download</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Serum Wajah Glowing 30ml • Hook #1 • 1080p MP4 Tanpa Watermark</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm self-start sm:self-auto">
+            <span id="render-status-pill" data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm tabular-nums">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+              Render Selesai • 100%
+            </span>
+          </div>
+        </div>
+
+        <!-- Compact 4-Step Pipeline Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+          <div class="bg-light-surface-card border border-light-outline rounded-md px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-lime-soft text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">1. Skrip AI</span>
+          </div>
+          <div class="bg-light-surface-card border border-light-outline rounded-md px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-lime-soft text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">2. Foto Komposisi</span>
+          </div>
+          <div class="bg-light-surface-card border border-light-outline rounded-md px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-lime-soft text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">3. Render Video</span>
+          </div>
+          <div class="bg-light-surface-card border border-light-outline rounded-md px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+            <span class="w-6 h-6 rounded-full bg-lime-soft text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">4. Audio &amp; Subtitle</span>
+          </div>
+        </div>
+
+        <!-- 2-Column Result Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: 9:16 Vertical Video Player -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Video Final 9:16 (MP4)</span>
+                <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">1080p HD</span>
+              </div>
+
+              <div class="relative aspect-[9/16] w-full max-w-[260px] max-h-[460px] mx-auto rounded-md overflow-hidden border border-light-outline bg-light-secondary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCINQ7IjkJfqFKiQnwb9ra-JzzDN_eHpQ0qqHXjSemLliUEBiv2UKW16J7QKietk7EPeldfP-l9U1x_R_BIkRcqPktccbH2p4J6bG7_AXW3MLNxzyq4r_gwHsMt5CMsOG1ZFo5qmuS7YzJZ_cT8XcqK641swqmTxuF47rvXXW4hpBZrJN9sLM-t4plNrGk3QYvyORXlkwaGcdoRvCg9mIBIr85r9E895bu2RfUU__c6ohEmUohSs3GqsQs" alt="Video Iklan UGC Serum Wajah Glowing 30ml" class="w-full h-full max-h-[460px] object-cover">
+
+                <!-- Center Play / Pause Button -->
+                <button type="button" id="btn-play-video" aria-label="Putar atau jeda pratinjau video" class="absolute inset-0 m-auto w-14 h-14 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shadow-lg hover:bg-lime-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-surface">
+                  <span id="play-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </button>
+
+                <!-- Bottom Video Controls & Subtitle Overlay -->
+                <div class="absolute inset-x-3 bottom-3 flex flex-col gap-2">
+                  <div class="p-2.5 rounded bg-light-secondary text-light-on-secondary opacity-95">
+                    <p data-design-text-token="label-sm" class="font-label text-label-sm text-center text-balance">“Sumpah nyesel baru checkout Serum Glowing ini sekarang!”</p>
+                  </div>
+
+                  <div class="px-3 py-2 rounded-md bg-light-secondary/90 text-light-on-secondary flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">volume_up</span>
+                      <span id="video-time" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">00:08 / 00:15</span>
+                    </div>
+                    <div class="flex-1 h-1.5 rounded-full bg-light-surface/30 overflow-hidden">
+                      <div class="w-1/2 h-full bg-light-primary rounded-full"></div>
+                    </div>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">9:16</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Download MP4 + Caption & Hashtags + Agency Banner -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+            <!-- Primary Download Action Card -->
+            <div class="bg-light-surface border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Video MP4 Siap Upload ke TikTok &amp; Shopee</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted tabular-nums">Durasi 15 detik • Full HD 1080×1920 • 18.4 MB • Audio Bahasa Indonesia</p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+                <button type="button" id="btn-download-mp4" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-lg py-3 rounded-full font-label text-label-lg hover:bg-lime-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                  <span id="download-mp4-label" data-design-text-token="label-lg">Download Video MP4 (Tanpa Watermark)</span>
+                </button>
+
+                <a href="../kilatads-veed-preview/KilatAdsVeedPreview.html" class="inline-flex items-center justify-center gap-gutter-xs bg-light-surface-card border border-light-outline text-light-on-surface px-gutter-lg py-3 rounded-full font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-md">Buat Variasi Hook Lain</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Copyable Indonesian Caption & Hashtags -->
+            <div class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Caption &amp; Hashtag Siap Posting</h3>
+                <button type="button" id="btn-copy-caption" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                  <span id="copy-caption-label" data-design-text-token="label-sm">Salin Caption</span>
+                </button>
+              </div>
+
+              <div id="caption-box" class="bg-light-surface border border-light-outline rounded-md p-gutter-md font-body text-body-md text-light-on-surface text-pretty flex flex-col gap-gutter-sm">
+                <p>Beneran nyesel baru checkout Serum Wajah Glowing 30ml ini sekarang! Baru 7 hari rutin pakai pagi &amp; malam, muka kusam langsung kelihatan lebih cerah dan lembap. Udah aman BPOM dan teksturnya ringan banget buat kulit sensitif. Cek keranjang kuning mumpung promo masih jalan!</p>
+                <p class="text-light-muted font-label text-label-md">#racunshopee #skincarebpom #serumglowing #tiktokshopindonesia #reviewjujur</p>
+              </div>
+            </div>
+
+            <!-- Subtle B2B Agency Banner -->
+            <div class="bg-light-surface border border-light-outline rounded-lg p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-9 h-9 rounded-full bg-lime-soft text-light-on-primary-container inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">movie_edit</span>
+                </span>
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Butuh 10 video iklan dikerjakan langsung oleh tim kami?</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Cocok untuk brand &amp; agensi yang butuh produksi rutin tiap minggu.</span>
+                </div>
+              </div>
+              <a href="../pricing-topup/PricingTopUp.html" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md hover:bg-light-on-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Pesan Paket Agensi</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      // Play/Pause toggle simulation
+      const playBtn = document.getElementById('btn-play-video');
+      const playIcon = document.getElementById('play-icon');
+      let isPlaying = false;
+      if (playBtn && playIcon) {
+        playBtn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          playIcon.textContent = isPlaying ? 'pause' : 'play_arrow';
+        });
+      }
+
+      // Download MP4 feedback
+      const dlBtn = document.getElementById('btn-download-mp4');
+      const dlLabel = document.getElementById('download-mp4-label');
+      if (dlBtn && dlLabel) {
+        dlBtn.addEventListener('click', () => {
+          dlLabel.textContent = 'Menyiapkan File MP4...';
+          setTimeout(() => {
+            dlLabel.textContent = 'Video MP4 Siap!';
+            setTimeout(() => {
+              dlLabel.textContent = 'Download Video MP4 (Tanpa Watermark)';
+            }, 1800);
+          }, 600);
+        });
+      }
+
+      // Copy Caption
+      const copyBtn = document.getElementById('btn-copy-caption');
+      const copyLabel = document.getElementById('copy-caption-label');
+      const captionBox = document.getElementById('caption-box');
+      if (copyBtn && copyLabel && captionBox) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(captionBox.innerText.trim());
+            }
+          } catch (err) {}
+          const prev = copyLabel.textContent;
+          copyLabel.textContent = 'Tersalin!';
+          setTimeout(() => { copyLabel.textContent = prev; }, 1500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

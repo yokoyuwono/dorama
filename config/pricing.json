@@ -1,0 +1,229 @@
+{
+  "currency": "IDR",
+  "creditValueIdr": 400,
+  "fxIdrPerUsd": 18400,
+  "paymentFeePct": 0.7,
+  "actions": {
+    "free_preview": {
+      "label": "Free Preview",
+      "credits": 0,
+      "jobType": "free_preview",
+      "hooks": 5,
+      "images": 1,
+      "estCostIdr": 1600
+    },
+    "image_ad": {
+      "label": "1 Foto Iklan Produk",
+      "credits": 4,
+      "jobType": "image_pack",
+      "model": "Nano Banana 2",
+      "resolution": "1080x1920",
+      "estCostIdr": 1472
+    },
+    "video_hemat_5": {
+      "label": "Video Hemat 5 detik",
+      "shortLabel": "Hemat 5 dtk",
+      "credits": 10,
+      "jobType": "video_hemat",
+      "model": "MiniMax H3 Max Turbo",
+      "resolution": "768p",
+      "durationSec": 5,
+      "estCostIdr": 3680
+    },
+    "video_hemat_10": {
+      "label": "Video Hemat 10 detik",
+      "shortLabel": "Hemat 10 dtk",
+      "credits": 20,
+      "jobType": "video_hemat",
+      "model": "MiniMax H3 Max Turbo",
+      "resolution": "768p",
+      "durationSec": 10,
+      "estCostIdr": 7360
+    },
+    "video_pro_10": {
+      "label": "Video Pro 10 detik",
+      "shortLabel": "Pro 10 dtk",
+      "credits": 65,
+      "jobType": "video_pro",
+      "model": "Kling V3 Turbo Pro",
+      "resolution": "1080p",
+      "durationSec": 10,
+      "estCostIdr": 25760
+    }
+  },
+  "retailPackages": [
+    {
+      "code": "coba",
+      "name": "Paket Coba",
+      "tier": "Hemat 768p",
+      "priceIdr": 39000,
+      "credits": 16,
+      "description": "1 Video Hemat 5 detik + 1 Foto Iklan",
+      "features": [
+        "16 Kredit",
+        "1 Video Hemat 5 dtk (768p)",
+        "1 Foto Iklan Produk",
+        "Voiceover + Subtitle"
+      ],
+      "recommendedAction": "video_hemat_5",
+      "highlight": false,
+      "promoEligible": true
+    },
+    {
+      "code": "hemat",
+      "name": "Video Hemat",
+      "tier": "Hemat 768p",
+      "priceIdr": 59000,
+      "credits": 28,
+      "description": "1 Video Hemat 10 detik + 2 Foto Iklan",
+      "features": [
+        "28 Kredit",
+        "1 Video Hemat 10 dtk (768p)",
+        "2 Foto Iklan Produk",
+        "Voiceover + Subtitle"
+      ],
+      "recommendedAction": "video_hemat_10",
+      "highlight": true,
+      "promoEligible": true
+    },
+    {
+      "code": "pro",
+      "name": "Video Pro",
+      "tier": "Pro 1080p",
+      "priceIdr": 99000,
+      "credits": 75,
+      "description": "1 Video Pro 10 detik 1080p + sisa 10 Kredit",
+      "features": [
+        "75 Kredit",
+        "1 Video Pro 10 dtk (1080p)",
+        "Gerakan kamera sinematik",
+        "Voiceover + Subtitle"
+      ],
+      "recommendedAction": "video_pro_10",
+      "highlight": false,
+      "promoEligible": true
+    }
+  ],
+  "firstOrder": {
+    "code": "perdana",
+    "name": "Video Pertama",
+    "tier": "Hemat 768p",
+    "priceIdr": 9900,
+    "compareAtIdr": 39000,
+    "credits": 10,
+    "action": "video_hemat_5",
+    "description": "1 Video Hemat 5 detik",
+    "promoEligible": false,
+    "affiliateRate": 0,
+    "note": "Sekali per akun & per WhatsApp/email. Tidak bisa digabung kode promo."
+  },
+  "annualPlans": [
+    {
+      "code": "pemula",
+      "name": "Pemula Hemat",
+      "monthlyPriceIdr": 19000,
+      "yearlyPriceIdr": 228000,
+      "anchorMonthlyIdr": null,
+      "discountPct": null,
+      "monthlyCredits": 30,
+      "features": [
+        "30 Kredit / bulan",
+        "± 3 Video Hemat 5 dtk / bulan",
+        "Tanpa watermark"
+      ],
+      "isTripwire": true,
+      "highlight": false,
+      "promoEligible": false,
+      "affiliateRate": 0.1
+    },
+    {
+      "code": "starter",
+      "name": "Starter",
+      "monthlyPriceIdr": 99000,
+      "yearlyPriceIdr": 1188000,
+      "anchorMonthlyIdr": 199000,
+      "discountPct": 50,
+      "monthlyCredits": 120,
+      "features": [
+        "120 Kredit / bulan",
+        "± 6 Video Hemat 10 dtk / bulan",
+        "Semua gaya iklan UGC",
+        "Tanpa watermark"
+      ],
+      "isTripwire": false,
+      "highlight": false,
+      "promoEligible": false,
+      "affiliateRate": 0.15
+    },
+    {
+      "code": "pro_annual",
+      "name": "Pro",
+      "monthlyPriceIdr": 199000,
+      "yearlyPriceIdr": 2388000,
+      "anchorMonthlyIdr": 599000,
+      "discountPct": 67,
+      "monthlyCredits": 280,
+      "features": [
+        "280 Kredit / bulan",
+        "± 4 Video Pro 1080p / bulan",
+        "Prioritas antrean render",
+        "Tanpa watermark"
+      ],
+      "isTripwire": false,
+      "highlight": true,
+      "promoEligible": false,
+      "affiliateRate": 0.15
+    },
+    {
+      "code": "ultra",
+      "name": "Ultra / Agency",
+      "monthlyPriceIdr": 499000,
+      "yearlyPriceIdr": 5988000,
+      "anchorMonthlyIdr": 1999000,
+      "discountPct": 75,
+      "monthlyCredits": 700,
+      "features": [
+        "700 Kredit / bulan",
+        "± 10 Video Pro 1080p / bulan",
+        "Batch render multi-produk",
+        "Prioritas antrean + support WA"
+      ],
+      "isTripwire": false,
+      "highlight": false,
+      "promoEligible": false,
+      "affiliateRate": 0.15
+    }
+  ],
+  "promo": {
+    "discountPct": 10,
+    "codes": [
+      "KILAT10"
+    ]
+  },
+  "affiliate": {
+    "tiers": {
+      "general": {
+        "label": "General",
+        "rate": 0.2
+      },
+      "partner": {
+        "label": "Partner",
+        "rate": 0.3
+      }
+    },
+    "buyerDiscountPct": 10,
+    "cookieDays": 30,
+    "lockDays": 90,
+    "holdingDays": 5,
+    "minWithdrawIdr": 50000,
+    "payoutDay": "Jumat"
+  },
+  "freePreview": {
+    "maxPerWindow": 1,
+    "windowHours": 24,
+    "maxUploadMb": 5
+  },
+  "subscription": {
+    "periodDays": 30
+  }
+}

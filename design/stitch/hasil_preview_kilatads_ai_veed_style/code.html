@@ -1,0 +1,490 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hasil Preview — KilatAds AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9EFF00',
+        'lime-soft': '#ECFCCB',
+        'lime-hover': '#84CC16',
+        'light-primary': '#9EFF00',
+        'light-on-primary': '#0F172A',
+        'light-primary-container': '#ECFCCB',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-card': '#F8FAFC',
+        'light-on-surface-card': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#334155',
+        'light-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'emerald-deep': '#047857',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navbar (Exact Shell Parity with KilatAdsVeedHome) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline">
+      <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Bold Minimalist Logo -->
+        <a href="../kilatads-veed-home/KilatAdsVeedHome.html" class="inline-flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-full">
+          <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">KilatAds AI</span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Navigasi Utama" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../kilatads-veed-home/KilatAdsVeedHome.html#prompt-studio" class="font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Buat Iklan AI</span>
+          </a>
+          <a href="../kilatads-veed-home/KilatAdsVeedHome.html#gaya-populer" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Template UGC</span>
+          </a>
+          <a href="../pricing-topup/PricingTopUp.html" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Harga &amp; QRIS</span>
+          </a>
+          <a href="../affiliate-dashboard/AffiliateDashboard.html" class="font-label text-label-lg text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Affiliate</span>
+          </a>
+        </nav>
+
+        <!-- Right: Text Link + Solid Black Pill Button -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="#cek-kredit" class="font-label text-label-lg text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cek Kredit</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-2 rounded-full font-label text-label-lg transition-colors duration-state-change hover:bg-light-on-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+            <span data-design-text-token="label-lg">Coba Gratis</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <section class="max-w-[1200px] w-full mx-auto px-gutter-xl pt-gutter-lg pb-section flex flex-col gap-gutter-lg">
+
+        <!-- Contextual Back & Prompt Summary Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../kilatads-veed-home/KilatAdsVeedHome.html" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-card border border-light-outline font-label text-label-md text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-md">Ubah Prompt</span>
+            </a>
+            <div class="flex flex-col">
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Hasil Preview Gratis</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Serum Wajah Glowing 30ml • Gaya Racun Shopee • AI Influencer Nadia (ID)</p>
+            </div>
+          </div>
+
+          <span data-design-text-token="label-sm" class="self-start sm:self-auto inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+            Preview Gratis Siap
+          </span>
+        </div>
+
+        <!-- 2-Column Preview Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: 9:16 Konsep Visual & AI Model Preview -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Foto Konsep AI (9:16)</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Talent: Nadia (24 thn)</span>
+              </div>
+
+              <div class="relative aspect-[9/16] w-full max-w-[260px] max-h-[460px] mx-auto rounded-md overflow-hidden border border-light-outline bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCINQ7IjkJfqFKiQnwb9ra-JzzDN_eHpQ0qqHXjSemLliUEBiv2UKW16J7QKietk7EPeldfP-l9U1x_R_BIkRcqPktccbH2p4J6bG7_AXW3MLNxzyq4r_gwHsMt5CMsOG1ZFo5qmuS7YzJZ_cT8XcqK641swqmTxuF47rvXXW4hpBZrJN9sLM-t4plNrGk3QYvyORXlkwaGcdoRvCg9mIBIr85r9E895bu2RfUU__c6ohEmUohSs3GqsQs" alt="Preview AI Influencer Indonesia memegang Serum Wajah Glowing 30ml" class="w-full h-full max-h-[460px] object-cover">
+                <!-- Subtle Watermark Badge PREVIEW -->
+                <span data-design-text-token="label-sm" class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm tracking-wider opacity-90">PREVIEW</span>
+
+                <!-- TikTok Subtitle Simulation -->
+                <div class="absolute inset-x-3 bottom-3 p-3 rounded bg-light-secondary text-light-on-secondary opacity-95">
+                  <p data-design-text-token="label-md" class="font-label text-label-md text-center text-balance">“Baru 7 hari pakai, muka kusam langsung cerah!”</p>
+                </div>
+              </div>
+
+              <!-- Quick AI Model Angle Switcher -->
+              <div class="flex flex-wrap items-center justify-center gap-gutter-xs pt-1">
+                <button type="button" class="model-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Nadia • Kamar Estetik</button>
+                <button type="button" class="model-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline text-light-muted hover:text-light-on-surface font-label text-label-sm">Sari • Cahaya Pagi</button>
+                <button type="button" class="model-btn px-3 py-1.5 rounded-full bg-light-surface border border-light-outline text-light-muted hover:text-light-on-surface font-label text-label-sm">Rina • Close-Up</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 5 Skrip Hook TikTok + Render Video QRIS Bar -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+
+            <!-- Section Header -->
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">5 Skrip Hook TikTok Siap Pakai</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Klik kartu untuk memilih hook yang akan dirender ke video.</p>
+              </div>
+              <button type="button" id="btn-regen-hooks" class="shrink-0 inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+                <span id="regen-label" data-design-text-token="label-sm">Acak Ulang Skrip (2/2)</span>
+              </button>
+            </div>
+
+            <!-- Hook Cards List -->
+            <div class="flex flex-col gap-gutter-sm">
+
+              <!-- Hook #1 (Default Selected) -->
+              <article data-hook-id="1" class="hook-card cursor-pointer bg-light-surface border-2 border-lime-hover rounded-md p-gutter-md flex flex-col gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hook #1 • 0–3 Detik</span>
+                    <span data-design-text-token="label-sm" class="hook-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Dipilih</span>
+                  </div>
+                  <button type="button" data-copy-target="hook-1" class="copy-btn inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm">Salin</span>
+                  </button>
+                </div>
+                <p id="hook-1" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  “Sumpah nyesel baru checkout Serum Wajah Glowing 30ml ini sekarang! Baru 7 hari pakai, muka kusam langsung cerah dan udah aman BPOM.”
+                </p>
+              </article>
+
+              <!-- Hook #2 -->
+              <article data-hook-id="2" class="hook-card cursor-pointer bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-light-outline-strong transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hook #2 • 0–3 Detik</span>
+                    <span data-design-text-token="label-sm" class="hook-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-muted font-label text-label-sm">Pilih Hook Ini</span>
+                  </div>
+                  <button type="button" data-copy-target="hook-2" class="copy-btn inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm">Salin</span>
+                  </button>
+                </div>
+                <p id="hook-2" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  “Spill skincare viral yang lagi rame di keranjang kuning! Teksturnya ringan banget, bikin wajah glowing tanpa rasa lengket.”
+                </p>
+              </article>
+
+              <!-- Hook #3 -->
+              <article data-hook-id="3" class="hook-card cursor-pointer bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-light-outline-strong transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hook #3 • 0–3 Detik</span>
+                    <span data-design-text-token="label-sm" class="hook-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-muted font-label text-label-sm">Pilih Hook Ini</span>
+                  </div>
+                  <button type="button" data-copy-target="hook-3" class="copy-btn inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                    <span data-design-text-token="label-sm">Salin</span>
+                  </button>
+                </div>
+                <p id="hook-3" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  “Jangan checkout serum lain sebelum lihat hasil 7 hari pemakaian Serum Glowing ini—aman BPOM dan cocok buat kulit sensitif.”
+                </p>
+              </article>
+
+              <!-- Extra Hooks (#4 & #5, collapsed by default for progressive disclosure) -->
+              <div id="extra-hooks" hidden class="flex flex-col gap-gutter-sm">
+                <article data-hook-id="4" class="hook-card cursor-pointer bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-light-outline-strong transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hook #4 • 0–3 Detik</span>
+                      <span data-design-text-token="label-sm" class="hook-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-muted font-label text-label-sm">Pilih Hook Ini</span>
+                    </div>
+                    <button type="button" data-copy-target="hook-4" class="copy-btn inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-sm">Salin</span>
+                    </button>
+                  </div>
+                  <p id="hook-4" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                    “Ini alasan kenapa stok Serum Wajah Glowing 30ml selalu ludes tiap live! Sekali tetes langsung meresap dan bikin makeup nempel.”
+                  </p>
+                </article>
+                <article data-hook-id="5" class="hook-card cursor-pointer bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-light-outline-strong transition-colors duration-state-change">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hook #5 • 0–3 Detik</span>
+                      <span data-design-text-token="label-sm" class="hook-status inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline text-light-muted font-label text-label-sm">Pilih Hook Ini</span>
+                    </div>
+                    <button type="button" data-copy-target="hook-5" class="copy-btn inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-light-surface border border-light-outline text-light-on-surface font-label text-label-sm hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+                      <span data-design-text-token="label-sm">Salin</span>
+                    </button>
+                  </div>
+                  <p id="hook-5" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                    “Buat kamu yang capek wajah kusam seharian di luar ruangan, wajib cobain serum BPOM yang satu ini.”
+                  </p>
+                </article>
+              </div>
+
+              <button type="button" id="btn-toggle-hooks" class="self-start inline-flex items-center gap-gutter-xs font-label text-label-md text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">expand_more</span>
+                <span id="toggle-hooks-label" data-design-text-token="label-md">Lihat 2 Hook Lainnya</span>
+              </button>
+            </div>
+
+            <!-- Bottom Conversion Card: Render Video via QRIS -->
+            <div class="mt-gutter-xs bg-light-surface border-2 border-light-secondary rounded-lg p-gutter-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md shadow-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-light-on-surface text-title-lg" aria-hidden="true">qr_code_2</span>
+                  <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Jadikan Video UGC Bersuara (1080p)</h3>
+                </div>
+                <p id="selected-hook-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted tabular-nums">Hook #1 dipilih • Mulai <span class="font-label text-label-md text-light-on-surface">Rp 39.000</span> via QRIS • Tanpa Watermark</p>
+              </div>
+
+              <a href="../video-render/VideoRenderResult.html" class="shrink-0 inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-lg py-3 rounded-full font-label text-label-lg hover:bg-lime-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+                <span data-design-text-token="label-lg">Render Video Sekarang</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+  <!-- Quota Limit Modal (Hidden by default) -->
+  <div id="quota-modal" hidden role="dialog" aria-modal="true" aria-labelledby="quota-modal-title" class="fixed inset-0 z-50 bg-light-secondary/60 flex items-center justify-center p-gutter-md">
+    <div class="bg-light-surface border border-light-outline rounded-lg max-w-md w-full p-gutter-xl flex flex-col gap-gutter-md shadow-lg">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="w-10 h-10 rounded-full bg-lime-soft text-light-on-primary-container inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <button type="button" id="btn-close-quota" aria-label="Tutup dialog" class="w-8 h-8 rounded-full bg-light-surface-card border border-light-outline text-light-muted hover:text-light-on-surface inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h3 id="quota-modal-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Kuota Acak Skrip Gratis Habis</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted text-pretty">Jatah acak ulang skrip gratis hari ini (2x) sudah terpakai. Lanjutkan render video pilihanmu atau top-up kredit eceran via QRIS.</p>
+      </div>
+      <div class="flex items-center gap-gutter-sm pt-1">
+        <a href="../pricing-topup/PricingTopUp.html" class="flex-1 inline-flex items-center justify-center bg-light-primary text-light-on-primary px-gutter-md py-2.5 rounded-full font-label text-label-lg hover:bg-lime-hover">
+          <span data-design-text-token="label-lg">Lihat Paket QRIS</span>
+        </a>
+        <button type="button" id="btn-ok-quota" class="px-gutter-md py-2.5 rounded-full bg-light-surface-card border border-light-outline text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span data-design-text-token="label-md">Tutup</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Hook Card Selection
+      const hookCards = document.querySelectorAll('.hook-card');
+      const summaryEl = document.getElementById('selected-hook-summary');
+
+      hookCards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('.copy-btn')) return;
+          const hookId = card.getAttribute('data-hook-id') || '1';
+          hookCards.forEach((c) => {
+            const isSelected = c === card;
+            const statusEl = c.querySelector('.hook-status');
+            if (isSelected) {
+              c.classList.add('bg-light-surface', 'border-2', 'border-lime-hover');
+              c.classList.remove('bg-light-surface-card', 'border', 'border-light-outline');
+              if (statusEl) {
+                statusEl.textContent = 'Dipilih';
+                statusEl.classList.add('bg-light-primary', 'text-light-on-primary');
+                statusEl.classList.remove('bg-light-surface', 'border', 'border-light-outline', 'text-light-muted');
+              }
+            } else {
+              c.classList.remove('bg-light-surface', 'border-2', 'border-lime-hover');
+              c.classList.add('bg-light-surface-card', 'border', 'border-light-outline');
+              if (statusEl) {
+                statusEl.textContent = 'Pilih Hook Ini';
+                statusEl.classList.remove('bg-light-primary', 'text-light-on-primary');
+                statusEl.classList.add('bg-light-surface', 'border', 'border-light-outline', 'text-light-muted');
+              }
+            }
+          });
+          if (summaryEl) {
+            summaryEl.innerHTML = 'Hook #' + hookId + ' dipilih • Mulai <span class="font-label text-label-md text-light-on-surface">Rp 39.000</span> via QRIS • Tanpa Watermark';
+          }
+        });
+      });
+
+      // Text-only Script Shuffle with 2x Free Quota Limit
+      let remainingShuffles = 2;
+      const regenBtn = document.getElementById('btn-regen-hooks');
+      const regenLabel = document.getElementById('regen-label');
+      const quotaModal = document.getElementById('quota-modal');
+      const altHooks = [
+        '“Gila sih, Serum Wajah Glowing 30ml ini beneran bikin kulit kusam minggat dalam seminggu!”',
+        '“Yang lagi cari skincare aman BPOM dan nggak bikin dompet jebol, wajib banget cek ini.”',
+        '“Awalnya ragu, tapi pas cobain 7 hari langsung kelihatan bedanya—glowing natural!”'
+      ];
+
+      if (regenBtn && regenLabel) {
+        regenBtn.addEventListener('click', () => {
+          if (remainingShuffles > 0) {
+            remainingShuffles -= 1;
+            regenLabel.textContent = 'Acak Ulang Skrip (' + remainingShuffles + '/2)';
+            const h1 = document.getElementById('hook-1');
+            const h2 = document.getElementById('hook-2');
+            const h3 = document.getElementById('hook-3');
+            if (h1 && h2 && h3) {
+              const offset = remainingShuffles === 1 ? 0 : 1;
+              h1.textContent = altHooks[offset % 3];
+              h2.textContent = altHooks[(offset + 1) % 3];
+              h3.textContent = altHooks[(offset + 2) % 3];
+            }
+          } else if (quotaModal) {
+            quotaModal.removeAttribute('hidden');
+          }
+        });
+      }
+
+      const closeQuota = () => { if (quotaModal) quotaModal.setAttribute('hidden', ''); };
+      const closeBtn = document.getElementById('btn-close-quota');
+      const okBtn = document.getElementById('btn-ok-quota');
+      if (closeBtn) closeBtn.addEventListener('click', closeQuota);
+      if (okBtn) okBtn.addEventListener('click', closeQuota);
+
+      // Copy buttons
+      document.querySelectorAll('.copy-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const targetId = btn.getAttribute('data-copy-target');
+          const el = targetId ? document.getElementById(targetId) : null;
+          if (el) {
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(el.textContent.trim());
+              }
+            } catch (err) {}
+            const span = btn.querySelector('[data-design-text-token]');
+            if (span) {
+              const prev = span.textContent;
+              span.textContent = 'Tersalin!';
+              setTimeout(() => { span.textContent = prev; }, 1400);
+            }
+          }
+        });
+      });
+
+      // Toggle extra hooks
+      const toggleBtn = document.getElementById('btn-toggle-hooks');
+      const extraHooks = document.getElementById('extra-hooks');
+      const toggleLabel = document.getElementById('toggle-hooks-label');
+      if (toggleBtn && extraHooks && toggleLabel) {
+        toggleBtn.addEventListener('click', () => {
+          const isHidden = extraHooks.hasAttribute('hidden');
+          if (isHidden) {
+            extraHooks.removeAttribute('hidden');
+            toggleLabel.textContent = 'Sembunyikan 2 Hook';
+          } else {
+            extraHooks.setAttribute('hidden', '');
+            toggleLabel.textContent = 'Lihat 2 Hook Lainnya';
+          }
+        });
+      }
+
+      // Model angle switcher
+      const modelBtns = document.querySelectorAll('.model-btn');
+      modelBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          modelBtns.forEach((b) => {
+            if (b === btn) {
+              b.classList.add('bg-light-primary', 'text-light-on-primary');
+              b.classList.remove('bg-light-surface', 'border', 'border-light-outline', 'text-light-muted');
+            } else {
+              b.classList.remove('bg-light-primary', 'text-light-on-primary');
+              b.classList.add('bg-light-surface', 'border', 'border-light-outline', 'text-light-muted');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</div></body></html>

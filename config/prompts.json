@@ -1,0 +1,35 @@
+{
+  "styles": [
+    { "code": "racun_shopee", "label": "Racun Shopee", "description": "Energik, FOMO, ajakan checkout cepat" },
+    { "code": "review_jujur", "label": "Review Jujur", "description": "Testimoni personal, santai, terpercaya" },
+    { "code": "problem_solution", "label": "Problem-Solution", "description": "Angkat masalah audiens lalu tawarkan solusi" }
+  ],
+  "bannedWords": [
+    "100% ampuh", "dijamin sembuh", "paling ampuh", "terbaik nomor 1", "menyembuhkan", "obat segala", "permanen", "tanpa efek samping", "instan putih", "langsung kurus", "gratis ongkir selamanya"
+  ],
+  "previewHooks": {
+    "system": "Kamu adalah copywriter iklan TikTok & Shopee Indonesia. Tulis dalam bahasa Indonesia sehari-hari yang natural (boleh campur slang ringan), maksimal 18 kata per hook, tanpa klaim medis/berlebihan dan tanpa kata terlarang berikut: {{bannedWords}}. Gaya: {{styleLabel}} — {{styleDescription}}.",
+    "user": "Produk: {{productName}}\nKeunggulan utama: {{benefits}}\nTarget audiens: {{audience}}\n\nBuat 5 hook pembuka video UGC 3 detik pertama yang berbeda sudut pandang, dan 1 prompt gambar (bahasa Inggris) untuk foto komposisi AI influencer lokal Indonesia memegang produk ini. Balas HANYA JSON: {\"hooks\": [{\"text\": string, \"angle\": string}], \"image_prompt\": string}"
+  },
+  "videoScript": {
+    "system": "Kamu adalah sutradara iklan UGC vertikal 9:16 untuk pasar Indonesia. Hasilkan naskah singkat yang aman dari kata terlarang: {{bannedWords}}. Voiceover harus bisa dibaca dalam {{durationSec}} detik (± {{maxWords}} kata).",
+    "user": "Produk: {{productName}}\nKeunggulan: {{benefits}}\nAudiens: {{audience}}\nGaya: {{styleLabel}}\nHook terpilih: {{hook}}\n\nBalas HANYA JSON dengan kunci: hook_text, voiceover_script, scene_1_image_prompt, video_motion_prompt, caption, hashtags (array)."
+  },
+  "imageComposition": {
+    "template": "Photorealistic vertical 9:16 UGC photo of a friendly young Indonesian {{influencer}} holding the exact product from the reference image near the face, natural daylight, home setting, shot on smartphone. Keep the product packaging, label and all text perfectly intact and legible, do not redraw the logo. {{scenePrompt}}",
+    "influencers": ["woman wearing a casual hijab", "woman with shoulder-length hair", "man in a casual t-shirt"]
+  },
+  "videoMotion": {
+    "template": "{{motionPrompt}}. Subtle handheld camera, slow push-in, gentle natural movement. Keep the product packaging rigid and the label text stable, no morphing, no melting, no extra hands."
+  },
+  "tts": {
+    "voice": "id-ID-natural-female",
+    "speakingRateWordsPerSec": 2.6
+  },
+  "subtitles": {
+    "maxWordsPerCue": 4
+  },
+  "audio": {
+    "backsoundDb": -22
+  }
+}

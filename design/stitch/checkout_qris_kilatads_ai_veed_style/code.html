@@ -1,0 +1,377 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout QRIS — KilatAds AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9EFF00',
+        'lime-soft': '#ECFCCB',
+        'lime-hover': '#84CC16',
+        'light-primary': '#9EFF00',
+        'light-on-primary': '#0F172A',
+        'light-primary-container': '#ECFCCB',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-card': '#F8FAFC',
+        'light-on-surface-card': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#334155',
+        'light-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'emerald-deep': '#047857',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background Context: Dimmed Preview Workspace -->
+    <div aria-hidden="true" class="min-h-[1024px] flex flex-col opacity-40 pointer-events-none select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="bg-light-surface border-b border-light-outline">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+            </span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">KilatAds AI</span>
+          </div>
+          <div class="hidden md:flex items-center gap-gutter-xl">
+            <span class="font-label text-label-lg text-light-on-surface">Buat Iklan AI</span>
+            <span class="font-label text-label-lg text-light-muted">Template UGC</span>
+            <span class="font-label text-label-lg text-light-muted">Harga &amp; QRIS</span>
+            <span class="font-label text-label-lg text-light-muted">Affiliate</span>
+          </div>
+          <div class="flex items-center gap-gutter-lg">
+            <span class="font-label text-label-lg text-light-on-surface">Cek Kredit</span>
+            <span class="bg-light-secondary text-light-on-secondary px-gutter-lg py-2 rounded-full font-label text-label-lg">Coba Gratis</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="max-w-[1200px] w-full mx-auto px-gutter-xl pt-gutter-lg pb-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface">Foto Konsep AI (9:16)</span>
+            <span class="font-label text-label-sm text-light-muted">Talent: Nadia (24 thn)</span>
+          </div>
+          <div class="aspect-[9/16] w-full max-w-[260px] max-h-[460px] mx-auto rounded-md overflow-hidden border border-light-outline bg-light-surface-container">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCINQ7IjkJfqFKiQnwb9ra-JzzDN_eHpQ0qqHXjSemLliUEBiv2UKW16J7QKietk7EPeldfP-l9U1x_R_BIkRcqPktccbH2p4J6bG7_AXW3MLNxzyq4r_gwHsMt5CMsOG1ZFo5qmuS7YzJZ_cT8XcqK641swqmTxuF47rvXXW4hpBZrJN9sLM-t4plNrGk3QYvyORXlkwaGcdoRvCg9mIBIr85r9E895bu2RfUU__c6ohEmUohSs3GqsQs" alt class="w-full h-full object-cover">
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-gutter-sm">
+          <div class="bg-light-surface border-2 border-lime-hover rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-on-primary-container">Hook #1 • 0–3 Detik</span>
+            <p class="font-body text-body-md text-light-on-surface mt-1">“Sumpah nyesel baru checkout Serum Wajah Glowing 30ml ini sekarang! Baru 7 hari pakai, muka kusam langsung cerah dan udah aman BPOM.”</p>
+          </div>
+          <div class="bg-light-surface-card border border-light-outline rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-muted">Hook #2 • 0–3 Detik</span>
+            <p class="font-body text-body-md text-light-muted mt-1">“Spill skincare viral yang lagi rame di keranjang kuning! Teksturnya ringan banget, bikin wajah glowing tanpa rasa lengket.”</p>
+          </div>
+          <div class="bg-light-surface-card border border-light-outline rounded-md p-gutter-md">
+            <span class="font-label text-label-sm text-light-muted">Hook #3 • 0–3 Detik</span>
+            <p class="font-body text-body-md text-light-muted mt-1">“Jangan checkout serum lain sebelum lihat hasil 7 hari pemakaian Serum Glowing ini—aman BPOM dan cocok buat kulit sensitif.”</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered Checkout QRIS Modal Overlay -->
+    <div role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" class="fixed inset-0 z-50 bg-light-secondary/60 flex items-center justify-center p-gutter-md sm:p-gutter-lg overflow-y-auto">
+      <div class="bg-light-surface border border-light-outline rounded-xl max-w-[820px] w-full shadow-xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+
+        <!-- Left Column: Order Summary & Package Choice -->
+        <div class="md:col-span-6 p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-md">
+
+            <!-- Modal Header -->
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-sm" class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+                  Tanpa Login • Langsung Render
+                </span>
+                <h1 id="checkout-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Checkout QRIS Kilat</h1>
+              </div>
+              <a href="../kilatads-veed-preview/KilatAdsVeedPreview.html" aria-label="Kembali ke preview" class="md:hidden w-8 h-8 rounded-full bg-light-surface-card border border-light-outline text-light-muted hover:text-light-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+              </a>
+            </div>
+
+            <!-- Selected Project Context -->
+            <div class="bg-light-surface-card border border-light-outline rounded-md p-gutter-md flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCINQ7IjkJfqFKiQnwb9ra-JzzDN_eHpQ0qqHXjSemLliUEBiv2UKW16J7QKietk7EPeldfP-l9U1x_R_BIkRcqPktccbH2p4J6bG7_AXW3MLNxzyq4r_gwHsMt5CMsOG1ZFo5qmuS7YzJZ_cT8XcqK641swqmTxuF47rvXXW4hpBZrJN9sLM-t4plNrGk3QYvyORXlkwaGcdoRvCg9mIBIr85r9E895bu2RfUU__c6ohEmUohSs3GqsQs" alt="Serum Wajah Glowing 30ml" class="w-11 h-14 rounded object-cover border border-light-outline shrink-0">
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface truncate">Serum Wajah Glowing 30ml</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Hook #1 • Talent Nadia • 1080p MP4</span>
+              </div>
+            </div>
+
+            <!-- Package Selector -->
+            <div class="flex flex-col gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pilih Paket Render</span>
+
+              <!-- Option 1: Eceran 1 Video (Default Selected) -->
+              <button type="button" data-plan="eceran" data-price="Rp 39.000" class="plan-option text-left bg-light-surface border-2 border-lime-hover rounded-md p-gutter-md flex items-start justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Bayar Eceran (1 Video)</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">1 video UGC 1080p • Tanpa watermark</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums shrink-0">Rp 39.000</span>
+              </button>
+
+              <!-- Option 2: Paket Hemat 5 Video -->
+              <button type="button" data-plan="hemat" data-price="Rp 149.000" class="plan-option text-left bg-light-surface-card border border-light-outline hover:border-light-outline-strong rounded-md p-gutter-md flex items-start justify-between gap-gutter-sm transition-colors duration-state-change">
+                <div class="flex flex-col gap-0.5">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Paket Hemat (5 Video)</span>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Hemat 23%</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Rp 29.800/video • Berlaku 90 hari</span>
+                </div>
+                <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums shrink-0">Rp 149.000</span>
+              </button>
+            </div>
+
+            <!-- Optional WhatsApp / Email for Download Link -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="buyer-contact" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">No. WhatsApp atau Email (opsional untuk cadangan link)</label>
+              <input id="buyer-contact" type="text" placeholder="contoh: 0812-3456-7890 atau nama@toko.id" class="w-full rounded-md border border-light-outline bg-light-surface-card px-3 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-secondary focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Total Summary Footer -->
+          <div class="pt-gutter-md border-t border-light-outline flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-muted">Total Pembayaran</span>
+            <span id="checkout-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">Rp 39.000</span>
+          </div>
+        </div>
+
+        <!-- Right Column: QRIS Code & Payment Verification -->
+        <div class="md:col-span-6 bg-light-surface-card border-t md:border-t-0 md:border-l border-light-outline p-gutter-lg sm:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="px-2.5 py-1 rounded bg-light-secondary text-light-on-secondary font-headline text-label-sm tracking-wider">QRIS</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Scan &amp; Bayar Instan</span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <span id="qris-timer" data-design-text-token="label-sm" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface border border-light-outline font-label text-label-sm text-light-on-surface tabular-nums">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+                14:52
+              </span>
+              <a href="../kilatads-veed-preview/KilatAdsVeedPreview.html" aria-label="Tutup modal checkout" class="hidden md:inline-flex w-8 h-8 rounded-full bg-light-surface border border-light-outline text-light-muted hover:text-light-on-surface items-center justify-center transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- QR Code Card -->
+          <div class="bg-light-surface border border-light-outline rounded-lg p-gutter-lg flex flex-col items-center gap-gutter-sm">
+            <div class="w-44 h-44 p-2 rounded-md bg-light-surface border border-light-outline flex items-center justify-center">
+              <!-- Clean Inline Vector QRIS Pattern -->
+              <svg viewBox="0 0 120 120" class="w-full h-full text-light-on-surface" role="img" aria-label="Kode QRIS Pembayaran KilatAds AI">
+                <!-- Top-left finder -->
+                <rect x="4" y="4" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                <rect x="13" y="13" width="14" height="14" rx="2" fill="currentColor"></rect>
+                <!-- Top-right finder -->
+                <rect x="84" y="4" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                <rect x="93" y="13" width="14" height="14" rx="2" fill="currentColor"></rect>
+                <!-- Bottom-left finder -->
+                <rect x="4" y="84" width="32" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="6"></rect>
+                <rect x="13" y="93" width="14" height="14" rx="2" fill="currentColor"></rect>
+                <!-- Data modules -->
+                <rect x="44" y="6" width="8" height="8" fill="currentColor"></rect>
+                <rect x="56" y="6" width="8" height="8" fill="currentColor"></rect>
+                <rect x="68" y="14" width="8" height="8" fill="currentColor"></rect>
+                <rect x="44" y="22" width="16" height="8" fill="currentColor"></rect>
+                <rect x="68" y="26" width="8" height="8" fill="currentColor"></rect>
+                <rect x="6" y="44" width="8" height="16" fill="currentColor"></rect>
+                <rect x="18" y="48" width="8" height="8" fill="currentColor"></rect>
+                <rect x="30" y="44" width="8" height="8" fill="currentColor"></rect>
+                <rect x="6" y="68" width="16" height="8" fill="currentColor"></rect>
+                <rect x="26" y="64" width="12" height="12" fill="currentColor"></rect>
+                <rect x="84" y="44" width="12" height="8" fill="currentColor"></rect>
+                <rect x="104" y="44" width="12" height="12" fill="currentColor"></rect>
+                <rect x="88" y="60" width="8" height="16" fill="currentColor"></rect>
+                <rect x="104" y="64" width="12" height="8" fill="currentColor"></rect>
+                <rect x="44" y="84" width="12" height="8" fill="currentColor"></rect>
+                <rect x="64" y="84" width="12" height="12" fill="currentColor"></rect>
+                <rect x="44" y="100" width="8" height="16" fill="currentColor"></rect>
+                <rect x="60" y="104" width="16" height="12" fill="currentColor"></rect>
+                <rect x="84" y="84" width="12" height="12" fill="currentColor"></rect>
+                <rect x="104" y="84" width="12" height="8" fill="currentColor"></rect>
+                <rect x="92" y="104" width="24" height="12" fill="currentColor"></rect>
+                <!-- Center KilatAds Mark -->
+                <rect x="44" y="44" width="32" height="32" rx="8" fill="#9EFF00"></rect>
+                <path d="M62 50L53 62H60L58 70L67 58H60L62 50Z" fill="#0F172A"></path>
+              </svg>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface text-center">NMID: ID102688492011 • KilatAds Studio</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted text-center">GoPay • OVO • DANA • ShopeePay • BCA • Mandiri</span>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-col gap-gutter-sm">
+            <button type="button" id="btn-verify-qris" class="w-full inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-lg py-3 rounded-full font-label text-label-lg hover:bg-lime-hover transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+              <span id="verify-label" data-design-text-token="label-lg">Saya Sudah Bayar • Cek Status</span>
+            </button>
+
+            <div class="flex items-center justify-between gap-gutter-sm pt-1">
+              <button type="button" id="btn-download-qris" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface hover:text-light-muted transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+                <span id="download-qris-label" data-design-text-token="label-sm">Simpan Gambar QRIS</span>
+              </button>
+              <a href="../kilatads-veed-preview/KilatAdsVeedPreview.html" class="font-label text-label-sm text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Batal &amp; Kembali</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Success Feedback Banner (Hidden by default) -->
+          <div id="payment-success" hidden class="bg-lime-soft border border-lime-hover rounded-md p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-on-primary-container text-title-md" aria-hidden="true">verified</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-primary-container">Pembayaran QRIS terkonfirmasi!</span>
+            </div>
+            <a href="../video-render/VideoRenderResult.html" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Lihat Render</span>
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const planOptions = document.querySelectorAll('.plan-option');
+      const totalEl = document.getElementById('checkout-total');
+
+      planOptions.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const price = btn.getAttribute('data-price') || 'Rp 39.000';
+          planOptions.forEach((opt) => {
+            if (opt === btn) {
+              opt.classList.add('bg-light-surface', 'border-2', 'border-lime-hover');
+              opt.classList.remove('bg-light-surface-card', 'border', 'border-light-outline');
+            } else {
+              opt.classList.remove('bg-light-surface', 'border-2', 'border-lime-hover');
+              opt.classList.add('bg-light-surface-card', 'border', 'border-light-outline');
+            }
+          });
+          if (totalEl) totalEl.textContent = price;
+        });
+      });
+
+      const verifyBtn = document.getElementById('btn-verify-qris');
+      const verifyLabel = document.getElementById('verify-label');
+      const successBanner = document.getElementById('payment-success');
+      if (verifyBtn && verifyLabel && successBanner) {
+        verifyBtn.addEventListener('click', () => {
+          verifyLabel.textContent = 'Memeriksa Mutasi QRIS...';
+          setTimeout(() => {
+            verifyLabel.textContent = 'Pembayaran Diterima';
+            successBanner.removeAttribute('hidden');
+          }, 700);
+        });
+      }
+
+      const dlBtn = document.getElementById('btn-download-qris');
+      const dlLabel = document.getElementById('download-qris-label');
+      if (dlBtn && dlLabel) {
+        dlBtn.addEventListener('click', () => {
+          const prev = dlLabel.textContent;
+          dlLabel.textContent = 'QRIS Siap Disimpan!';
+          setTimeout(() => { dlLabel.textContent = prev; }, 1600);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
