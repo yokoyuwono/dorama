@@ -66,6 +66,10 @@ All errors: `{ error: string, message: string, ...extra }` with an HTTP status.
 - `POST /api/mock/midtrans/pay { orderId }` (mock only) → simulates the customer paying the QRIS.
 - `POST /api/webhooks/midtrans` — SHA-512 signature check (403), idempotent settlement, credits + ledger,
   subscription, affiliate commission (holding 5 days) and 90-day referral lock.
+- Annual plans: no promo/referral discount (`promoEligible:false`); commission uses the plan's own
+  `affiliateRate` (15%, Pemula 10%) instead of the affiliate tier. Credits reset every 30 days in
+  `rollSubscriptionPeriods`: unused subscription credits expire (`subscription_expire`, usage counts
+  against the subscription first), then the next month's credits are granted; 12 grants per year.
 
 ### Funnel
 - `POST /api/preview` multipart `{ photo (jpg/png ≤5MB), productName, benefits, audience, style }` →

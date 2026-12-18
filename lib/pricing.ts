@@ -86,11 +86,17 @@ export function quote(packageCode: string, discountApplies: boolean) {
   return { pkg, discountPct: pct, discountAmount, netAmount: pkg.grossAmount - discountAmount };
 }
 
-export function commissionRate(tier: string) {
+/**
+ * Affiliate commission rate. Annual plans carry their own flat rate (`affiliateRate`),
+ * whatever the affiliate's tier; retail packages use the tier rate.
+ */
+export function commissionRate(tier: string, packageCode?: string | null) {
+  const plan = packageCode ? pricing.annualPlans.find((p) => p.code === packageCode) : undefined;
+  if (plan && typeof plan.affiliateRate === "number") return plan.affiliateRate;
   const t = (pricing.affiliate.tiers as Record<string, { rate: number }>)[tier];
   return t ? t.rate : pricing.affiliate.tiers.general.rate;
 }
 
-export function commissionFor(netAmount: number, tier: string) {
-  return Math.floor(netAmount * commissionRate(tier));
+export function commissionFor(netAmount: number, tier: string, packageCode?: string | null) {
+  return Math.floor(netAmount * commissionRate(tier, packageCode));
 }

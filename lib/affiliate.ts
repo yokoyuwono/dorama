@@ -73,7 +73,7 @@ export function recordCommission(tx: Parameters<Parameters<ReturnType<typeof get
     }
   }
 
-  const amount = commissionFor(trx.netAmount, aff.tier);
+  const amount = commissionFor(trx.netAmount, aff.tier, trx.packageCode);
   if (amount <= 0) return null;
   return tx
     .insert(schema.commissions)
@@ -83,7 +83,7 @@ export function recordCommission(tx: Parameters<Parameters<ReturnType<typeof get
       buyerUserId: trx.userId,
       packageCode: trx.packageCode,
       netAmount: trx.netAmount,
-      rate: Math.round(commissionRate(aff.tier) * 10000),
+      rate: Math.round(commissionRate(aff.tier, trx.packageCode) * 10000),
       commissionAmount: amount,
       status: "holding",
       availableAt: new Date(Date.now() + PRICING.affiliate.holdingDays * DAY),

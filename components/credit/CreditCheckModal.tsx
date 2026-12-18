@@ -182,6 +182,7 @@ type Subscription = {
 const REASON_LABEL: Record<string, { label: string; icon: string }> = {
   topup_qris: { label: "Top Up QRIS", icon: "qr_code_2" },
   subscription_monthly: { label: "Kredit Langganan Bulanan", icon: "event_repeat" },
+  subscription_expire: { label: "Sisa Kredit Langganan Hangus", icon: "event_busy" },
   render_video: { label: "Render Video", icon: "movie" },
   render_image: { label: "Foto Iklan", icon: "image" },
   system_refund: { label: "Refund Otomatis", icon: "undo" },

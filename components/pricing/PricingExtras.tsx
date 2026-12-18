@@ -16,7 +16,7 @@ export function PricingExtras() {
   const faqs = [
     {
       q: "Apakah kredit eceran bisa hangus?",
-      a: `Tidak. Kredit eceran aktif selamanya. Kredit langganan diisi ulang tiap ${PRICING.subscription.periodDays} hari.`,
+      a: `Tidak. Kredit eceran aktif selamanya. Kredit langganan di-reset tiap ${PRICING.subscription.periodDays} hari, sisanya tidak terbawa.`,
     },
     {
       q: "Bagaimana kalau render video gagal?",
@@ -85,7 +85,7 @@ export function PricingExtras() {
         <aside className="lg:col-span-5 rounded-lg bg-lime-soft border border-lime-hover/40 p-gutter-lg flex items-start gap-gutter-sm lg:mt-12">
           <Icon name="sell" className="text-title-lg text-light-on-primary-container shrink-0" />
           <p className="font-body text-body-md text-light-on-primary-container text-pretty">
-            Punya kode promo atau link referral? <b className="font-label">Diskon {promo}%</b> di checkout.
+            Punya kode promo atau link referral? <b className="font-label">Diskon {promo}%</b> untuk paket eceran.
           </p>
         </aside>
       </div>

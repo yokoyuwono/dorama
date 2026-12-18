@@ -4,14 +4,17 @@ import { formatRupiah, cn } from "@/lib/format";
 
 const A = PRICING.affiliate;
 const tiers = Object.values(A.tiers);
+const annualRates = [...new Set(PRICING.annualPlans.map((p) => Math.round(p.affiliateRate * 100)))].sort((a, b) => a - b);
+const ANNUAL_RANGE = annualRates.length > 1 ? `${annualRates[0]}–${annualRates[annualRates.length - 1]}%` : `${annualRates[0]}%`;
+
 export const COMMISSION_RANGE = `${Math.round(Math.min(...tiers.map((t) => t.rate)) * 100)}–${Math.round(Math.max(...tiers.map((t) => t.rate)) * 100)}%`;
 
 export const AFFILIATE_RULES = [
-  { icon: "sell", title: `Pembeli hemat ${A.buyerDiscountPct}%`, text: "Otomatis lewat link atau kode kamu." },
+  { icon: "sell", title: `Pembeli hemat ${A.buyerDiscountPct}%`, text: "Paket eceran, otomatis lewat link atau kode kamu." },
   {
     icon: "percent",
     title: `Komisi ${COMMISSION_RANGE}`,
-    text: `${tiers.map((t) => `${t.label} ${Math.round(t.rate * 100)}%`).join(" · ")} dari nilai bersih.`,
+    text: `Eceran: ${tiers.map((t) => `${t.label} ${Math.round(t.rate * 100)}%`).join(" · ")}. Tahunan: ${ANNUAL_RANGE}.`,
   },
   { icon: "cookie", title: `Cookie ${A.cookieDays} hari`, text: "Klik terakhir yang dihitung." },
   { icon: "lock_clock", title: `Atribusi ${A.lockDays} hari`, text: "Repeat order pembeli tetap jadi komisimu." },

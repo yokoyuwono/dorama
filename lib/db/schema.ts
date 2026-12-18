@@ -28,7 +28,7 @@ export const creditLedger = sqliteTable(
     id: id(),
     userId: text("user_id").notNull().references(() => users.id),
     amount: integer("amount").notNull(),
-    /** 'topup_qris' | 'subscription_monthly' | 'render_video' | 'render_image' | 'system_refund' | 'admin_grant' */
+    /** 'topup_qris' | 'subscription_monthly' | 'subscription_expire' | 'render_video' | 'render_image' | 'system_refund' | 'admin_grant' */
     reason: text("reason").notNull(),
     referenceId: text("reference_id"),
     balanceAfter: integer("balance_after"),

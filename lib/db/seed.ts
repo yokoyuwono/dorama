@@ -7,7 +7,7 @@
  */
 import type { BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import * as schema from "./schema";
-import { commissionFor } from "@/lib/pricing";
+import { commissionFor, commissionRate } from "@/lib/pricing";
 
 const DAY = 86_400_000;
 
@@ -97,7 +97,7 @@ export function seedIfEmpty(db: BetterSQLite3Database<typeof schema>) {
           .insert(schema.withdrawals)
           .values({
             affiliateId: aff.id,
-            amount: commissionFor(net, "general"),
+            amount: commissionFor(net, "general", s.pkg),
             method: "BCA",
             account: "1234567890",
             accountName: "Budi Santoso",
@@ -115,8 +115,8 @@ export function seedIfEmpty(db: BetterSQLite3Database<typeof schema>) {
           buyerUserId: demo.id,
           packageCode: s.pkg,
           netAmount: net,
-          rate: 2000,
-          commissionAmount: commissionFor(net, "general"),
+          rate: Math.round(commissionRate("general", s.pkg) * 10000),
+          commissionAmount: commissionFor(net, "general", s.pkg),
           status: s.status,
           availableAt: new Date(createdAt.getTime() + 5 * DAY),
           withdrawalId: s.status === "paid" ? paidWithdrawalId : null,

@@ -10,6 +10,7 @@ import { getDb, schema } from "@/lib/db";
 export type LedgerReason =
   | "topup_qris"
   | "subscription_monthly"
+  | "subscription_expire"
   | "render_video"
   | "render_image"
   | "system_refund"

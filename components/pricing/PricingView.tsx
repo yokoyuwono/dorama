@@ -56,7 +56,7 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
     toast({
       tone: "success",
       title: `Pembayaran berhasil! +${r.creditsAdded} kredit`,
-      description: pkg?.billingType === "annual" ? `Langganan ${pkg.name} aktif. Kredit diisi ulang tiap bulan.` : "Kredit siap dipakai untuk render.",
+      description: pkg?.billingType === "annual" ? `Langganan ${pkg.name} aktif. Kredit di-reset tiap bulan.` : "Kredit siap dipakai untuk render.",
     });
     const back = r.previewId ?? previewId;
     router.push(back ? `/preview/${back}#render` : "/");
@@ -142,7 +142,7 @@ export function PricingView({ initialTab, initialPackage, previewId }: { initial
                 ))}
             </div>
             <p className="font-body text-body-sm text-light-muted text-center">
-              Dibayar sekali setahun, kredit diisi ulang tiap {PRICING.subscription.periodDays} hari.
+              Dibayar sekali setahun. Kredit di-reset tiap {PRICING.subscription.periodDays} hari, sisanya tidak terbawa.
             </p>
           </div>
         )}
