@@ -12,6 +12,7 @@ import { PROMPTS } from "@/lib/prompts";
 import { RetryableError } from "@/lib/queue/errors";
 import { hasBinary, probeDuration, runProcess } from "@/lib/media/ffmpeg";
 import { silentMp3, wavToMp3 } from "@/lib/media/audio";
+import { recordUsage } from "@/lib/providers";
 
 export type VoiceoverResult = { path: string; durationSec: number; provider: "elevenlabs" | "espeak-ng" | "silent" };
 
@@ -59,10 +60,12 @@ export async function synthesizeVoiceover(text: string, tmp: (name: string) => s
   const out = tmp("voiceover.mp3");
   if (!env.MOCK_MODE && env.ELEVENLABS_API_KEY) {
     await elevenLabs(text, out);
+    recordUsage("elevenlabs", text.length, { ref: "voice-over", mock: false });
     return { path: out, durationSec: await probeDuration(out), provider: "elevenlabs" };
   }
 
   await mockDelay(1200);
+  recordUsage("elevenlabs", text.length, { ref: "voice-over", mock: true });
   if (hasBinary(ESPEAK_BIN)) {
     try {
       await espeak(text, out, tmp);

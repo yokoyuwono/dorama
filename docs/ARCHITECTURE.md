@@ -108,6 +108,13 @@ Sub-nav: Ringkasan · Transaksi · Pengguna · Render · Affiliate (payouts) · 
   (409 when the balance is too small). Supabase: migration `003_admin_deduct.sql`.
 - `GET /api/admin/jobs?kind=paid|preview|all&status=&page=`; `POST /api/admin/jobs/:id/retry` re-queues a failed
   job (already refunded once, never twice, so it is free for the buyer).
+- **Saldo API** (`/admin/api`, `lib/providers.ts`, `config/providers.json`): every Gemini / fal.ai / ElevenLabs call
+  records an estimated cost in `provider_usage` (mock calls flagged `mock`). Gemini and fal.ai have no balance API,
+  so the owner enters the balance from the billing page at each top-up (`provider_balances`) and
+  remaining = balance − usage since then. ElevenLabs is read live (`GET /v1/user/subscription`) when a key is set.
+  Levels: low ≤ threshold, critical ≤ 25% of it. Low/critical shows a banner on every admin page and a dot on the
+  menu and on "Dashboard" in the header. With `ALERT_WEBHOOK_URL`, one message per level (Slack, Discord or a Telegram
+  sendMessage URL). `GET|POST /api/admin/providers`, `POST /api/admin/providers/test-alert`. Supabase: migration 004.
 
 ## Render pipeline
 

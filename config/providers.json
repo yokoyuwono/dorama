@@ -1,0 +1,35 @@
+{
+  "_note": "Cost estimates per AI call, used to count down the balance the owner entered at top-up. Check real prices on each provider's billing page and adjust.",
+  "providers": {
+    "gemini": {
+      "label": "Google Gemini",
+      "role": "Naskah & hook",
+      "unit": "usd",
+      "lowThreshold": 1,
+      "inputUsdPerMTok": 0.1,
+      "outputUsdPerMTok": 0.4,
+      "mockTokens": { "input": 900, "output": 500 },
+      "perVideo": 0.0006,
+      "billingUrl": "https://aistudio.google.com/usage"
+    },
+    "fal": {
+      "label": "fal.ai",
+      "role": "Gambar & video",
+      "unit": "usd",
+      "lowThreshold": 5,
+      "imageUsd": 0.04,
+      "videoUsdPerSec": { "hemat": 0.032, "pro": 0.136 },
+      "perVideo": 0.2,
+      "billingUrl": "https://fal.ai/dashboard/billing"
+    },
+    "elevenlabs": {
+      "label": "ElevenLabs",
+      "role": "Suara voice-over",
+      "unit": "chars",
+      "lowThreshold": 5000,
+      "usdPerChar": 0.00022,
+      "perVideo": 90,
+      "billingUrl": "https://elevenlabs.io/app/subscription"
+    }
+  }
+}

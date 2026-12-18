@@ -6,6 +6,7 @@ import "server-only";
 import { env, mockDelay } from "@/lib/env";
 import { PROMPTS, getStyle, render, sanitizeAdCopy } from "@/lib/prompts";
 import { RetryableError } from "@/lib/queue/errors";
+import { PROVIDERS, geminiCostUsd, recordUsage } from "@/lib/providers";
 
 export type ProductBrief = {
   productName: string;
@@ -28,7 +29,7 @@ export type VideoScript = {
 
 const MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
 
-async function callGemini(system: string, user: string): Promise<unknown> {
+async function callGemini(system: string, user: string, ref: string): Promise<unknown> {
   let res: Response;
   try {
     res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent?key=${env.GEMINI_API_KEY}`, {
@@ -45,9 +46,19 @@ async function callGemini(system: string, user: string): Promise<unknown> {
   }
   if (res.status >= 500 || res.status === 429) throw new RetryableError(`Gemini ${res.status}`);
   if (!res.ok) throw new Error(`Gemini ${res.status}: ${await res.text()}`);
-  const data = (await res.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+  const data = (await res.json()) as {
+    candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }>;
+    usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+  };
+  const u = data.usageMetadata ?? {};
+  recordUsage("gemini", geminiCostUsd(u.promptTokenCount ?? 0, (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0)), { ref, mock: false });
   const text = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "{}";
   return JSON.parse(text);
+}
+
+function recordMockGemini(ref: string) {
+  const t = PROVIDERS.gemini.mockTokens;
+  recordUsage("gemini", geminiCostUsd(t.input, t.output), { ref, mock: true });
 }
 
 function short(s: string, n = 60) {
@@ -90,13 +101,14 @@ export async function generatePreviewCopy(b: ProductBrief): Promise<PreviewCopy>
   const style = getStyle(b.style);
   if (env.MOCK_MODE || !env.GEMINI_API_KEY) {
     await mockDelay(1200);
+    recordMockGemini("preview");
     return {
       hooks: mockHooks(b),
       imagePrompt: `Young Indonesian creator holding ${b.productName}, ${style.label} UGC vibe, bright natural light`,
     };
   }
   const vars = { ...b, styleLabel: style.label, styleDescription: style.description, bannedWords: PROMPTS.bannedWords.join(", ") };
-  const out = (await callGemini(render(PROMPTS.previewHooks.system, vars), render(PROMPTS.previewHooks.user, vars))) as {
+  const out = (await callGemini(render(PROMPTS.previewHooks.system, vars), render(PROMPTS.previewHooks.user, vars), "preview")) as {
     hooks?: Hook[];
     image_prompt?: string;
   };
@@ -111,6 +123,7 @@ export async function generateVideoScript(b: ProductBrief & { hook: string; dura
   const maxWords = Math.round(b.durationSec * PROMPTS.tts.speakingRateWordsPerSec);
   if (env.MOCK_MODE || !env.GEMINI_API_KEY) {
     await mockDelay(1500);
+    recordMockGemini("naskah video");
     const p = short(b.productName, 40);
     const vo =
       b.durationSec <= 5
@@ -136,6 +149,6 @@ export async function generateVideoScript(b: ProductBrief & { hook: string; dura
     durationSec: b.durationSec,
     maxWords,
   };
-  const out = (await callGemini(render(PROMPTS.videoScript.system, vars), render(PROMPTS.videoScript.user, vars))) as VideoScript;
+  const out = (await callGemini(render(PROMPTS.videoScript.system, vars), render(PROMPTS.videoScript.user, vars), "naskah video")) as VideoScript;
   return { ...out, voiceover_script: sanitizeAdCopy(out.voiceover_script ?? ""), hashtags: out.hashtags ?? [] };
 }

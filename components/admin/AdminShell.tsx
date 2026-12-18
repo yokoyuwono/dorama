@@ -7,6 +7,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Spinner } from "@/components/ui/Spinner";
 import { cn } from "@/lib/format";
+import { fmtAmount, useProviders, worstLevel } from "./providerAlerts";
 
 const NAV = [
   { href: "/admin", label: "Ringkasan", icon: "monitoring" },
@@ -15,12 +16,17 @@ const NAV = [
   { href: "/admin/render", label: "Render", icon: "movie" },
   { href: "/admin/affiliate", label: "Affiliate", icon: "handshake" },
   { href: "/admin/autopilot", label: "Autopilot", icon: "bolt" },
+  { href: "/admin/api", label: "Saldo API", icon: "account_balance_wallet" },
 ];
 
 /** Owner dashboard frame: admin-only gate + section menu. Every /admin page renders inside it. */
 export function AdminShell({ children }: { children: ReactNode }) {
   const { user, loading } = useSession();
   const path = usePathname();
+  const isAdmin = user?.role === "admin";
+  const { data: providers } = useProviders(isAdmin);
+  const worst = worstLevel(providers?.providers);
+  const lowList = providers?.providers.filter((p) => p.level === "low" || p.level === "critical") ?? [];
 
   if (loading)
     return (
@@ -75,11 +81,42 @@ export function AdminShell({ children }: { children: ReactNode }) {
               >
                 <Icon name={n.icon} className="text-body-lg" />
                 {n.label}
+                {n.href === "/admin/api" && worst ? (
+                  <span
+                    className={cn("w-2 h-2 rounded-full", worst === "critical" ? "bg-light-error" : "bg-amber-500")}
+                    aria-label={worst === "critical" ? "saldo kritis" : "saldo menipis"}
+                  />
+                ) : null}
               </Link>
             );
           })}
         </div>
       </nav>
+      {worst ? (
+        <div
+          role="alert"
+          className={cn("border-b", worst === "critical" ? "bg-red-50 border-red-200 text-light-error" : "bg-amber-50 border-amber-200 text-amber-800")}
+        >
+          <div className="max-w-[1200px] mx-auto px-gutter-md sm:px-gutter-xl py-2.5 flex flex-wrap items-center gap-x-gutter-md gap-y-1">
+            <Icon name={worst === "critical" ? "error" : "warning"} fill className="text-body-lg" />
+            <p className="flex-1 min-w-[220px] font-body text-body-sm">
+              {lowList.map((p, i) => (
+                <span key={p.id}>
+                  {i ? " · " : ""}
+                  Saldo <b className="font-label">{p.label}</b> {p.level === "critical" ? "kritis" : "menipis"}: sisa {fmtAmount(p.unit, p.remaining ?? 0)}
+                  {p.videosLeft !== null ? ` (±${p.videosLeft} video)` : ""}
+                </span>
+              ))}
+              . Render bisa gagal jika saldo habis.
+            </p>
+            {path !== "/admin/api" ? (
+              <Link href="/admin/api" className="font-label text-label-md underline underline-offset-2">
+                Cek &amp; top up
+              </Link>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
       {children}
     </div>
   );

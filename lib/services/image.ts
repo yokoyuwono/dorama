@@ -9,6 +9,7 @@ import { env, mockDelay } from "@/lib/env";
 import { falRun, FAL_MODELS } from "@/lib/fal";
 import { PROMPTS, render } from "@/lib/prompts";
 import { readFile, saveFile, randomKey } from "@/lib/storage";
+import { PROVIDERS, recordUsage } from "@/lib/providers";
 
 export type ComposeInput = {
   productImageUrl: string;
@@ -87,7 +88,10 @@ async function mockCompose(input: ComposeInput): Promise<ComposeResult> {
 }
 
 export async function composeProductImage(input: ComposeInput): Promise<ComposeResult> {
-  if (env.MOCK_MODE || !env.FAL_KEY) return mockCompose(input);
+  if (env.MOCK_MODE || !env.FAL_KEY) {
+    recordUsage("fal", PROVIDERS.fal.imageUsd, { ref: "gambar", mock: true });
+    return mockCompose(input);
+  }
   const influencer = PROMPTS.imageComposition.influencers[(input.variant ?? 0) % PROMPTS.imageComposition.influencers.length];
   const prompt = render(PROMPTS.imageComposition.template, { influencer, scenePrompt: input.scenePrompt });
   const imageUrl = input.productImageUrl.startsWith("http") ? input.productImageUrl : `${env.APP_URL}${input.productImageUrl}`;
@@ -98,6 +102,7 @@ export async function composeProductImage(input: ComposeInput): Promise<ComposeR
     num_images: 1,
     output_format: "jpeg",
   });
+  recordUsage("fal", PROVIDERS.fal.imageUsd, { ref: "gambar", mock: false });
   const img = res.images?.[0];
   if (!img) throw new Error("fal.ai returned no image");
   const bytes = await readFile(img.url);

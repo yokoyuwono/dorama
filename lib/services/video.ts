@@ -13,6 +13,7 @@ import { falRun, FAL_MODELS } from "@/lib/fal";
 import { PROMPTS, render } from "@/lib/prompts";
 import { readFile, saveFile, randomKey } from "@/lib/storage";
 import { kenBurnsClip, probeDuration } from "@/lib/media/ffmpeg";
+import { falVideoCostUsd, recordUsage } from "@/lib/providers";
 
 export type VideoQuality = "hemat" | "pro";
 export type ClipResult = { url: string; localPath: string; durationSec: number; provider: "fal" | "mock" | "cached" };
@@ -44,6 +45,8 @@ export async function renderVideoClip(opts: {
       { timeoutMs: 8 * 60_000 },
     );
     if (!res.video?.url) throw new Error("fal.ai tidak mengembalikan video");
+    const billedSec = Number(falDuration(opts.quality, opts.durationSec));
+    recordUsage("fal", falVideoCostUsd(opts.quality, billedSec), { ref: `video ${opts.quality} ${billedSec}s`, mock: false });
     const bytes = await readFile(res.video.url);
     await fs.writeFile(localPath, bytes);
     const url = await saveFile("outputs", randomKey("mp4", "clips"), bytes, "video/mp4");
@@ -52,6 +55,7 @@ export async function renderVideoClip(opts: {
 
   // MOCK: simulated model latency, then a local Ken-Burns clip
   await mockDelay(opts.quality === "pro" ? 4500 : 3000);
+  recordUsage("fal", falVideoCostUsd(opts.quality, opts.durationSec), { ref: `video ${opts.quality} ${opts.durationSec}s`, mock: true });
   const imgPath = opts.tmp("composition-src.jpg");
   await fs.writeFile(imgPath, await readFile(opts.imageUrl));
   const [width, height] = opts.quality === "pro" ? [1080, 1920] : [720, 1280];

@@ -6,6 +6,7 @@ import { Logo } from "./Logo";
 import { Icon } from "@/components/ui/Icon";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { useSession } from "@/components/providers/SessionProvider";
+import { useProviders, worstLevel } from "@/components/admin/providerAlerts";
 import { useUI } from "@/components/providers/UIProvider";
 import { cn, maskContact } from "@/lib/format";
 
@@ -22,6 +23,14 @@ export function SiteHeader() {
   const router = useRouter();
   const { user, loading, logout } = useSession();
   const { openCreditCheck } = useUI();
+  // Owner only: a dot on "Dashboard" when an AI provider balance runs low (same poll as the admin banner).
+  const apiAlert = worstLevel(useProviders(user?.role === "admin").data?.providers);
+  const alertDot = apiAlert ? (
+    <span
+      className={cn("inline-block w-2 h-2 rounded-full align-middle ml-1.5", apiAlert === "critical" ? "bg-light-error" : "bg-amber-500")}
+      aria-label={apiAlert === "critical" ? "saldo API kritis" : "saldo API menipis"}
+    />
+  ) : null;
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -59,6 +68,7 @@ export function SiteHeader() {
                 )}
               >
                 {n.label}
+                {n.href === "/admin" ? alertDot : null}
               </Link>
             );
           })}
@@ -138,12 +148,15 @@ export function SiteHeader() {
           )}
           <button
             type="button"
-            className="lg:hidden w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container"
+            className="lg:hidden relative w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container"
             aria-label={mobileOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}
           >
             <Icon name={mobileOpen ? "close" : "menu"} className="text-[22px]" />
+            {apiAlert && !mobileOpen ? (
+              <span className={cn("absolute top-1 right-1 w-2 h-2 rounded-full", apiAlert === "critical" ? "bg-light-error" : "bg-amber-500")} aria-hidden="true" />
+            ) : null}
           </button>
         </div>
       </div>
@@ -154,6 +167,7 @@ export function SiteHeader() {
             {nav.map((n) => (
               <Link key={n.href} href={n.href} onClick={() => setMobileOpen(false)} className="py-3 border-b border-light-outline last:border-0 font-label text-label-lg text-light-on-surface">
                 {n.label}
+                {n.href === "/admin" ? alertDot : null}
               </Link>
             ))}
             <div className="flex gap-gutter-sm py-gutter-md">

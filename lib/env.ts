@@ -30,6 +30,8 @@ export const env = {
   GEMINI_API_KEY: process.env.GEMINI_API_KEY || "",
   FAL_KEY: process.env.FAL_KEY || "",
   ELEVENLABS_API_KEY: process.env.ELEVENLABS_API_KEY || "",
+  /** Optional: Slack/Discord webhook or Telegram sendMessage URL (with chat_id) for low-balance alerts. */
+  ALERT_WEBHOOK_URL: process.env.ALERT_WEBHOOK_URL || "",
   R2_ACCOUNT_ID: process.env.R2_ACCOUNT_ID || "",
   R2_ACCESS_KEY_ID: process.env.R2_ACCESS_KEY_ID || "",
   R2_SECRET_ACCESS_KEY: process.env.R2_SECRET_ACCESS_KEY || "",

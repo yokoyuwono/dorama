@@ -2,7 +2,7 @@
  * Local SQLite schema (Drizzle). Mirrors supabase/migrations/001_init.sql
  * (PostgreSQL, production) with a few local-only helper tables.
  */
-import { sqliteTable, text, integer, index, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { sqliteTable, text, integer, real, index, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
 
 const id = () => text("id").primaryKey().$defaultFn(() => crypto.randomUUID());
@@ -198,6 +198,35 @@ export const rateLimits = sqliteTable(
   },
   (t) => [uniqueIndex("rate_limits_key_idx").on(t.key)],
 );
+
+/** One row per paid AI call (real or mock), the source for "remaining balance" per provider. */
+export const providerUsage = sqliteTable(
+  "provider_usage",
+  {
+    id: id(),
+    provider: text("provider", { enum: ["gemini", "fal", "elevenlabs"] }).notNull(),
+    /** In the provider's unit: USD for gemini/fal, characters for elevenlabs. */
+    amount: real("amount").notNull(),
+    /** Estimated USD, for every provider (characters converted with config). */
+    costUsd: real("cost_usd").notNull().default(0),
+    ref: text("ref"),
+    mock: integer("mock", { mode: "boolean" }).notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [index("provider_usage_idx").on(t.provider, t.createdAt)],
+);
+
+/** Balance the owner entered at the last top-up; remaining = balance - usage since setAt. */
+export const providerBalances = sqliteTable("provider_balances", {
+  provider: text("provider").primaryKey(),
+  balance: real("balance").notNull(),
+  lowThreshold: real("low_threshold"),
+  setAt: integer("set_at", { mode: "timestamp_ms" }).notNull(),
+  setBy: text("set_by"),
+  /** Last level a notification was sent for ("low" | "critical"), reset by a top-up. */
+  alertLevel: text("alert_level"),
+  alertedAt: integer("alerted_at", { mode: "timestamp_ms" }),
+});
 
 export type User = typeof users.$inferSelect;
 export type Transaction = typeof transactions.$inferSelect;
