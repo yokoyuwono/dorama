@@ -2,6 +2,7 @@
   "currency": "IDR",
   "creditValueIdr": 400,
   "fxIdrPerUsd": 18400,
+  "paymentFeePct": 0.7,
   "actions": {
     "free_preview": {
       "label": "Free Preview",

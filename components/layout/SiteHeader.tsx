@@ -37,7 +37,7 @@ export function SiteHeader() {
   const nav = [
     ...NAV,
     ...(user ? [{ href: "/project", label: "Proyek Saya", match: (p: string) => p.startsWith("/project") }] : []),
-    ...(user?.role === "admin" ? [{ href: "/admin/autopilot", label: "Autopilot", match: (p: string) => p.startsWith("/admin") }] : []),
+    ...(user?.role === "admin" ? [{ href: "/admin", label: "Dashboard", match: (p: string) => p.startsWith("/admin") }] : []),
   ];
 
   return (

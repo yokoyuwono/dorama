@@ -14,7 +14,8 @@ export type LedgerReason =
   | "render_video"
   | "render_image"
   | "system_refund"
-  | "admin_grant";
+  | "admin_grant"
+  | "admin_deduct";
 
 /** Atomically deduct `cost`. Returns the new balance, or null if the balance was insufficient. */
 export function deductCredits(userId: string, cost: number, reason: LedgerReason, referenceId: string): number | null {

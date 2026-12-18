@@ -100,8 +100,8 @@ export function AuthCard({ next, initialMode = "masuk" }: { next: string | null;
               Affiliate
             </ButtonLink>
             {user.role === "admin" ? (
-              <ButtonLink href="/admin/autopilot" variant="outline" icon="smart_toy">
-                Autopilot
+              <ButtonLink href="/admin" variant="outline" icon="monitoring">
+                Dashboard
               </ButtonLink>
             ) : (
               <ButtonLink href="/pricing" variant="outline" icon="add_card">

@@ -187,6 +187,7 @@ const REASON_LABEL: Record<string, { label: string; icon: string }> = {
   render_image: { label: "Foto Iklan", icon: "image" },
   system_refund: { label: "Refund Otomatis", icon: "undo" },
   admin_grant: { label: "Bonus Admin", icon: "redeem" },
+  admin_deduct: { label: "Koreksi Admin", icon: "edit_note" },
 };
 
 function CreditResult({ user, onClose }: { user: SessionUser; onClose: () => void }) {

@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { AdminOverview } from "@/components/admin/AdminOverview";
 
-export default function AdminIndex() {
-  redirect("/admin/autopilot");
+export default function AdminHomePage() {
+  return <AdminOverview />;
 }

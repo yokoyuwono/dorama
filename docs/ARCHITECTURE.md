@@ -96,6 +96,19 @@ All errors: `{ error: string, message: string, ...extra }` with an HTTP status.
 - `GET /api/affiliate` → dashboard data; `POST /api/affiliate/join`; `POST /api/affiliate/withdraw`
 - `POST /api/admin/autopilot` (admin) multipart up to 5 products → `{ batchId, jobIds }`; `GET /api/admin/autopilot`
 
+### Owner dashboard (`/admin`, role `admin`; `ADMIN_EMAILS` in production)
+Sub-nav: Ringkasan · Transaksi · Pengguna · Render · Affiliate (payouts) · Autopilot. Every route checks
+`requireAdmin()` (`lib/admin/guard.ts`): 401 when logged out, 403 for non-admins.
+- `GET /api/admin/overview?days=1|7|30|90` → revenue (gross, discount, net, QRIS fee `paymentFeePct`,
+  commission, estimated AI cost = finished/failed renders × `estCostIdr`, gross profit), funnel, first-order promo,
+  render counts, liabilities (outstanding credits, unpaid commission), per-package and per-WIB-day series.
+- `GET /api/admin/transactions?status=&package=&q=&page=`
+- `GET /api/admin/users?q=&page=`; `GET /api/admin/users/:id` (profile, ledger, orders, renders)
+- `POST /api/admin/users/:id/credits { amount: ±int, note }` → ledger `admin_grant` / `admin_deduct`
+  (409 when the balance is too small). Supabase: migration `003_admin_deduct.sql`.
+- `GET /api/admin/jobs?kind=paid|preview|all&status=&page=`; `POST /api/admin/jobs/:id/retry` re-queues a failed
+  job (already refunded once, never twice, so it is free for the buyer).
+
 ## Render pipeline
 
 `render_jobs` row (status `queued`) → `enqueueRenderJob(id)` → worker claims it → `lib/queue/runner.ts`
