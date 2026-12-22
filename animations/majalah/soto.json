@@ -1,0 +1,19 @@
+{
+  "photo": "foto-soto.jpg",
+  "theme": "daun",
+  "masthead": "LAHAP",
+  "strap": "Majalah rasa",
+  "edition": "Edisi Kuah",
+  "hook": ["Awas, halaman ini", "bikin lapar."],
+  "name": ["Soto", "Ayam"],
+  "taste": ["hangat.", "gurih.", "segar."],
+  "contents": "Isinya apa saja?",
+  "callouts": [
+    { "label": "Ayam suwir", "at": [0.63, 0.47] },
+    { "label": "Telur", "at": [0.44, 0.31] },
+    { "label": "Kuah kuning", "at": [0.36, 0.69] }
+  ],
+  "price": 15000,
+  "shop": "Soto Bu Rini",
+  "cta": "Pesan sekarang"
+}

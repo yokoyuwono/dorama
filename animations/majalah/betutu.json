@@ -1,0 +1,21 @@
+{
+  "photo": "foto-betutu.jpg",
+  "theme": "cabai",
+  "masthead": "LAHAP",
+  "strap": "Majalah rasa",
+  "edition": "Edisi Bali",
+  "hook": ["Awas, halaman ini", "bikin lapar."],
+  "name": ["Ayam", "Betutu"],
+  "taste": ["gurih.", "pedas.", "harum."],
+  "contents": "Isinya apa saja?",
+  "callouts": [
+    { "label": "Sambal matah", "at": [0.18, 0.665] },
+    { "label": "Sayur", "at": [0.335, 0.365] },
+    { "label": "Sambal", "at": [0.497, 0.28] },
+    { "label": "Kacang", "at": [0.765, 0.368] },
+    { "label": "Ayam betutu", "at": [0.67, 0.71] }
+  ],
+  "foot": "Satu paket Ayam Betutu",
+  "price": 125000,
+  "cta": "Pesan sekarang"
+}

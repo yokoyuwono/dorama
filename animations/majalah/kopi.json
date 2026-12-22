@@ -1,0 +1,15 @@
+{
+  "photo": "foto-kopi.jpg",
+  "theme": "kopi",
+  "steam": false,
+  "masthead": "LAHAP",
+  "strap": "Majalah rasa",
+  "edition": "Edisi Dingin",
+  "hook": ["Awas, halaman ini", "bikin haus."],
+  "name": ["Es Kopi", "Susu"],
+  "taste": ["dingin.", "creamy.", "nendang."],
+  "tasteLabel": "Rasa",
+  "contents": "Kenapa enak?",
+  "price": 18000,
+  "cta": "Pesan sekarang"
+}

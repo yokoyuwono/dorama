@@ -36,4 +36,37 @@ export async function potong(file) {
   await sharp(await sharp(img).normalise({ lower: 1, upper: 99.5 }).modulate({ brightness: 1.05, saturation: 1.12 }).sharpen({ sigma: 1 }).toBuffer()).joinChannel(mask, { raw: { width: W, height: H, channels: 1 } }).png().toFile(out);
   return out;
 }
+// Like potong, for a whole spread (main dish plus the bowls beside it): the model also looks at overlapping
+// parts of the photo, and anything it finds there that sits next to the main subject is kept too.
+// Returns the alpha mask at the size of `img` (an upright RGB image).
+export async function potongUtuh(img) {
+  await getModel();
+  const ort = await import("onnxruntime-node"), S = 320, net = await ort.InferenceSession.create(model), { width: W, height: H } = await sharp(img).metadata();
+  const run = async (buf) => {
+    const px = await sharp(buf).resize(S, S, { fit: "fill" }).raw().toBuffer(), x = new Float32Array(3 * S * S), mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225];
+    let top = 1; for (const v of px) top = Math.max(top, v);
+    for (let i = 0; i < S * S; i++) for (let c = 0; c < 3; c++) x[c * S * S + i] = (px[i * 3 + c] / top - mean[c]) / std[c];
+    const y = (await net.run({ [net.inputNames[0]]: new ort.Tensor("float32", x, [1, 3, S, S]) }))[net.outputNames[0]].data;
+    return Uint8Array.from(y, (v) => Math.max(0, Math.min(1, v)) * 255);
+  };
+  const fit = (m, w, h) => sharp(Buffer.from(m), { raw: { width: S, height: S, channels: 1 } }).resize(w, h, { fit: "fill" }).toColourspace("b-w").raw().toBuffer();
+  const full = await fit(await run(img), W, H), union = Uint8Array.from(full), w = Math.round(W * 0.62), h = Math.round(H * 0.62);
+  // fade each part out towards its inner borders, so no straight seam ends up in the mask
+  const ramp = (p, n, lo, hi) => Math.min(1, lo ? 1 : p / (0.14 * n), hi ? 1 : (n - 1 - p) / (0.14 * n));
+  for (const fy of [0, 0.5, 1]) for (const fx of [0, 0.5, 1]) {
+    const x0 = Math.round((W - w) * fx), y0 = Math.round((H - h) * fy), m = await fit(await run(await sharp(img).extract({ left: x0, top: y0, width: w, height: h }).png().toBuffer()), w, h);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y0 + y) * W + x0 + x, v = m[y * w + x] * ramp(x, w, x0 === 0, x0 + w === W) * ramp(y, h, y0 === 0, y0 + h === H); if (v > union[i]) union[i] = v; }
+  }
+  const blobs = (v) => { const id = new Int32Array(W * H), size = [0]; for (let s = 0; s < W * H; s++) { if (id[s] || v[s] < 128) continue; const n = size.length, st = [s]; size.push(0); id[s] = n; while (st.length) { const i = st.pop(); size[n]++; const x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !id[j] && v[j] >= 128) { id[j] = n; st.push(j); } } } return { id, size }; };
+  const one = blobs(full), main = one.size.indexOf(Math.max(...one.size)), all = blobs(union), near = Math.round(Math.max(W, H) * 0.012), keep = new Set();
+  for (let i = 0; i < W * H; i++) if (one.id[i] === main && all.id[i]) keep.add(all.id[i]);
+  // walk outwards from what is kept by `steps` pixels
+  const around = (steps, visit) => { const d = new Uint8Array(W * H); let front = []; for (let i = 0; i < W * H; i++) if (keep.has(all.id[i])) { d[i] = 1; front.push(i); } for (let k = 0; k < steps; k++) { const next = []; for (const i of front) { const x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !d[j]) { d[j] = 1; next.push(j); visit?.(j); } } front = next; } return d; };
+  for (let grown = true; grown;) { grown = false; around(near, (j) => { const b = all.id[j]; if (b && !keep.has(b) && all.size[b] > W * H * 0.004) { keep.add(b); grown = true; } }); }
+  const edge = around(3), out = new Uint8Array(W * H); let cover = 0;
+  for (let i = 0; i < W * H; i++) { if (keep.has(all.id[i]) || (edge[i] && union[i] < 128)) out[i] = union[i]; if (out[i] > 127) cover++; }
+  if (cover < W * H * 0.04 || cover > W * H * 0.97) throw new Error("Produk tidak terbaca jelas di foto. Minta foto lain dengan produk di tengah.");
+  return out;
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) console.log(await potong(process.argv[2]));
