@@ -8,6 +8,14 @@ PHOTO=/jalur/foto.jpg node animations/render.mjs es-kopi kopi-susu.json kopi.mp4
 
 Ganti isi: salin `kopi-susu.json`, lalu ubah teks, nama menu, dan harga. `words` berisi 3 kata: es, minuman yang dituang, susu.
 
+Voice over (opsional, Gemini 3.8 Flash TTS di fal.ai), ditambahkan ke video yang sudah jadi tanpa render ulang:
+
+```bash
+FAL_KEY=... node animations/suara.mjs es-kopi kopi-susu.json kopi.mp4 kopi-suara.mp4
+```
+
+Naskah, suara, dan gaya bicara ada di `voice` pada berkas JSON. `at` = detik mulai, `max` = batas panjang baris. Hasil rekaman disimpan di `.cache/suara`, jadi mencampur ulang tidak kena biaya. `SUARA_ULANG=2,5` merekam ulang baris 2 dan 5.
+
 Gelas bening tidak bisa dipotong dari foto karena latarnya ikut tembus. Jadi gelas dan minuman digambar ulang dalam 3D dari ukuran yang dibaca di foto (`../gelas.mjs`, semua di CPU):
 
 - lebar atas dan bawah gelas, dan tinggi isinya;
