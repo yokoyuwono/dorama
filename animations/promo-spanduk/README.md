@@ -3,7 +3,7 @@
 Video tegak 1080x1920, 15 detik, 30 fps, dengan musik koplo buatan sendiri. Tidak memakai model video AI.
 
 ```bash
-node animations/promo-spanduk/render.mjs keripik.json promo.mp4
+node animations/render.mjs promo-spanduk keripik.json promo.mp4
 ```
 
 Ganti isi: salin `keripik.json`, lalu ubah foto, nama, harga, 3 manfaat, dan ajakan.
@@ -14,5 +14,5 @@ Ganti isi: salin `keripik.json`, lalu ubah foto, nama, harga, 3 manfaat, dan aja
 - `WORKERS=1` untuk server dengan RAM kecil; standarnya sampai 4 proses paralel.
 - `oldPrice` harus harga yang pernah benar-benar dipakai.
 
-Berkas: `scene.js` (adegan 3D dan waktu), `art.js` (huruf dan gambar), `sound.mjs` (musik dan efek), `render.mjs` (ke MP4).
+Berkas: `scene.js` (adegan 3D dan waktu), `art.js` (huruf dan gambar), `sound.mjs` (musik dan efek), `../render.mjs` (ke MP4).
 Butuh Playwright + Chromium dan ffmpeg. Huruf: Titan One (OFL, lihat `titan-one.LICENSE.txt`).

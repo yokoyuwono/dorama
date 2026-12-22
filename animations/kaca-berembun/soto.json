@@ -1,0 +1,16 @@
+{
+  "photo": "foto-soto.jpg",
+  "hook": ["Dingin-dingin", "gini…"],
+  "hook2": ["enaknya yang", "KUAH!"],
+  "name": ["Soto", "Ayam"],
+  "items": [
+    { "word": "Ayam suwir", "at": [0.63, 0.47] },
+    { "word": "Telur", "at": [0.44, 0.31] },
+    { "word": "Kuah kuning", "at": [0.36, 0.69] }
+  ],
+  "squeeze": ["Peras dulu,", "biar seger!"],
+  "price": 15000,
+  "shop": "Soto Bu Rini",
+  "info": "Buka 17.00 - 23.00",
+  "cta": "Pesan sekarang"
+}
