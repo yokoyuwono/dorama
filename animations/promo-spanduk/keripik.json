@@ -1,0 +1,15 @@
+{
+  "product": "../../public/demo/keripik-pedas.png",
+  "name": ["KERIPIK", "KACA"],
+  "nameSub": "pedas daun jeruk",
+  "oldPrice": 35000,
+  "newPrice": 24900,
+  "joke": ["ITU", "KEMARIN!"],
+  "benefits": [
+    { "word": "RENYAH", "sub": "tipis sebening kaca", "motif": "chip" },
+    { "word": "PEDAS", "sub": "sekali coba, nagih", "motif": "cabai" },
+    { "word": "WANGI", "sub": "harum daun jeruk", "motif": "daun" }
+  ],
+  "toss": ["chip", "chip", "cabai", "daun"],
+  "cta": ["KLIK KERANJANG", "KUNING"]
+}

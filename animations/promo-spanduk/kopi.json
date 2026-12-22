@@ -1,0 +1,15 @@
+{
+  "product": "../../public/demo/kopi-susu.png",
+  "name": ["KOPI SUSU", "GULA AREN"],
+  "nameSub": "siap minum, 500 ml",
+  "oldPrice": 48000,
+  "newPrice": 36500,
+  "joke": ["ITU", "KEMARIN!"],
+  "benefits": [
+    { "word": "CREAMY", "sub": "susunya terasa", "motif": "susu" },
+    { "word": "LEGIT", "sub": "manis gula aren", "motif": "gula" },
+    { "word": "MANTAP", "sub": "kopinya tetap nendang", "motif": "biji" }
+  ],
+  "toss": ["biji", "susu", "biji", "gula"],
+  "cta": ["KLIK KERANJANG", "KUNING"]
+}
