@@ -70,7 +70,7 @@ void main(){ vec3 v=normalize(cameraPosition-vW),n=normalize(vN); float ds=dista
  float sh=0.; if(foot<.5&&box.w>0.){ vec2 l=vec2((sin(ph)-box.x)/(box.z-box.x),(vP.y-box.y)/(box.w-box.y)); if(l.x>0.&&l.x<1.&&l.y>0.&&l.y<1.&&cos(ph)>0.)sh=texture2D(logo,l).a; }
  b=mix(b,vec3(.020,.015,.013),sh*(1.-.25*wet));
  float mist=haze+dew*.045*(1.-wet)*(1.-sh)*(foot<.5?1.:0.); b=mix(b,vec3(.86,.94,1.)*(.7+.3*n.y),clamp(mist+haze*2.*pow(1.-f,1.5),0.,.8));
- vec3 c=b+envL(reflect(-v,n),wet>.3?1.:.6)*(F*.62*(1.-.45*wet)+wet*.012)+vec3(1.,.98,.94)*(ggx(n,v,260.)*2.4+ggx(n,v,40.)*.10); gl_FragColor=vec4(c,1.); }`, o);
+ vec3 c=b+envL(reflect(-v,n),wet>.3?1.:2.3)*(F*.62*(1.-.45*wet)+wet*.012)+vec3(1.,.98,.94)*(ggx(n,v,260.)*2.4+ggx(n,v,40.)*.10); gl_FragColor=vec4(c,1.); }`, o);
 // far wall of the cup: only its highlights
 export const plasticBack = () => mat({}, `void main(){ vec3 v=normalize(cameraPosition-vW),n=-normalize(vN); float F=pow(1.-max(dot(n,v),0.),3.); vec3 e=envL(reflect(-v,n),1.); gl_FragColor=vec4(e*(F*.6+.03)+vec3(.8,.92,1.)*F*.16,.04+F*.22); }`, { side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
 
@@ -89,7 +89,7 @@ void main(){ vec4 h=inv*vec4(u*2.-1.,1.,1.); vec3 rd=normalize(h.xyz/h.w-cp); ve
  vec3 col=back.rgb; float turn=smoothstep(0.,.7,full); vec3 mist=mix(vec3(.60,.33,.14),cream,turn); col=mix(col,mist,clamp(1.-exp(-hz*2.6),0.,.86)); float dz=lim;
  if(hit&&t<t1){ vec3 p=cp+rd*t; vec4 z; float e=.028; vec3 n=normalize(vec3(map(p+vec3(e,0,0),z),map(p+vec3(0,e,0),z),map(p+vec3(0,0,e),z))-d+1e-5); float ao=clamp(map(p+n*.13,z)/.13,0.,1.),up=clamp(map(p+vec3(-.10,.20,.08),z)/.16,0.,1.),df=dot(n,normalize(vec3(-.45,.75,.5)))*.5+.5,rim=pow(1.-max(dot(n,-rd),0.),3.);
   float k=clamp(df*.75+up*.35,0.,1.)*(.45+.55*ao); vec3 m=mix(vec3(.34,.145,.045),vec3(.70,.46,.25),smoothstep(0.,.45,k)); m=mix(m,vec3(.98,.90,.77),smoothstep(.32,1.02,k)); m+=vec3(.9,.5,.2)*rim*.10; m*=mix(vec3(1.),vec3(.82,.56,.33),clamp((t-2.2)*.28,0.,.8)*(1.-turn));
-  float mb=smoothstep(.40,.62,g.x*.55+g.y*.45+.10*sin(g.z*22.+g.w*9.)); vec3 blend=mix(cream*.62,mix(cream*1.18,vec3(.96,.82,.62),.45*mb),mb); blend=mix(blend,cream*(.94+.12*g.x),smoothstep(.55,1.45,full)); m=mix(m,blend*(.86+.22*df),turn); col=mix(m,col,clamp((t-t1+.2)*5.,0.,1.)*(1.-turn)); dz=t; }
+  float mb=smoothstep(.40,.62,g.x*.55+g.y*.45+.10*sin(g.z*22.+g.w*9.)); vec3 blend=mix(vec3(.40,.175,.055),mix(cream*1.12,vec3(.96,.82,.62),.45*mb),mb); blend=mix(blend,cream*(.94+.12*g.x),smoothstep(.55,1.45,full)); m=mix(m,blend*(.86+.22*df),turn); col=mix(m,col,clamp((t-t1+.2)*5.,0.,1.)*(1.-turn)); dz=t; }
  else col=mix(col,mist*1.15,smoothstep(.010,.001,mn)*.6);
  gl_FragColor=vec4(col,dz); }` });
 // amber depths with light falling from the surface

@@ -7,10 +7,13 @@ const adv = (c) => (font.data.glyphs[c]?.ha ?? 300) / font.data.resolution;
 export const widthOf = (s) => [...s].reduce((a, c) => a + adv(c), 0);
 export const fit = (s, w, max) => Math.min(max, w / widthOf(s));
 
+// slivers in the glyph outlines have no normal and would render as black specks
+export const solidNormals = (g) => { const n = g.attributes.normal; for (let k = 0; k < n.count; k++) if (!(Math.hypot(n.getX(k), n.getY(k), n.getZ(k)) > 0.2)) n.setXYZ(k, 0, 0, 1); return g; };
+
 // materials: [front, side]; returns a group whose letters each have their own origin (centre of the baseline)
 export function word(str, size, mats, { depth = size * 0.3, bevel = 0.03, seg = 7, track = 0 } = {}) {
   const g = new THREE.Group(), letters = []; let x = 0; for (const c of str) { const w = adv(c) * size; if (c !== " ") { const sh = font.generateShapes(c, size); if ("ij".includes(c) && sh.length === 2) { const top = (q) => Math.max(...q.getPoints(3).map((v) => v.y)), d = size * (bevel * 2 + 0.045); sh.sort((a, b) => top(b) - top(a)); for (const k of sh[0].curves) for (const n of ["v0", "v1", "v2", "v3"]) if (k[n]) k[n] = k[n].clone().setY(k[n].y + d); } // keep the dot apart once the letters get fat
-    const geo = new THREE.ExtrudeGeometry(sh, { depth, curveSegments: seg, bevelEnabled: bevel > 0, bevelSize: size * bevel, bevelThickness: size * bevel, bevelSegments: 2 }); geo.translate(-w / 2, 0, -depth / 2); const m = new THREE.Mesh(geo, mats); m.position.x = x + w / 2; m.userData.x = m.position.x; letters.push(m); g.add(m); } x += w + track; }
+    const geo = new THREE.ExtrudeGeometry(sh, { depth, curveSegments: seg, bevelEnabled: bevel > 0, bevelSize: size * bevel, bevelThickness: size * bevel, bevelSegments: 2 }); geo.translate(-w / 2, 0, -depth / 2); solidNormals(geo); const m = new THREE.Mesh(geo, mats); m.position.x = x + w / 2; m.userData.x = m.position.x; letters.push(m); g.add(m); } x += w + track; }
   for (const m of letters) { m.position.x -= (x - track) / 2; m.userData.x = m.position.x; } return { g, letters, width: x - track, size };
 }
 

@@ -27,7 +27,7 @@ for (let i = 0; i < 8; i++) tock(1.27 + i * 0.045, 0.55, 210 + i * 14, -0.4 + i 
 
 /* ---------- the block arrives ---------- */
 { let p = 0; add(2.1, 0.4, (s) => { p += (TAU * (1500 - 2500 * s)) / SR; return Math.sin(p) * (s / 0.4) ** 1.4; }, 0.12, 0, 0.2); } sweep(2.16, 0.34, 700, 3200, 0.5, (u) => u ** 2.4);
-boom(2.5, 1.35); crack(2.5, 1.25); sweep(2.5, 0.9, 5200, 900, 0.7, (u) => Math.exp(-u * 5)); for (let k = 0; k < 9; k++) clink(2.53 + Math.abs(rnd()) * 0.5, 84 + Math.floor(Math.abs(rnd()) * 19), 0.4, rnd() * 0.8);
+boom(2.5, 1.35); crack(2.5, 0.95); sweep(2.5, 0.9, 5200, 900, 0.45, (u) => Math.exp(-u * 5)); for (let k = 0; k < 9; k++) clink(2.53 + Math.abs(rnd()) * 0.5, 84 + Math.floor(Math.abs(rnd()) * 19), 0.4, rnd() * 0.8);
 sweep(3.12, 0.32, 900, 2600, 0.4, (u) => u ** 2); crack(3.4375, 1); boom(3.4375, 0.55, 52); for (let k = 0; k < 12; k++) clink(3.45 + Math.abs(rnd()) * 0.42, 86 + Math.floor(Math.abs(rnd()) * 17), 0.32, rnd() * 0.9); tock(3.75, 1.15, 300); tock(3.83, 0.5, 340); tock(4.0, 0.25, 360);
 // cubes in the cup, tuned to the chord
 [[4.375, 88], [4.6875, 91], [5, 95], [5.3125, 88], [5.46875, 93], [5.625, 98], [5.78, 91], [5.9375, 95], [6.09, 100]].forEach(([t, m], i) => { clink(t, m, 1.55, -0.35 + (i % 3) * 0.3, 10); tock(t, 0.4, 420 + i * 30, 0.1); }); boom(4.375, 0.4, 60); boom(5, 0.4, 60);
@@ -67,7 +67,7 @@ music(() => {
 const rv = (len, fb) => { const b = new Float32Array(len); let i = 0, d = 0; return (x) => { const y = b[i]; d = y * 0.65 + d * 0.35; b[i] = x + d * fb; i = (i + 1) % len; return y; }; };
 const cl = [1557, 1617, 1491, 1422].map((n) => rv(n, 0.8)), cr = [1580, 1640, 1514, 1445].map((n) => rv(n, 0.8));
 let env = 0, peak = 0;
-for (let i = 0; i < N; i++) { const x = wet[i] * 0.3; for (const c of cl) L[i] += c(x) * 0.5; for (const c of cr) R[i] += c(x) * 0.5; const m = Math.max(Math.abs(L[i]), Math.abs(R[i])); env = m > env ? env + (m - env) * 0.02 : env * 0.99985; const g = env > 0.5 ? (0.5 / env) ** 0.6 : 1; L[i] = Math.tanh(L[i] * g * 1.12); R[i] = Math.tanh(R[i] * g * 1.12); peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
+for (let i = 0; i < N; i++) { const x = wet[i] * 0.3; for (const c of cl) L[i] += c(x) * 0.5; for (const c of cr) R[i] += c(x) * 0.5; const m = Math.max(Math.abs(L[i]), Math.abs(R[i])); env = m > env ? env + (m - env) * 0.02 : env * 0.99985; const g = env > 0.5 ? (0.5 / env) ** 0.6 : 1; L[i] = Math.tanh(L[i] * g * 1.3); R[i] = Math.tanh(R[i] * g * 1.3); peak = Math.max(peak, Math.abs(L[i]), Math.abs(R[i])); }
 void clamp; const buf = Buffer.alloc(44 + N * 4); buf.write("RIFF", 0); buf.writeUInt32LE(36 + N * 4, 4); buf.write("WAVEfmt ", 8); buf.writeUInt32LE(16, 16); buf.writeUInt16LE(1, 20); buf.writeUInt16LE(2, 22); buf.writeUInt32LE(SR, 24); buf.writeUInt32LE(SR * 4, 28); buf.writeUInt16LE(4, 32); buf.writeUInt16LE(16, 34); buf.write("data", 36); buf.writeUInt32LE(N * 4, 40);
-for (let i = 0; i < N; i++) { const f = Math.min(1, (N - i) / (0.04 * SR)) * (0.78 / peak); buf.writeInt16LE(Math.round(L[i] * f * 32767), 44 + i * 4); buf.writeInt16LE(Math.round(R[i] * f * 32767), 46 + i * 4); }
+for (let i = 0; i < N; i++) { const f = Math.min(1, (N - i) / (0.04 * SR)) * (0.66 / peak); buf.writeInt16LE(Math.round(L[i] * f * 32767), 44 + i * 4); buf.writeInt16LE(Math.round(R[i] * f * 32767), 46 + i * 4); }
 fs.writeFileSync(process.argv[2] ?? "promo.wav", buf);
