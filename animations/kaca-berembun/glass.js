@@ -1,5 +1,5 @@
 // The fogged window: what has been wiped or written (clear), and water sitting or running on the pane (normals).
-import { clamp, seg, outCubic, inOut, rng, canvas, catmull } from "./util.js";
+import { clamp, seg, outCubic, inOut, rng, canvas, catmull } from "../util.js";
 export const GW = 720, GH = 1280;
 export const WIPE = [1.8, 2.95];
 const path = [[0.1, 0.5], [0.48, 0.44], [0.88, 0.49], [0.8, 0.63], [0.42, 0.61], [0.13, 0.68], [0.36, 0.79], [0.93, 0.74]];

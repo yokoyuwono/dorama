@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { Font } from "three/addons/loaders/FontLoader.js";
 import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
-import { clamp, seg, lerp, smooth, outCubic, inOut, spring, rng, canvas, rupiah } from "./util.js";
+import { clamp, seg, lerp, smooth, outCubic, inOut, spring, rng, canvas, rupiah } from "../util.js";
 import { makeGlass, wipeAt, WIPE, HAND } from "./glass.js";
 
 // 96 BPM, 24 beats = 15 s; sound.mjs uses the same clock.
