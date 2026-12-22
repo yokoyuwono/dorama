@@ -197,6 +197,15 @@ export const motifs = {
     }
     ctx.restore();
   },
+  pisang(ctx, seed = 1) {
+    // long fried banana slice, slightly bowed, darker core and a few blisters
+    const r = rng(seed * 53), bow = 18 + r() * 16, N = 48, pt = (i, k = 1) => { const a = (i / N) * Math.PI * 2, x = Math.cos(a) * 104, y = Math.sin(a) * 37 * (1 + 0.05 * Math.sin(a * 5 + seed)); return [x * (k < 1 ? 0.8 : 1), y * k - bow * (1 - (x / 104) ** 2) + bow * 0.5]; };
+    const path = (k) => { ctx.beginPath(); for (let i = 0; i < N; i++) ctx.lineTo(...pt(i, k)); ctx.closePath(); };
+    ctx.save(); ctx.rotate(-0.5); path(1); let g = ctx.createLinearGradient(0, -60, 0, 50); g.addColorStop(0, "#fff0a0"); g.addColorStop(0.45, "#ffcf3f"); g.addColorStop(1, "#e98a12"); ctx.fillStyle = g; ctx.fill();
+    path(0.34); ctx.fillStyle = "rgba(196,104,18,.5)"; ctx.fill(); ctx.strokeStyle = "rgba(126,58,8,.75)"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.beginPath(); for (let i = 0; i <= 20; i++) { const x = -70 + i * 7; ctx.lineTo(x, -bow * (1 - (x / 104) ** 2) + bow * 0.5 + Math.sin(i * 1.7 + seed) * 2.5); } ctx.stroke();
+    for (let i = 0; i < 7; i++) { const x = (r() - 0.5) * 150, y = (r() > 0.5 ? 1 : -1) * (18 + r() * 5) - bow * (1 - (x / 104) ** 2) + bow * 0.5; ctx.fillStyle = "rgba(255,250,215,.75)"; ctx.beginPath(); ctx.ellipse(x, y, 6 + r() * 5, 3.5, 0, 0, 7); ctx.fill(); }
+    path(1); outline(ctx, 8); ctx.restore();
+  },
   biji(ctx) {
     ctx.save(); ctx.rotate(-0.5); ctx.beginPath(); ctx.ellipse(0, 0, 88, 60, 0, 0, 7); const g = ctx.createLinearGradient(-40, -60, 40, 60); g.addColorStop(0, "#b56a35"); g.addColorStop(0.5, "#7a3c17"); g.addColorStop(1, "#43200d"); ctx.fillStyle = g; ctx.fill(); outline(ctx);
     ctx.beginPath(); ctx.moveTo(-84, 4); ctx.bezierCurveTo(-30, -36, 26, 40, 84, -4); ctx.strokeStyle = "#2b1206"; ctx.lineWidth = 12; ctx.stroke();
@@ -231,4 +240,14 @@ export function basket(ctx, x, y, s, a = 0) {
   ctx.strokeStyle = C.ink; ctx.lineWidth = 9; for (const q of [-48, 0, 48]) { ctx.beginPath(); ctx.moveTo(q, 18); ctx.lineTo(q * 0.82, 74); ctx.stroke(); }
   ctx.beginPath(); ctx.roundRect(-124, -34, 248, 34, 14); ctx.fillStyle = "#ffd21a"; ctx.fill(); outline(ctx, 11);
   ctx.restore();
+}
+
+/** Front of a woven bamboo basket, filling a w x h canvas. */
+export function besek(ctx, w, h) {
+  const path = () => { ctx.beginPath(); ctx.moveTo(14, 34); ctx.lineTo(w - 14, 34); ctx.lineTo(w - 74, h - 16); ctx.quadraticCurveTo(w / 2, h - 4, 74, h - 16); ctx.closePath(); };
+  ctx.save(); path(); ctx.clip(); ctx.fillStyle = "#a8641f"; ctx.fillRect(0, 0, w, h);
+  const s = 46; for (let y = -1; y * s < h + s; y++) for (let x = -1; x * s < w + s; x++) { const over = (((x + y) % 2) + 2) % 2, X = x * s, Y = y * s + 30, g = over ? ctx.createLinearGradient(X, Y, X, Y + s) : ctx.createLinearGradient(X, Y, X + s, Y); g.addColorStop(0, "#c98a3a"); g.addColorStop(0.35, over ? "#ffdf96" : "#f6c66c"); g.addColorStop(1, "#b87427"); ctx.fillStyle = g; over ? ctx.fillRect(X - 5, Y + 4, s + 10, s - 8) : ctx.fillRect(X + 4, Y - 5, s - 8, s + 10); }
+  const sh = ctx.createLinearGradient(0, 40, 0, h); sh.addColorStop(0, "rgba(60,20,0,.35)"); sh.addColorStop(0.25, "rgba(60,20,0,0)"); sh.addColorStop(1, "rgba(60,20,0,.35)"); ctx.fillStyle = sh; ctx.fillRect(0, 0, w, h); ctx.restore(); path(); outline(ctx, 12);
+  ctx.beginPath(); ctx.roundRect(7, 8, w - 14, 58, 24); const g = ctx.createLinearGradient(0, 8, 0, 66); g.addColorStop(0, "#ffe6a6"); g.addColorStop(1, "#c98534"); ctx.fillStyle = g; ctx.fill(); outline(ctx, 12);
+  ctx.strokeStyle = "rgba(120,62,12,.7)"; ctx.lineWidth = 7; for (let x = 40; x < w - 20; x += 52) { ctx.beginPath(); ctx.moveTo(x, 18); ctx.lineTo(x + 20, 56); ctx.stroke(); }
 }

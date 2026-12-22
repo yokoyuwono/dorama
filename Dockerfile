@@ -23,6 +23,8 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends python3 make g++ \
  && rm -rf /var/lib/apt/lists/*
 COPY package.json package-lock.json ./
+# background removal runs on CPU; skip the large CUDA download
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 RUN npm ci
 
 # ---- build

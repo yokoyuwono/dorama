@@ -54,3 +54,4 @@ next-env.d.ts
 
 # model test output (scripts/model-test)
 /model-test-output/
+/animations/.cache/

@@ -8,8 +8,9 @@ node animations/promo-spanduk/render.mjs keripik.json promo.mp4
 
 Ganti isi: salin `keripik.json`, lalu ubah foto, nama, harga, 3 manfaat, dan ajakan.
 
-- `motif` / `toss`: `chip`, `cabai`, `daun`, `biji`, `gula`, `susu` (digambar di `art.js`).
-- Foto: PNG tanpa latar paling aman. Latar terang polos dipotong otomatis.
+- `motif` / `toss`: `chip`, `cabai`, `daun`, `biji`, `gula`, `susu`, `pisang` (digambar di `art.js`).
+- `product`: gambar yang sudah bersih (PNG tanpa latar, atau latar terang polos).
+- `photo`: foto HP penjual apa adanya. Latarnya dihapus otomatis (`../potong.mjs`, model U²-Net di CPU, diunduh sekali ±176 MB), lalu diberi garis stiker. Bila bagian bawahnya terpotong, besek ditambahkan. Foto `pisang.json` tidak ikut disimpan di repo; pakai `PHOTO=/jalur/foto.jpg` untuk menggantinya.
 - `WORKERS=1` untuk server dengan RAM kecil; standarnya sampai 4 proses paralel.
 - `oldPrice` harus harga yang pernah benar-benar dipakai.
 

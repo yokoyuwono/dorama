@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { C, clamp, seg, lerp, outCubic, inCubic, inOut, outBack, spring, rng, rupiah, fit, lettering, brush, motif, rays, burst, basket } from "./art.js";
+import { C, clamp, seg, lerp, outCubic, inCubic, inOut, outBack, spring, rng, rupiah, fit, lettering, brush, motif, rays, burst, basket, besek } from "./art.js";
 
 // 144 BPM, 9 bars = 15 s. All cues below are in bars so picture and music share one clock (see sound.mjs).
 export const BAR = 60 / 144 * 4, BEAT = BAR / 4, DUR = BAR * 9;
@@ -151,12 +151,13 @@ const clothE = new Cloth((c, t) => {
 }
 
 /* ---------- the product: its own photo, gently inflated and lit ---------- */
-const img = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = data.product; });
+const img = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = q.get("cut") || data.product; });
+const photo = q.has("cut"); // a real seller photo: gets a die-cut border, and a basket if its bottom is cropped
 const product = (() => {
   const S = 800, c = canvas(S, S); c.drawImage(img, 0, 0, S, S);
   const id = c.getImageData(0, 0, S, S), d = id.data, solid = new Uint8Array(S * S);
   let native = 0; for (let i = 3; i < d.length; i += 4) if (d[i] < 20) native++;
-  if (native > S * S * 0.05) for (let i = 0; i < S * S; i++) solid[i] = d[i * 4 + 3] > 128 ? 1 : 0;
+  if (photo || native > S * S * 0.05) for (let i = 0; i < S * S; i++) solid[i] = d[i * 4 + 3] > 128 ? 1 : 0;
   else {
     // flood fill from the border through light, low-contrast background
     const bg = new Uint8Array(S * S), st = [];
@@ -168,27 +169,42 @@ const product = (() => {
   let x0 = S, x1 = 0, y0 = S, y1 = 0;
   for (let y = 0; y < S; y++) { let run = 0; for (let x = 0; x < S; x++) run += solid[y * S + x]; if (run > 40) { y0 = Math.min(y0, y); y1 = y; } }
   // cut the painted floor shadow: rows below the widest body edge that are grey
-  for (let y = y1; y > y0; y--) { let sat = 0; for (let x = 0; x < S; x++) if (solid[y * S + x]) { const i = (y * S + x) * 4; sat += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 45 ? 1 : 0; } if (sat > 90) { y1 = y; break; } }
+  if (!photo) for (let y = y1; y > y0; y--) { let sat = 0; for (let x = 0; x < S; x++) if (solid[y * S + x]) { const i = (y * S + x) * 4; sat += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]) > 45 ? 1 : 0; } if (sat > 90) { y1 = y; break; } }
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const i = y * S + x; if (y > y1 || y < y0) solid[i] = 0; if (solid[i]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); } }
-  const w = x1 - x0 + 1, h = y1 - y0 + 1, K = 2.2, pad = 6;
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, K = 2.2, pad = 6, ar = img.width / img.height;
+  const cropped = photo && y1 > S - 6, B = photo ? 34 : 0;
   const mask = canvas(S, S), md = mask.createImageData(S, S); for (let i = 0; i < S * S; i++) { md.data[i * 4] = md.data[i * 4 + 1] = md.data[i * 4 + 2] = 255; md.data[i * 4 + 3] = solid[i] * 255; } mask.putImageData(md, 0, 0);
-  const o = canvas(Math.round(w * K), Math.round(h * K)); o.imageSmoothingQuality = "high";
-  o.filter = "blur(2.6px)"; o.drawImage(mask.canvas, x0, y0, w, h, pad, pad, o.canvas.width - 2 * pad, o.canvas.height - 2 * pad); o.filter = "none"; o.globalCompositeOperation = "source-in"; o.drawImage(img, (x0 * img.width) / S, (y0 * img.height) / S, (w * img.width) / S, (h * img.height) / S, 0, 0, o.canvas.width, o.canvas.height);
+  const cw = Math.round(w * K * Math.max(1, ar)), ch = Math.round(h * K * Math.max(1, 1 / ar)), o = canvas(cw + 2 * B, ch + 2 * B); o.imageSmoothingQuality = "high";
+  if (photo) {
+    const cut = canvas(cw, ch); cut.imageSmoothingQuality = "high"; cut.drawImage(img, (x0 * img.width) / S, (y0 * img.height) / S, (w * img.width) / S, (h * img.height) / S, 0, 0, cw, ch);
+    // smooth silhouette for the border, so a ragged cut-out still gets a clean die-cut line
+    const sil = canvas(cw + 2 * B, ch + 2 * B); sil.filter = "blur(9px)"; for (let k = 0; k < 3; k++) sil.drawImage(cut.canvas, B, B); sil.filter = "none";
+    const id2 = sil.getImageData(0, 0, sil.canvas.width, sil.canvas.height); for (let i = 3; i < id2.data.length; i += 4) { id2.data[i] = clamp((id2.data[i] - 120) / 60) * 255; id2.data[i - 1] = id2.data[i - 2] = id2.data[i - 3] = 255; } sil.putImageData(id2, 0, 0);
+    const ink = canvas(sil.canvas.width, sil.canvas.height); ink.drawImage(sil.canvas, 0, 0); ink.globalCompositeOperation = "source-in"; ink.fillStyle = C.ink; ink.fillRect(0, 0, 9999, 9999);
+    const ring = (c, R) => { for (let k = 0; k < 48; k++) o.drawImage(c, Math.cos((k / 48) * 6.2832) * R, Math.sin((k / 48) * 6.2832) * R); };
+    ring(ink.canvas, 32); ring(sil.canvas, 23); o.drawImage(sil.canvas, 0, 0); o.drawImage(cut.canvas, B, B);
+  } else {
+    o.filter = "blur(2.6px)"; o.drawImage(mask.canvas, x0, y0, w, h, pad, pad, cw - 2 * pad, ch - 2 * pad); o.filter = "none"; o.globalCompositeOperation = "source-in"; o.drawImage(img, (x0 * img.width) / S, (y0 * img.height) / S, (w * img.width) / S, (h * img.height) / S, 0, 0, cw, ch);
+  }
   // height field: product of blurred masks, a cheap "pillow"
-  const HW = 128, HH = Math.round((HW * h) / w), hm = canvas(HW, HH); hm.fillStyle = "#000"; hm.fillRect(0, 0, HW, HH); hm.filter = "blur(11px)"; hm.drawImage(mask.canvas, x0, y0, w, h, 5, 5, HW - 10, HH - 10); hm.filter = "none";
-  const map = tex(o), hmap = tex(hm), ph = 6.7, pw = (ph * w) / h;
-  const u = { map: { value: map }, hm: { value: hmap }, sweep: { value: -1 }, px: { value: new THREE.Vector2(1 / HW, 1 / HH) }, warm: { value: 1 } };
+  const HW = 128, HH = Math.round((HW * o.canvas.height) / o.canvas.width), hm = canvas(HW, HH); hm.fillStyle = "#000"; hm.fillRect(0, 0, HW, HH); hm.filter = "blur(11px)"; hm.drawImage(mask.canvas, x0, y0, w, h, 5, 5, HW - 10, HH - 10); hm.filter = "none";
+  const map = tex(o), hmap = tex(hm), asp = o.canvas.width / o.canvas.height, pw = Math.min(6.7 * asp, 5.4), ph = pw / asp;
+  const u = { map: { value: map }, hm: { value: hmap }, sweep: { value: -1 }, px: { value: new THREE.Vector2(1 / HW, 1 / HH) }, warm: { value: 1 }, flat_: { value: photo ? 1 : 0 } };
   const mat = new THREE.ShaderMaterial({ uniforms: u, transparent: true,
-    vertexShader: `uniform sampler2D hm; varying vec2 vUv; varying vec3 vV; void main(){vUv=uv; vec3 p=position; float a=texture2D(hm,uv).r; p.z+=a*a*.95; vec4 m=modelViewMatrix*vec4(p,1.); vV=m.xyz; gl_Position=projectionMatrix*m;}`,
-    fragmentShader: `uniform sampler2D map,hm; uniform float sweep,warm; uniform vec2 px; varying vec2 vUv; varying vec3 vV; uniform mat3 normalMatrix;
+    vertexShader: `uniform sampler2D hm; uniform float flat_; varying vec2 vUv; varying vec3 vV; void main(){vUv=uv; vec3 p=position; float a=texture2D(hm,uv).r; p.z+=a*a*mix(.95,.5,flat_); vec4 m=modelViewMatrix*vec4(p,1.); vV=m.xyz; gl_Position=projectionMatrix*m;}`,
+    fragmentShader: `uniform sampler2D map,hm; uniform float sweep,warm,flat_; uniform vec2 px; varying vec2 vUv; varying vec3 vV; uniform mat3 normalMatrix;
       void main(){ vec4 c=texture2D(map,vUv); c.a=smoothstep(.45,.85,c.a); if(c.a<.02) discard; float a=texture2D(hm,vUv).r;
       float dx=texture2D(hm,vUv+vec2(px.x*2.,0.)).r-texture2D(hm,vUv-vec2(px.x*2.,0.)).r, dy=texture2D(hm,vUv+vec2(0.,px.y*2.)).r-texture2D(hm,vUv-vec2(0.,px.y*2.)).r;
-      float cr=sin(vUv.y*23.+sin(vUv.x*7.)*1.4)*.055*(1.-smoothstep(.0,.35,abs(vUv.x-.5)-.14)); vec3 N=normalize(normalMatrix*normalize(vec3(-dx*2.6+cr*.4,-dy*1.7+cr,1.)));
-      float k=dot(N,normalize(vec3(-.45,.55,.75))); vec3 col=c.rgb*(.80+.42*k); col*=mix(.8,1.,smoothstep(0.,.3,vUv.y));
+      float cr=sin(vUv.y*23.+sin(vUv.x*7.)*1.4)*.055*(1.-smoothstep(.0,.35,abs(vUv.x-.5)-.14)); cr*=1.-flat_; vec3 N=normalize(normalMatrix*normalize(vec3(-dx*2.6+cr*.4,-dy*1.7+cr,1.)));
+      float k=dot(N,normalize(vec3(-.45,.55,.75))); vec3 col=c.rgb*mix(.80+.42*k,.93+.16*k,flat_); col*=mix(.8,1.,smoothstep(0.,.3,vUv.y));
       vec3 R=reflect(normalize(vV),N); float sp=pow(max(0.,dot(R,normalize(vec3(-.5,.62,.65)))),26.); float sp2=pow(max(0.,dot(R,normalize(vec3(.75,.2,.6)))),14.);
-      col+=vec3(1.,.93,.78)*sp*.55+vec3(1.,.55,.3)*sp2*.16; float b=vUv.x+vUv.y*.42-sweep; col+=vec3(1.,.97,.86)*(exp(-b*b*150.)*.42+exp(-(b-.13)*(b-.13)*900.)*.3);
+      col+=vec3(1.,.93,.78)*sp*mix(.55,.05,flat_)+vec3(1.,.55,.3)*sp2*mix(.16,.0,flat_); float b=vUv.x+vUv.y*.42-sweep; col+=vec3(1.,.97,.86)*(exp(-b*b*150.)*.42+exp(-(b-.13)*(b-.13)*900.)*.3);
       gl_FragColor=vec4(col*warm,c.a);} ` });
-  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph, 36, 60), mat); m.position.y = ph / 2; m.renderOrder = 5; g.add(m); g.position.set(0, -5.2, 5.4); scene.add(g);
+  const g = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph, 36, 60), mat); m.position.y = ph / 2 - (photo && !cropped ? 0.12 : 0); m.renderOrder = 5; g.add(m);
+  if (cropped) { // woven besek in front hides the cropped edge
+    const bw = pw * 1.1, bh = 1.4, c = canvas(1000, Math.round((1000 * bh) / bw)); besek(c, 1000, c.canvas.height);
+    const k = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true })); k.position.set(0, bh / 2 - 0.04, 0.85); k.renderOrder = 6; g.add(k); m.position.y += 0.32;
+  } g.position.set(0, -5.2, 5.4); scene.add(g);
   const s = canvas(256, 128), rg = s.createRadialGradient(128, 64, 6, 128, 64, 126); rg.addColorStop(0, "rgba(30,2,14,.85)"); rg.addColorStop(0.45, "rgba(30,2,14,.5)"); rg.addColorStop(1, "rgba(30,2,14,0)"); s.setTransform(1, 0, 0, 0.5, 0, 32); s.fillStyle = rg; s.fillRect(0, -64, 256, 256);
   const sh = new THREE.Mesh(new THREE.PlaneGeometry(pw * 1.75, 3.2), new THREE.MeshBasicMaterial({ map: tex(s), transparent: true, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.position.set(0.15, -5.17, 5.5); sh.renderOrder = 4; scene.add(sh);
   return { g, u, sh, pw, ph };

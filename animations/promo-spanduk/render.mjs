@@ -1,15 +1,18 @@
 // node animations/promo-spanduk/render.mjs [data.json] [out.mp4]      full film
 // node animations/promo-spanduk/render.mjs data.json --stills 0.5,2,4 out.jpg   contact sheet
-import os from "node:os"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { spawn, spawnSync } from "node:child_process"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url";
+import os from "node:os"; import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { spawn, spawnSync } from "node:child_process"; import { createRequire } from "node:module"; import { fileURLToPath } from "node:url"; import { potong } from "../potong.mjs";
 const require = createRequire(import.meta.url), { chromium } = require("playwright");
 const here = path.dirname(fileURLToPath(import.meta.url)), root = path.resolve(here, "../..");
 const [data = "keripik.json", ...rest] = process.argv.slice(2), FPS = 30;
+// "photo" is a raw seller photo (cut out first); "product" is an image that is already clean
+const spec = JSON.parse(fs.readFileSync(path.join(here, data), "utf8")), photo = spec.photo && (process.env.PHOTO ?? path.resolve(here, spec.photo));
+const cut = photo ? "&cut=/" + path.relative(root, await potong(photo)) : "";
 const mime = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2" };
 const srv = http.createServer((q, r) => { const f = path.join(root, decodeURIComponent(new URL(q.url, "http://x").pathname)); if (!f.startsWith(root + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.writeHead(404).end(); r.writeHead(200, { "Content-Type": mime[path.extname(f)] ?? "application/octet-stream" }); fs.createReadStream(f).pipe(r); }).listen(0, "127.0.0.1");
 await new Promise((r) => srv.once("listening", r));
 const t0 = Date.now(), browsers = [];
 const launch = async () => { const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] }); browsers.push(b); return b; };
-const open = async () => { const p = await (await launch()).newPage({ viewport: { width: 1080, height: 1920 } }); p.on("pageerror", (e) => console.error("page:", e.message)); p.on("console", (m) => m.type() === "error" && console.error("console:", m.text())); await p.goto(`http://127.0.0.1:${srv.address().port}/animations/promo-spanduk/index.html?data=${data}`); await p.waitForFunction("window.ready", null, { timeout: 60000 }); return p; };
+const open = async () => { const p = await (await launch()).newPage({ viewport: { width: 1080, height: 1920 } }); p.on("pageerror", (e) => console.error("page:", e.message)); p.on("console", (m) => m.type() === "error" && console.error("console:", m.text())); await p.goto(`http://127.0.0.1:${srv.address().port}/animations/promo-spanduk/index.html?data=${data}${cut}`); await p.waitForFunction("window.ready", null, { timeout: 60000 }); return p; };
 const shot = async (p, t, q = 0.93) => Buffer.from((await p.evaluate(([t, q]) => { window.frame(t); return document.getElementById("out").toDataURL("image/jpeg", q); }, [t, q])).split(",")[1], "base64");
 if (rest[0] === "--stills") {
   const sharp = require("sharp"), ts = rest[1].split(",").map(Number), w = +(rest[3] ?? 400), h = Math.round((w * 16) / 9), cols = Math.min(5, ts.length), p = await open(), tiles = [];
