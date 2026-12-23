@@ -10,6 +10,8 @@ PHOTO=/jalur/foto.jpg node animations/render.mjs majalah betutu.json lahap.mp4
 
 `../edisi.mjs` berjalan di CPU (belasan sampai puluhan detik per foto): foto diperbesar (Real-ESRGAN), makanan dipotong dari latarnya (U²-Net, sapuan penuh ditambah petak agar pelengkap kecil ikut terambil), kedalaman dibaca (Depth Anything V2 Small), dan tiga bagian untuk close-up dipilih sendiri. Tidak ada garis yang dibuat tangan.
 
+Wadahnya ikut: makanan tanpa wadah terlihat tercecer. U²-Net membuang tampah dan daun, jadi bidang alas (rumput, meja) dihitung dari peta kedalaman, dan semua yang berdiri di atasnya serta menyambung dengan makanan diambil. Kalau hasilnya menjalar ke sepanjang tepi foto (permukaan meja), yang dipakai potongan makanannya saja.
+
 ## Yang diisi penjual
 
 Salin salah satu berkas JSON.
@@ -28,7 +30,8 @@ Salin salah satu berkas JSON.
 
 ## Batas saat ini
 
-- Makanan harus cukup berbeda dari latarnya. Tangan atau benda lain di dekatnya bisa ikut terpotong. Baru diuji pada empat foto (ayam betutu, soto, es kopi, keripik pisang).
+- Selalu lihat hasil potongannya: baru diuji pada empat foto (ayam betutu, soto, es kopi, keripik pisang). Wadah datar di meja bisa tidak terambil, dan tangan atau benda yang menempel bisa ikut.
+- Foto seluruh wadah dengan sedikit ruang di sekelilingnya. Wadah yang terpotong bingkai foto akan bertepi lurus di video.
 - Titik `callouts` masih ditentukan manual per foto.
 - Close-up adalah pembesaran foto asli: foto kecil atau buram akan tetap lembut.
 - Foto contoh tidak disimpan di repo, jadi `PHOTO` wajib diisi.

@@ -1,5 +1,6 @@
 // One seller photo in, what the magazine template needs out: a sharp copy (Real-ESRGAN x4), the dish cut
-// out of it (U²-Net) with its depth (Depth Anything V2 Small) and a soft shadow, and three close-up windows.
+// out of it with whatever holds it (U²-Net, plus Depth Anything V2 Small for the tray or leaves under it),
+// its depth, a soft shadow, and three close-up windows.
 // Nothing is traced by hand. All on CPU; the models are fetched once into .cache/.
 import fs from "node:fs"; import path from "node:path"; import { createHash } from "node:crypto"; import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -39,6 +40,35 @@ function guided(I, p, w, h, r, eps) {
   return I.map((v, i) => ma[i] * v + mb[i]);
 }
 
+// Food without the thing that holds it looks spilt, and U²-Net drops trays and leaves as background. The
+// depth map shows them: fit the ground the scene rests on (a flat surface is linear in this kind of depth) to
+// the edges of the frame, then keep what stands well above it and hangs together with the dish. If that
+// runs along much of the frame it is a table top, not a tray, and the dish's own outline is kept.
+function holder(d, W, H, dish) {
+  const pts = [], band = Math.round(Math.min(W, H) * 0.14), step = Math.max(1, Math.round(W / 170));
+  for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (dish[y * W + x] < 40 && (x < band || y < band || x >= W - band || y >= H - band)) pts.push([x / W, y / H, d[y * W + x]]);
+  if (pts.length < 50) return dish;
+  let seed = 1; const pick = () => pts[(((seed = (seed * 16807) % 2147483647) / 2147483647) * pts.length) | 0];
+  let ground = null, best = -Infinity;
+  for (let it = 0; it < 600; it++) {
+    const [a, b, c] = [pick(), pick(), pick()], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], det = u[0] * v[1] - u[1] * v[0];
+    if (Math.abs(det) < 1e-4) continue;
+    const kx = (u[2] * v[1] - u[1] * v[2]) / det, ky = (u[0] * v[2] - u[2] * v[0]) / det, k = a[2] - kx * a[0] - ky * a[1];
+    let score = 0; for (const [x, y, z] of pts) { const e = z - (k + kx * x + ky * y); if (Math.abs(e) < 12) score++; else if (e < -12) score -= 0.6; } // hardly anything lies under the ground
+    if (score > best) (best = score), (ground = [k, kx, ky]);
+  }
+  if (!ground) return dish;
+  const above = (i) => d[i] - (ground[0] + (ground[1] * (i % W)) / W + (ground[2] * ((i / W) | 0)) / H);
+  const inside = [], got = new Uint8Array(W * H), todo = [];
+  for (let i = 0; i < W * H; i++) if (dish[i] > 127) inside.push(above(i)), (got[i] = 1), todo.push(i);
+  inside.sort((a, b) => a - b);
+  const margin = Math.max(18, inside[inside.length >> 1] * 0.22);
+  while (todo.length) { const i = todo.pop(), x = i % W; for (const j of [x ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W]) if (j >= 0 && j < W * H && !got[j] && above(j) > margin) (got[j] = 1), todo.push(j); }
+  let rim = 0; for (let x = 0; x < W; x++) rim += got[x] + got[(H - 1) * W + x]; for (let y = 0; y < H; y++) rim += got[y * W] + got[y * W + W - 1];
+  if (rim > (W + H) * 2 * 0.35) return dish;
+  return Uint8Array.from(got, (v, i) => (v ? 255 : dish[i]));
+}
+
 // three portrait windows that show the most colour and texture of the dish
 function windows(rgb, mask, W, H, bboxH, aspect) {
   let h = Math.round(Math.max(H * 0.4, Math.min(H * 0.6, bboxH * 0.72))), w = Math.round(h * aspect);
@@ -66,7 +96,7 @@ function windows(rgb, mask, W, H, bboxH, aspect) {
 }
 
 export async function edisi(file) {
-  const src = fs.readFileSync(file), id = createHash("sha256").update(src).update("edisi-v4").digest("hex").slice(0, 16);
+  const src = fs.readFileSync(file), id = createHash("sha256").update(src).update("edisi-v5").digest("hex").slice(0, 16);
   const out = (n) => path.join(dir, `${id}-${n}`), manifest = out("edisi.json");
   if (fs.existsSync(manifest)) return { data: manifest };
   fs.mkdirSync(dir, { recursive: true });
@@ -84,8 +114,15 @@ export async function edisi(file) {
   const big = await sharp(mix, { raw: { width: BW, height: BH, channels: 3 } }).normalise({ lower: 0.2, upper: 99.8 }).modulate({ brightness: 1.02, saturation: 1.05 }).sharpen({ sigma: 0.8 }).raw().toBuffer();
   const rawBig = { raw: { width: BW, height: BH, channels: 3 } };
 
-  // the cut-out, its edge refined against the picture at twice the photo size
-  const found = await potongUtuh(base), W2 = W * 2, H2 = H * 2;
+  // how near everything is (white = near)
+  const D = 518, px = await sharp(base).resize(D, D, { fit: "fill", kernel: "cubic" }).raw().toBuffer(), mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225], x = new Float32Array(3 * D * D);
+  for (let i = 0; i < D * D; i++) for (let c = 0; c < 3; c++) x[c * D * D + i] = (px[i * 3 + c] / 255 - mean[c]) / std[c];
+  const dn = await ort.InferenceSession.create(await depthModel()), dd = (await dn.run({ [dn.inputNames[0]]: new ort.Tensor("float32", x, [1, 3, D, D]) }))[dn.outputNames[0]].data;
+  let lo = Infinity, hi = -Infinity; for (const v of dd) (lo = Math.min(lo, v)), (hi = Math.max(hi, v));
+  const d1 = await sharp(Buffer.from(Uint8Array.from(dd, (v) => ((v - lo) / (hi - lo)) * 255)), { raw: { width: D, height: D, channels: 1 } }).resize(W, H, { fit: "fill" }).toColourspace("b-w").raw().toBuffer();
+
+  // the cut-out (the dish and what holds it), its edge refined against the picture at twice the photo size
+  const dish = await potongUtuh(base), found = holder(d1, W, H, dish), W2 = W * 2, H2 = H * 2;
   const g2 = await sharp(big, rawBig).resize(W2, H2).greyscale().raw().toBuffer();
   const p2 = await sharp(Buffer.from(found), { raw: { width: W, height: H, channels: 1 } }).resize(W2, H2, { kernel: "cubic" }).toColourspace("b-w").raw().toBuffer();
   const I = Float32Array.from({ length: W2 * H2 }, (_, i) => g2[i * (g2.length / (W2 * H2))] / 255), p = Float32Array.from(p2, (v) => v / 255);
@@ -110,12 +147,7 @@ export async function edisi(file) {
   const soft = await sharp(sil, { raw: { width: sw + 2 * m, height: sh + 2 * m, channels: 1 } }).blur(Math.max(2, m * 0.32)).toColourspace("b-w").raw().toBuffer();
   await sharp(Buffer.alloc((sw + 2 * m) * (sh + 2 * m) * 3), { raw: { width: sw + 2 * m, height: sh + 2 * m, channels: 3 } }).joinChannel(soft, { raw: { width: sw + 2 * m, height: sh + 2 * m, channels: 1 } }).png().toFile(out("bayang.png"));
 
-  // depth of the dish (white = near), stretched over its own range and carried past the outline
-  const D = 518, px = await sharp(base).resize(D, D, { fit: "fill", kernel: "cubic" }).raw().toBuffer(), mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225], x = new Float32Array(3 * D * D);
-  for (let i = 0; i < D * D; i++) for (let c = 0; c < 3; c++) x[c * D * D + i] = (px[i * 3 + c] / 255 - mean[c]) / std[c];
-  const dn = await ort.InferenceSession.create(await depthModel()), dd = (await dn.run({ [dn.inputNames[0]]: new ort.Tensor("float32", x, [1, 3, D, D]) }))[dn.outputNames[0]].data;
-  let lo = Infinity, hi = -Infinity; for (const v of dd) (lo = Math.min(lo, v)), (hi = Math.max(hi, v));
-  const d1 = await sharp(Buffer.from(Uint8Array.from(dd, (v) => ((v - lo) / (hi - lo)) * 255)), { raw: { width: D, height: D, channels: 1 } }).resize(W, H, { fit: "fill" }).toColourspace("b-w").raw().toBuffer();
+  // depth of the cut-out, stretched over its own range and carried past the outline
   const inside = Float32Array.from(found, (v) => (v > 127 ? 1 : 0)), seen = [...d1].filter((_, i) => inside[i]).sort((a, b) => a - b);
   const near = seen[Math.floor(seen.length * 0.98)] ?? 255, far = seen[Math.floor(seen.length * 0.02)] ?? 0;
   const dv = Float32Array.from(d1, (v, i) => (inside[i] ? Math.max(0, Math.min(1, (v - far) / (near - far || 1))) : 0)), r = Math.round(Math.max(W, H) * 0.02), wsum = box(inside, W, H, r), vsum = box(dv.map((v, i) => v * inside[i]), W, H, r);
@@ -125,7 +157,7 @@ export async function edisi(file) {
 
   // the close-ups magnify this a lot, so it gets an extra pass of local contrast
   await sharp(big, rawBig).resize(2400, 2400, { fit: "inside", withoutEnlargement: true }).sharpen({ sigma: 2.6, m1: 0.9, m2: 1.1 }).jpeg({ quality: 92, chromaSubsampling: "4:4:4" }).toFile(out("foto.jpg"));
-  const crops = windows(raw, found, W, H, bbox[3], 1000 / 1400);
+  const crops = windows(raw, dish, W, H, bbox[3], 1000 / 1400); // close-ups stay on the food, not the tray
   fs.writeFileSync(manifest, JSON.stringify({ size: [W, H], bbox, shadow: { margin: m / sw, marginY: m / sh }, crops, photo: `${id}-foto.jpg`, cut: `${id}-potong.png`, soft: `${id}-bayang.png`, depth: `${id}-kedalaman.png` }));
   return { data: manifest };
 }
