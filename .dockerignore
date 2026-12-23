@@ -1,0 +1,15 @@
+.git
+.next
+node_modules
+data/*
+public/uploads/*
+public/outputs/*
+!public/uploads/.gitkeep
+!public/outputs/.gitkeep
+.env.local
+.env*.local
+npm-debug.log*
+design
+docs
+model-test-output
+animations/.cache

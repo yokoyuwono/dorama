@@ -1,0 +1,14 @@
+{
+  "photo": "foto-keripik.jpg",
+  "theme": "laut",
+  "steam": false,
+  "masthead": "LAHAP",
+  "strap": "Majalah rasa",
+  "edition": "Edisi Camilan",
+  "hook": ["Awas, halaman ini", "bikin ngemil."],
+  "name": ["Keripik", "Pisang"],
+  "taste": ["renyah.", "manis.", "nagih."],
+  "contents": "Kenapa nagih?",
+  "price": 18500,
+  "cta": "Pesan sekarang"
+}

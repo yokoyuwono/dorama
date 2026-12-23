@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Saldo Kredit — KilatAds AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-accent': '#9EFF00',
+        'lime-soft': '#ECFCCB',
+        'lime-hover': '#84CC16',
+        'light-primary': '#9EFF00',
+        'light-on-primary': '#0F172A',
+        'light-primary-container': '#ECFCCB',
+        'light-on-primary-container': '#0F172A',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-card': '#F8FAFC',
+        'light-on-surface-card': '#0F172A',
+        'light-surface-container': '#F1F5F9',
+        'light-on-surface-container': '#334155',
+        'light-muted': '#64748B',
+        'light-outline': '#E2E8F0',
+        'light-outline-strong': '#CBD5E1',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'emerald-deep': '#047857',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-1.0px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="relative min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Background Context: Dimmed Homepage Shell -->
+    <div aria-hidden="true" class="min-h-[1024px] flex flex-col opacity-40 pointer-events-none select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="bg-light-surface border-b border-light-outline">
+        <div class="max-w-[1200px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-sm">
+            <span class="w-7 h-7 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">bolt</span>
+            </span>
+            <span class="font-headline text-title-lg text-light-on-surface tracking-tight">KilatAds AI</span>
+          </div>
+          <div class="hidden md:flex items-center gap-gutter-xl">
+            <span class="font-label text-label-lg text-light-on-surface">Buat Iklan AI</span>
+            <span class="font-label text-label-lg text-light-muted">Template UGC</span>
+            <span class="font-label text-label-lg text-light-muted">Harga &amp; QRIS</span>
+            <span class="font-label text-label-lg text-light-muted">Affiliate</span>
+          </div>
+          <div class="flex items-center gap-gutter-lg">
+            <span class="font-label text-label-lg text-light-on-surface">Cek Kredit</span>
+            <span class="bg-light-secondary text-light-on-secondary px-gutter-lg py-2 rounded-full font-label text-label-lg">Coba Gratis</span>
+          </div>
+        </div>
+      </header>
+      <div class="max-w-[820px] w-full mx-auto px-gutter-xl pt-section flex flex-col items-center text-center gap-gutter-md">
+        <span class="font-headline text-display-lg text-light-on-surface">Bikin Video Iklan UGC, Tanpa Sewa Studio</span>
+        <span class="font-body text-body-lg text-light-muted">Upload 1 foto produk, pilih gaya kreator lokal, jadi video iklan TikTok &amp; Shopee siap upload.</span>
+      </div>
+    </div>
+
+    <!-- Centered Cek Saldo Kredit Modal Overlay -->
+    <div role="dialog" aria-modal="true" aria-labelledby="credits-modal-title" class="fixed inset-0 z-50 bg-light-secondary/60 flex items-center justify-center p-gutter-md sm:p-gutter-lg overflow-y-auto">
+      <div class="bg-light-surface border border-light-outline rounded-xl max-w-[540px] w-full p-gutter-xl shadow-xl flex flex-col gap-gutter-lg">
+
+        <!-- Modal Header -->
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="self-start inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">bolt</span>
+              Verifikasi Cepat via OTP Email / WA
+            </span>
+            <h1 id="credits-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Cek Saldo Kredit &amp; Riwayat</h1>
+          </div>
+          <a href="../kilatads-veed-home/KilatAdsVeedHome.html" aria-label="Tutup modal cek kredit" class="w-8 h-8 rounded-full bg-light-surface-card border border-light-outline text-light-muted hover:text-light-on-surface inline-flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">close</span>
+          </a>
+        </div>
+
+        <!-- Lookup Input Form + OTP Note -->
+        <div class="flex flex-col gap-gutter-xs">
+          <form id="credits-lookup-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm" onsubmit="return false;">
+            <input id="credits-identity-input" type="text" value="toko.glowing@gmail.com" aria-label="Email atau Nomor WhatsApp" placeholder="nama@toko.id atau 0812-3456-7890" class="flex-1 rounded-full border border-light-outline bg-light-surface-card px-gutter-md py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-muted focus:border-light-secondary focus:bg-light-surface focus:ring-0">
+            <button type="submit" id="btn-lookup-credits" class="shrink-0 inline-flex items-center justify-center bg-light-secondary text-light-on-secondary px-gutter-lg py-2.5 rounded-full font-label text-label-md hover:bg-light-on-surface-container transition-colors duration-state-change">
+              <span id="lookup-label" data-design-text-token="label-md">Cek Saldo</span>
+            </button>
+          </form>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted px-2">Kode OTP 4 digit akan dikirim sebelum menampilkan riwayat lengkap.</p>
+        </div>
+
+        <!-- Active Credit Balance Card -->
+        <div class="bg-light-surface-card border border-light-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Sisa Kredit Aktif</span>
+              <div class="flex items-baseline gap-gutter-xs">
+                <span id="credit-balance-value" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">80 Kredit</span>
+              </div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Cukup untuk 4 Video Hemat (768p) atau 1 Video Pro (1080p) • Kredit Eceran Aktif Selamanya</span>
+            </div>
+            <span data-design-text-token="label-sm" class="shrink-0 px-2.5 py-1 rounded-full bg-lime-soft text-light-on-primary-container font-label text-label-sm">Aktif Selamanya</span>
+          </div>
+
+          <!-- Compact Recent Activity -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Aktivitas Terakhir</span>
+            <div class="flex items-center justify-between gap-gutter-sm py-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">14 Des 2026 • Render Video Serum Glowing</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-error tabular-nums shrink-0">-20 Kredit</span>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm py-1">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">10 Des 2026 • Top-Up QRIS Paket 5 Video</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-emerald-deep tabular-nums shrink-0">+100 Kredit</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer CTAs -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+          <a href="../kilatads-veed-pricing/KilatAdsVeedPricing.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-light-primary text-light-on-primary px-gutter-lg py-3 rounded-full font-label text-label-lg hover:bg-lime-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+            <span data-design-text-token="label-lg">Top-Up Kredit via QRIS</span>
+          </a>
+          <a href="../kilatads-veed-auth/KilatAdsVeedAuth.html" class="inline-flex items-center justify-center bg-light-surface border border-light-outline-strong text-light-on-surface px-gutter-lg py-3 rounded-full font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Masuk ke Akun</span>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('credits-lookup-form');
+      const label = document.getElementById('lookup-label');
+      const balanceEl = document.getElementById('credit-balance-value');
+      if (form && label && balanceEl) {
+        form.addEventListener('submit', () => {
+          label.textContent = 'Mencari...';
+          setTimeout(() => {
+            label.textContent = 'Cek Saldo';
+            balanceEl.textContent = '80 Kredit';
+          }, 500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

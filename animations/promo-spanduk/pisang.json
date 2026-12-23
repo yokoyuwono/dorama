@@ -1,0 +1,15 @@
+{
+  "photo": "foto-pisang.jpg",
+  "name": ["KERIPIK", "PISANG"],
+  "nameSub": "cemilan rumahan",
+  "oldPrice": 25000,
+  "newPrice": 18500,
+  "joke": ["ITU", "KEMARIN!"],
+  "benefits": [
+    { "word": "RENYAH", "sub": "garing tiap gigitan", "motif": "pisang" },
+    { "word": "TIPIS", "sub": "diiris memanjang", "motif": "pisang" },
+    { "word": "PENUH", "sub": "isinya nggak pelit", "motif": "pisang" }
+  ],
+  "toss": ["pisang", "pisang", "pisang"],
+  "cta": ["KLIK KERANJANG", "KUNING"]
+}

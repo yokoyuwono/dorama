@@ -1,0 +1,23 @@
+{
+  "photo": "foto-kopi.jpg",
+  "hook": ["Jam 2", "siang..."],
+  "ask": "NGANTUK?",
+  "words": ["ES", "KOPI", "SUSU"],
+  "feel": "Nyesss...",
+  "name": "Es Kopi Susu",
+  "price": 18000,
+  "cta": "Pesan sekarang",
+  "voice": {
+    "name": "Sulafat",
+    "style": "Bahasa Indonesia sehari-hari logat Jakarta, seperti teman yang mengajak ngopi. Hangat, santai, sedikit jenaka, tempo cukup cepat, tidak seperti penyiar.",
+    "lines": [
+      { "at": 0.1, "max": 1.15, "text": "Jam dua siang..." },
+      { "at": 1.4, "max": 0.95, "text": "Ngantuk?" },
+      { "at": 4.4, "max": 1.6, "text": "Esnya dingin." },
+      { "at": 6.3, "max": 1.75, "text": "Kopinya nendang." },
+      { "at": 9.2, "max": 1.7, "text": "Susunya lembut." },
+      { "at": 11.4, "max": 1.0, "text": "Nyesss!" },
+      { "at": 12.55, "max": 2.35, "text": "Es Kopi Susu, delapan belas ribu." }
+    ]
+  }
+}
